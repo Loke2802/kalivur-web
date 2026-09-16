@@ -35,7 +35,7 @@ de cifrado de Luri, no una implementación independiente en la web.
 
 ## Ampliación prevista del CRM
 
-Estas entidades son **diseño pendiente de migración**, no tablas ya instaladas:
+Avance del 16 de septiembre: customer_profile está implementado en el backend y su migración se desplegó en staging. Las demás entidades siguen pendientes. Ver [CRM de la intranet](../docs/CRM_INTRANET.md).
 
 - `customer_profile`: organización, contacto, clasificación comercial
   (`lead`, `customer`, `inactive`), servicio de interés, responsable y fechas.
@@ -94,3 +94,4 @@ el aviso de datos ficticios. No se ha conectado la web comercial a la base de pr
 
 Las credenciales de PostgreSQL y las claves de cifrado permanecen exclusivamente
 en el backend. Nunca deben usar el prefijo `NEXT_PUBLIC_`.
+

@@ -10,7 +10,7 @@ import {
 import { useState } from "react";
 import styles from "./site-landing.module.css";
 
-const whatsapp = "https://wa.me/51955491097?text=Hola%2C%20vi%20Kalivur%20Site%20y%20quiero%20cotizar%20una%20p%C3%A1gina%20web.";
+const whatsapp = "https://wa.me/51912896722?text=Hola%2C%20vi%20Kalivur%20Site%20y%20quiero%20cotizar%20una%20p%C3%A1gina%20web.";
 
 const nav = [
   ["Servicios", "#servicios"], ["Portafolio", "#portafolio"],
@@ -179,10 +179,10 @@ export function SiteLanding() {
       </section>
 
       <section className={styles.finalCta} id="contacto">
-        <div className={styles.ctaGrid}/><div className={styles.container}><div className={styles.ctaInner}><p className={styles.eyebrow}><span/> Hagamos algo que funcione</p><h2>Tu próxima web puede <em>empezar hoy.</em></h2><p>Cuéntanos sobre tu negocio y te ayudamos a encontrar la solución adecuada.</p><a className={styles.lightButton} href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={19}/> Hablar con Kalivur Site</a><div className={styles.contactData}><a href="https://wa.me/51955491097" target="_blank" rel="noreferrer">+51 955 491 097</a><a href="mailto:kalivur.site@kalivur.com">kalivur.site@kalivur.com</a></div></div></div>
+        <div className={styles.ctaGrid}/><div className={styles.container}><div className={styles.ctaInner}><p className={styles.eyebrow}><span/> Hagamos algo que funcione</p><h2>Tu próxima web puede <em>empezar hoy.</em></h2><p>Cuéntanos sobre tu negocio y te ayudamos a encontrar la solución adecuada.</p><a className={styles.lightButton} href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={19}/> Hablar con Kalivur Site</a><div className={styles.contactData}><a href="https://wa.me/51912896722" target="_blank" rel="noreferrer">+51 912 896 722</a><a href="mailto:kalivur.site@kalivur.com">kalivur.site@kalivur.com</a></div></div></div>
       </section>
     </main>
 
-    <footer className={styles.footer}><div className={styles.container}><div className={styles.footerGrid}><div><Brand/><p>Diseñamos páginas web que ayudan a los negocios a verse mejor, comunicar con claridad y crecer.</p></div><div><b>Explora</b><a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a><a href="#proceso">Cómo trabajamos</a><a href="#precio">Precio</a></div><div><b>Contacto</b><a href="https://wa.me/51955491097" target="_blank" rel="noreferrer">+51 955 491 097</a><a href="mailto:kalivur.site@kalivur.com">kalivur.site@kalivur.com</a></div></div><div className={styles.footerBottom}><span>Kalivur Site, una división de Kalivur.</span><span>© 2026 Kalivur</span></div></div></footer>
+    <footer className={styles.footer}><div className={styles.container}><div className={styles.footerGrid}><div><Brand/><p>Diseñamos páginas web que ayudan a los negocios a verse mejor, comunicar con claridad y crecer.</p></div><div><b>Explora</b><a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a><a href="#proceso">Cómo trabajamos</a><a href="#precio">Precio</a></div><div><b>Contacto</b><a href="https://wa.me/51912896722" target="_blank" rel="noreferrer">+51 912 896 722</a><a href="mailto:kalivur.site@kalivur.com">kalivur.site@kalivur.com</a></div></div><div className={styles.footerBottom}><span>Kalivur Site, una división de Kalivur.</span><span>© 2026 Kalivur</span></div></div></footer>
   </div>;
 }

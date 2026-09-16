@@ -51,11 +51,12 @@ a PostgreSQL. Las escrituras se harán mediante una API del backend de Luri.
 
 ## Publicación y repositorios
 
-El sitio público actual está alojado en Sites bajo `kalivur.com`; estos cambios
-locales todavía no implican una nueva publicación. El repositorio GitHub
-`Loke2802/kalivur-web` contiene también trabajo de Metalmecánica Echegaray y una
-historia distinta. Su integración debe preservar ese trabajo mediante una rama
-y revisión; no debe reemplazarse `main` con la historia local.
+El sitio público está alojado en Sites bajo `kalivur.com`. El repositorio
+`Loke2802/kalivur-web` conserva su proyecto previo de Metalmecánica Echegaray.
+La versión corporativa actual y Kalivur Site se incorporan en `kalivur/`,
+como aplicación independiente, mediante rama y PR sin reemplazar esa historia.
+El CRM y backend están en `Loke2802/BotWA-Starter`; su verificación actual
+se documenta en `CRM_INTRANET.md`.
 
 ## Próximos pasos verificables
 

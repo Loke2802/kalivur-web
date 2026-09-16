@@ -1,21 +1,29 @@
-# Kalivur Web MVP
+# Kalivur Web y Kalivur Site
 
-Sitio público de Kalivur para presentar Empleados Digitales con IA.
+Sitio corporativo publicado en https://kalivur.com y división de desarrollo web en https://kalivur.com/site.
 
-## Stack
+## Desarrollo
 
-Next.js 14, React, TypeScript estricto, Tailwind CSS y Lucide React.
+Next.js 14, React, TypeScript y Tailwind CSS. Instalar con `pnpm install --frozen-lockfile`, iniciar con `pnpm dev`, validar con `pnpm lint`, `pnpm typecheck` y `pnpm build`.
 
-## Uso
+## Contactos oficiales
 
-```bash
-pnpm install
-pnpm dev
-pnpm lint
-pnpm typecheck
-pnpm build
-```
+- Kalivur: +51 932 996 303.
+- Kalivur Site: +51 912 896 722, kalivur.site@kalivur.com.
+- El WhatsApp flotante usa el contacto de Site en `/site` y el de Kalivur en las demás rutas.
 
-## Pendientes
+## Estructura
 
-Configurar dominio, correo/WhatsApp oficial, identidad de marca final e integración real del formulario. Preparado para Vercel.
+- `src/app`: páginas corporativas, Luri, contacto, intranet y Kalivur Site.
+- `public`: logos e ilustración pública de Luri.
+- `src/content`: contenido y configuración de integraciones.
+- `integration`: documentación y adaptadores de referencia para Luri.
+- `database` y `docs`: arquitectura, CRM y estado de implementación.
+
+El backend y CRM se mantienen en https://github.com/Loke2802/BotWA-Starter. El CRM está verificado en staging; producción y la integración de IA quedan pendientes. El CMS visual y los pagos tampoco están activados. Consultar `docs/CRM_INTRANET.md`.
+
+## Publicación
+
+Exportación estática `out/` publicada con Sites; `.openai/hosting.json` conserva el identificador de la publicación existente. GitHub almacena el código; un push a GitHub no publica automáticamente en Sites.
+
+Nunca subir `.env.local`, claves, bases de datos, dependencias ni archivos de compilación. `.env.example` documenta únicamente opciones públicas.

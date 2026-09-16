@@ -48,7 +48,7 @@ export function ContactRegistration() {
         <input className="rounded border p-3" name="name" autoComplete="name" required minLength={2} maxLength={120} disabled={busy}/>
       </label>
       <label className="grid gap-2">WhatsApp con código de país
-        <input className="rounded border p-3" name="whatsapp" type="tel" autoComplete="tel" placeholder="+51955491097" pattern="\+[1-9][0-9]{7,14}" required disabled={busy} aria-describedby="phone-help"/>
+        <input className="rounded border p-3" name="whatsapp" type="tel" autoComplete="tel" placeholder="+51 seguido de tu número" pattern="\+[1-9][0-9]{7,14}" required disabled={busy} aria-describedby="phone-help"/>
       </label>
       <span id="phone-help" className="text-sm">Incluye + y código de país, sin espacios.</span>
       <label className="flex items-start gap-3"><input className="mt-1" type="checkbox" name="consent" required disabled={busy}/>
