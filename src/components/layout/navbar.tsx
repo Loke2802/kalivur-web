@@ -1,18 +1,7 @@
 "use client";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { siteConfig, contactConfig } from "@/content/site";
-import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/content/site";
 import { Container } from "./container";
-export function Navbar() {
- const [open, setOpen] = useState(false); const close = () => setOpen(false);
- const pathname = usePathname();
- if (pathname === "/site" || pathname.startsWith("/site/")) return null;
- return <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[color:var(--bg)/.88] backdrop-blur-xl"><Container className="flex h-[76px] items-center justify-between">
-  <Link href="/" onClick={close} className="wordmark" aria-label="Kalivur, inicio">KALIVUR<span>.</span></Link>
-  <nav className="hidden items-center gap-7 md:flex" aria-label="Navegación principal">{siteConfig.navigation.map(x => <Link className="nav-link" href={x.href} key={x.href}>{x.label}</Link>)}<Button href={contactConfig.demoUrl}>Solicitar una demo</Button></nav>
-  <button className="mobile-menu-button md:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Cerrar menú" : "Abrir menú"}>{open ? <X /> : <Menu />}</button>
- </Container>{open && <nav id="mobile-nav" className="border-t border-[var(--border)] bg-[var(--bg)] px-5 py-5 md:hidden" aria-label="Navegación móvil">{siteConfig.navigation.map(x => <Link onClick={close} className="mobile-link" href={x.href} key={x.href}>{x.label}</Link>)}<Button className="mt-4 w-full justify-center" href={contactConfig.demoUrl}>Solicitar una demo</Button></nav>}</header>;
-}
+export function Navbar(){const pathname=usePathname();if(pathname==="/site"||pathname.startsWith("/site/"))return null;const pages=[{label:"Inicio",href:"/"},...siteConfig.navigation,{label:"Contacto",href:"/contacto"}];return <header className="corporate-header"><Container><div className="corporate-header-top"><Link href="/" aria-label="Kalivur, inicio"><Image className="brand-logo" src="/brand/kalivur.png" width={160} height={54} alt="Kalivur" priority/></Link><span>Tecnología y negocios</span></div><nav className="corporate-tabs" aria-label="Páginas de Kalivur">{pages.map(page=><Link key={page.href} href={page.href} aria-current={pathname===page.href?"page":undefined}>{page.label}</Link>)}</nav></Container></header>}

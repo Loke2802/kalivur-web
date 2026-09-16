@@ -1,10 +1,11 @@
 export const siteConfig = {
   name: "Kalivur",
-  description: "Empleados Digitales con IA para hacer avanzar tu empresa.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  description: "Kalivur conecta tecnología, diseño web e inteligencia artificial para acompañar el crecimiento de tu negocio.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kalivur.com",
   navigation: [
-    { label: "Soluciones", href: "/soluciones" }, { label: "Casos de uso", href: "/casos-de-uso" },
-    { label: "Nosotros", href: "/nosotros" }, { label: "Contacto", href: "/contacto" },
+    { label: "Quiénes somos", href: "/nosotros" }, { label: "Servicios", href: "/soluciones" },
+    { label: "Luri", href: "/luri" }, { label: "Kalivur Site", href: "/site" },
+    { label: "Intranet", href: "/intranet" },
   ],
 };
 export const contactConfig = { email: null, whatsappUrl: null, demoUrl: "/contacto" };

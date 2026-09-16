@@ -5,3 +5,13 @@ out/
 *.tsbuildinfo
 .env*
 !.env.example
+__pycache__/
+*.pyc
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+
+.luri-backend/
+.next-backup*/
+.next-production/
