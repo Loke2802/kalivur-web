@@ -3,7 +3,8 @@ import { PHASE_DEVELOPMENT_SERVER } from "next/constants.js";
 export default function config(phase) {
   return {
     output: "export",
-    distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next" : ".next-production",
+    distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next" : "out",
     images: { unoptimized: true },
   };
 }
+
