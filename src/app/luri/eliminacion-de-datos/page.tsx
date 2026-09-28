@@ -1,22 +1,20 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Container } from "@/components/layout/container";
 
 export const metadata: Metadata = {
-  title: "Eliminación de datos de Luri (borrador)",
-  description: "Instrucciones en revisión para solicitar la eliminación de datos de Luri.",
-  robots: { index: false, follow: false },
+  title: "Eliminación de datos de Luri",
+  description: "Cómo solicitar la eliminación de tus datos personales tratados mediante Luri.",
+  alternates: { canonical: "/luri/eliminacion-de-datos" },
 };
 
-export default function LuriDataDeletionDraftPage() {
+export default function LuriDataDeletionPage() {
   return (
     <section className="corporate-detail">
       <Container>
         <p className="eyebrow">LURI · PRIVACIDAD</p>
         <h1>Solicitar la eliminación de tus datos</h1>
-        <p className="lead mt-6">
-          Borrador para revisión. Estas instrucciones todavía no están
-          publicadas como procedimiento vigente.
-        </p>
+        <p className="lead mt-6">Última actualización: 27 de septiembre de 2026.</p>
         <div className="corporate-detail-content">
           <h2>Cómo presentar una solicitud</h2>
           <p>
@@ -30,27 +28,40 @@ export default function LuriDataDeletionDraftPage() {
             conversación. No envíes contraseñas, códigos de WhatsApp ni
             documentos de identidad completos por correo.
           </p>
-          <h2>Qué sucede después</h2>
+          <h2>Cómo atendemos la solicitud</h2>
           <p>
-            Revisaremos tu solicitud, verificaremos tu identidad de forma
-            proporcional y determinaremos qué datos están asociados a tu
-            conversación. Si el negocio que te atendió decide las finalidades
-            del tratamiento, coordinaremos con él la respuesta. Te
-            comunicaremos el resultado o la razón por la que algún dato deba
-            conservarse conforme a las obligaciones aplicables.
+            Revisaremos tu solicitud y verificaremos tu identidad de forma
+            proporcional. Si necesitamos información adicional para localizar
+            tus datos, te la pediremos por un canal adecuado. Si el negocio
+            que te atendió determina el tratamiento, coordinaremos con él
+            la respuesta.
           </p>
+          <p>
+            Evaluaremos la eliminación de los datos asociados a tu contacto y
+            conversación, incluido el historial y el contexto de IA cuando
+            exista. Te comunicaremos el resultado y su alcance o la razón
+            por la que algún dato deba conservarse conforme a las obligaciones
+            aplicables. La solicitud se atiende mediante revisión humana;
+            enviar el correo no ejecuta un borrado inmediato.
+          </p>
+          <h2>Copias y datos en otros servicios</h2>
           <p>
             La eliminación de la base activa y la expiración de copias de
-            seguridad o registros de proveedores son procesos distintos. No
-            afirmaremos que una copia externa se elimina de inmediato si no
-            podemos comprobarlo.
+            seguridad o registros de proveedores son procesos distintos.
+            Informaremos sobre las limitaciones que correspondan al caso.
+            Una solicitud a Luri no elimina tu cuenta de WhatsApp ni, por sí
+            sola, las copias que conserve el negocio que te atendió.
           </p>
-          <h2>Otras solicitudes</h2>
+          <h2>Responsable y otras solicitudes</h2>
           <p>
-            En el mismo correo puedes pedir información, acceso, rectificación
-            u oposición. Luis Angelo Echegaray Ayo atiende este canal de
-            privacidad desde Av Principal 727, Surquillo, Lima, Lima, Perú
-            15038.
+            Luis Angelo Echegaray Ayo atiende este canal de privacidad desde
+            Av Principal 727, Surquillo, Lima, Lima, Perú 15038. En el mismo
+            correo puedes pedir información, acceso, rectificación u oposición.
+          </p>
+          <p>
+            Consulta la{" "}
+            <Link href="/luri/privacidad">política de privacidad de Luri</Link>{" "}
+            para conocer los datos tratados, sus finalidades y destinatarios.
           </p>
         </div>
       </Container>
