@@ -9,7 +9,7 @@ const chatAvailable = Boolean(process.env.NEXT_PUBLIC_LURI_CHAT_URL);
 export function SiteChat(){
  const pathname=usePathname();
  const isSite=pathname==="/site"||pathname.startsWith("/site/");
- const contactName=isSite?"Kalivur Site":"Kalivur";
+ const contactName=isSite?"Kalivur Marketing Pro":"Kalivur";
  const whatsapp=`https://wa.me/${isSite?"51912896722":"51932996303"}?text=${encodeURIComponent(`Hola, quiero consultar por los servicios de ${contactName}.`)}`;
  const [open,setOpen]=useState(false); const [text,setText]=useState(""); const [busy,setBusy]=useState(false); const [error,setError]=useState("");
  const [messages,setMessages]=useState<Message[]>([{role:"assistant",text:chatAvailable ? "Hola, soy Luri, la asistente digital de Kalivur. ¿Qué te gustaría conocer de nuestros servicios?" : "Hola, soy Luri. Mi chat estará disponible próximamente. Mientras tanto, el equipo de Kalivur puede ayudarte por WhatsApp."}]);

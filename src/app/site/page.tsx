@@ -3,16 +3,16 @@ import { SiteLanding } from "@/components/site/site-landing";
 import { siteConfig } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Kalivur Site | Diseño de páginas web profesionales en Perú" },
-  description: "Diseñamos páginas web modernas, rápidas y profesionales para emprendedores, PYMES y empresas. Landing pages desde S/350. Cotiza por WhatsApp.",
+  title: { absolute: "Kalivur Marketing Pro | Redes, páginas web, publicidad e IA en Perú" },
+  description: "Conectamos estrategia, redes sociales, páginas web, campañas e inteligencia artificial para tu negocio. Conoce Kalivur Marketing Pro y cotiza por WhatsApp.",
   alternates: { canonical: `${siteConfig.url}/site` },
   openGraph: {
-    title: "Kalivur Site | Diseño de páginas web profesionales en Perú",
-    description: "Páginas web modernas, rápidas y pensadas para convertir visitas en oportunidades reales.",
+    title: "Kalivur Marketing Pro | Marketing y tecnología para tu negocio",
+    description: "Redes sociales, páginas web, campañas e inteligencia artificial con una estrategia conectada.",
     url: `${siteConfig.url}/site`,
     type: "website",
     locale: "es_PE",
-    siteName: "Kalivur Site",
+    siteName: "Kalivur Marketing Pro",
   },
 };
 

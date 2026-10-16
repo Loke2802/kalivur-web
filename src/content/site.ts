@@ -4,7 +4,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kalivur.com",
   navigation: [
     { label: "Quiénes somos", href: "/nosotros" }, { label: "Servicios", href: "/soluciones" },
-    { label: "Luri", href: "/luri" }, { label: "Kalivur Site", href: "/site" },
+    { label: "Luri", href: "/luri" }, { label: "Marketing Pro", href: "/site" },
     { label: "Intranet", href: "/intranet" },
   ],
 };
