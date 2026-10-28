@@ -1,5 +1,41 @@
 # Kalivur web → Luri
 
+## Durable web pilot (28 October 2026)
+
+The active implementation is now in the BotWA backend's `codex/luri-webchat-pilot`
+branch: `app/api/webchat_routes.py`, `app/application/webchat/service.py` and
+`docs/WEBCHAT_PILOT.md`. It preserves encrypted managed history and supports
+operator replies from the existing portal. No model calls are made.
+
+The widget uses a capability stored in sessionStorage, exact-origin checks and
+server-selected tenant/bot scope. It polls only while open/visible. Retries keep
+the same message UUID until acknowledged. HTTP errors preserve the draft;
+expired/revoked sessions require a new explicit submission. No transcript or
+provider credentials are stored in browser storage.
+
+Build-time configuration (off by default):
+
+```text
+NEXT_PUBLIC_LURI_CHAT_ENABLED=false
+NEXT_PUBLIC_LURI_CHAT_URL=https://<approved-pilot-api>/webchat
+```
+
+The new URL is the API base, without `/message`. Enabling requires setting true,
+validating the pilot backend, then rebuilding and publishing through the existing
+Sites procedure. Kalivur.com is the intended first pilot; do not expose a staging
+dataset without choosing and validating its scope. First validate with localhost
+or a preview and fictitious data. Do not add tokens to NEXT_PUBLIC variables.
+
+Rollback: flag false + rebuild/republication; also disable BOTWA_WEBCHAT_ENABLED
+in the backend. This preserves original history and does not enable WhatsApp or
+OpenAI. A multi-site embed loader and generative web responses are future work.
+
+## Historical prototype — not the installation procedure
+
+The standalone adapter and the following old instructions describe a stateless
+reference only. **Do not copy/install it alongside the durable pilot.** Its tests
+do not validate the new implementation; backend tests/test_webchat.py does.
+
 The website is a static Next.js export. The public chat connects directly over
 HTTPS to a dedicated read-only BotWA route. No API keys are sent to browsers.
 
