@@ -136,7 +136,7 @@ function Hero() {
             src="/images/echegaray-machining.jpg"
             alt={content.hero.alt}
             fill
-            preload
+            priority
             sizes="(max-width: 900px) 100vw, 52vw"
           />
           <div className={styles.imageOverlay} />

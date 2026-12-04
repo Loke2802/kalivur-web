@@ -1,25 +1,4 @@
 import Link from "next/link";
-
-export default function HomePage() {
-  return (
-    <main className="min-h-screen bg-[#f6f4ef] text-[#121417]">
-      <section className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center px-6 py-20">
-        <p className="mb-5 text-sm font-semibold uppercase tracking-[0.22em] text-[#5b4fc7]">Kalivur</p>
-        <h1 className="max-w-4xl text-5xl font-semibold tracking-[-0.04em] sm:text-7xl">
-          Empleados Digitales que trabajan alrededor de tu negocio.
-        </h1>
-        <p className="mt-7 max-w-2xl text-lg leading-8 text-[#5f6570]">
-          Sitio corporativo en desarrollo. Esta base también aloja demostraciones privadas de proyectos comerciales.
-        </p>
-        <div className="mt-9">
-          <Link
-            href="/metalmecanica-echegaray"
-            className="inline-flex rounded-xl bg-[#121417] px-5 py-3 font-semibold text-white transition hover:-translate-y-0.5"
-          >
-            Ver demo Metalmecánica Echegaray
-          </Link>
-        </div>
-      </section>
-    </main>
-  );
-}
+import { ArrowUpRight, Bot, Globe2, Building2 } from "lucide-react";
+import { Container } from "@/components/layout/container";
+export default function Home(){return <section className="corporate-detail corporate-overview"><Container><p className="eyebrow">BIENVENIDO A KALIVUR</p><h1>Tecnología, diseño<br/>y visión de negocio.</h1><p className="lead">Somos Kalivur. Desarrollamos soluciones digitales para ayudar a las empresas a comunicar, atender y crecer. Conoce quiénes somos y explora nuestras áreas de trabajo.</p><div className="business-grid"><Link className="business-card" href="/nosotros"><Building2 size={30}/><span className="business-category">LA EMPRESA</span><h3>Quiénes somos</h3><p>Nuestro propósito, nuestra forma de trabajar y la visión que conecta los servicios de Kalivur.</p><span className="business-link">Conocer Kalivur <ArrowUpRight size={18}/></span></Link><Link className="business-card" href="/luri"><Bot size={30}/><span className="business-category">ASISTENCIA DIGITAL</span><h3>Luri</h3><p>Conoce a nuestra asistente digital y cómo puede orientar a tus clientes con la información de tu negocio.</p><span className="business-link">Ir a Luri <ArrowUpRight size={18}/></span></Link><Link className="business-card" href="/site"><Globe2 size={30}/><span className="business-category">MARKETING + TECNOLOGÍA</span><h3>Kalivur Marketing Pro</h3><p>Conectamos redes sociales, páginas web, campañas e inteligencia artificial para tu negocio.</p><span className="business-link">Ir a Kalivur Marketing Pro <ArrowUpRight size={18}/></span></Link></div><div className="overview-news"><div><p className="eyebrow">KALIVUR MARKETING PRO</p><h2>Tu presencia digital, conectada.</h2><p>Nuestra propuesta integra estrategia, contenido, web y publicidad con un mismo objetivo comercial.</p></div><Link href="/site">Conocer Marketing Pro <ArrowUpRight size={18}/></Link></div></Container></section>}
