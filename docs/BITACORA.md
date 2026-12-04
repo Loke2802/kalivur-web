@@ -2,6 +2,21 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 2026-12-04 | Cambio 1: SEO y GEO base sin cambiar el diseño — Claudia
+
+- **Pedido de Angelo:** «¿no lo puedes hacer todo tú? Quiero que me hagas un SEO y GEO top». Mantener Kalivur Marketing Pro, landing desde S/250, clientes con dominio propio y las tres URLs legales de Luri. URL de la división: `/marketing-pro`.
+- **Hecho (rama `renovacion/01-seo-geo`):**
+  - `/marketing-pro` nueva, con la misma página de Kalivur Marketing Pro. `/site` se mantiene con canonical a `/marketing-pro` (el 301 se hará con el hosting propio). Menú, pie, portada, `/soluciones`, chat y WhatsApp reconocen ambas rutas.
+  - Precio fijo «desde S/250» (se quitó el interruptor `octoberOffer`). Sin «Kalivur Site» en textos visibles.
+  - `src/lib/seo.ts`: canonical, título, descripción, Open Graph y Twitter propios por página, con imagen para compartir de 1200×630 (logo negativo sobre navy #0F172A). Favicon, `icon.png` y `apple-icon.png` con el ícono social.
+  - Datos estructurados: Organization y WebSite en todas las páginas; ProfessionalService (912, Lima/Perú, desde S/250, Facebook) y FAQPage (las 9 preguntas de la página) en `/marketing-pro`. Sin dirección ni RUC.
+  - `public/llms.txt`, 404 en español, sitemap con `/marketing-pro`, sin `/site` y sin fechas falsas.
+  - Textos visibles: portada (identidad con «Lima, Perú»), una frase de `/marketing-pro` y «Lima, Perú» en el pie. Nada más del diseño cambió.
+- **Verificado:** `pnpm lint` y `pnpm typecheck` sin errores; `pnpm build` correcto (21 páginas). En `out/`: un canonical por página (el de `/site` apunta a `/marketing-pro`); `og:image` en todas; JSON-LD válido; FAQPage con 9 preguntas; «desde S/250»; 0 textos «Kalivur Site»; las URLs legales de Luri siguen iguales. Capturas antes/después en `docs/capturas/2026-12-04/`: solo cambian el precio, las dos frases y el pie.
+- **No verificado / riesgos:** el build de verificación usó las fuentes desde paquetes locales porque la nube no llega a Google Fonts (el build de Ramón usa las reales). Datos estructurados por confirmar en la Prueba de resultados enriquecidos después de publicar. El correo de `/marketing-pro` sigue sin funcionar.
+- **Archivos y commits:** ver el commit de esta rama.
+- **Único siguiente paso:** Angelo revisa las capturas y da el OK para publicar el Cambio 1.
+
 ## 2026-12-04 | Respaldo de las tres ramas locales — Ramón
 
 - **Pedido de Angelo:** respaldar las ramas de la copia antigua con los commits exactos, sin desplegar.

@@ -1,0 +1,25 @@
+# Kalivur
+
+> Kalivur es una empresa de tecnología de Lima, Perú. Su división Kalivur Marketing Pro diseña páginas web (landing pages desde S/250, webs corporativas y catálogos con pedidos por WhatsApp), gestiona redes sociales y prepara campañas digitales para negocios. Luri es su asistente digital con inteligencia artificial.
+
+Atiende a pequeñas y medianas empresas y emprendedores de Lima y de todo el Perú. El contacto comercial es por WhatsApp. Dominio y hosting se cotizan por separado; el alcance de cada proyecto se acuerda en una propuesta antes de empezar.
+
+## Kalivur Marketing Pro
+
+- [Kalivur Marketing Pro](https://kalivur.com/marketing-pro): páginas web, landing pages desde S/250, catálogos con WhatsApp, gestión de redes sociales, campañas en Meta e IA aplicada. Incluye proceso de trabajo y preguntas frecuentes.
+- WhatsApp: +51 912 896 722
+
+## Kalivur
+
+- [Inicio](https://kalivur.com/): qué es Kalivur y sus áreas.
+- [Servicios](https://kalivur.com/soluciones): resumen de los servicios.
+- [Quiénes somos](https://kalivur.com/nosotros)
+- [Contacto](https://kalivur.com/contacto)
+- WhatsApp: +51 932 996 303
+
+## Luri
+
+- [Luri](https://kalivur.com/luri): asistente digital de Kalivur que orienta a los clientes de un negocio con la información de ese negocio.
+- [Casos de uso de IA](https://kalivur.com/casos-de-uso)
+- [Política de privacidad de Luri](https://kalivur.com/luri/privacidad)
+- [Términos y condiciones de Luri](https://kalivur.com/luri/terminos)

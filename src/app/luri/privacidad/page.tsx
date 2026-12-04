@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/luri/privacidad",
   title: "Política de privacidad de Luri",
   description: "Conoce qué datos trata Luri, para qué los utiliza y cómo ejercer tus derechos.",
-  alternates: { canonical: "/luri/privacidad" },
-};
+});
 
 export default function LuriPrivacyPage() {
   return (

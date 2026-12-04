@@ -1,10 +1,11 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { MessageCircle, CalendarDays, Users } from "lucide-react";
 import { Container } from "@/components/layout/container";
 
-export const metadata: Metadata = { title: "Luri, tu aliada digital", description: "Conoce a Luri: atención, organización y tecnología al servicio de tu negocio. Una solución de Kalivur adaptada a tu empresa." };
+export const metadata: Metadata = pageMetadata({ path: "/luri", title: "Luri, asistente digital con inteligencia artificial", description: "Conoce a Luri: atención, organización y tecnología al servicio de tu negocio. Una solución de Kalivur adaptada a tu empresa." });
 
 export default function LuriPage() {
   return <section className="corporate-detail luri-page"><Container>

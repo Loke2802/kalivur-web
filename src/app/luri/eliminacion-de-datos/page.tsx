@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/luri/eliminacion-de-datos",
   title: "Eliminación de datos de Luri",
   description: "Cómo solicitar la eliminación de tus datos personales tratados mediante Luri.",
-  alternates: { canonical: "/luri/eliminacion-de-datos" },
-};
+});
 
 export default function LuriDataDeletionPage() {
   return (

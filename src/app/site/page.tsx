@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 import { SiteLanding } from "@/components/site/site-landing";
-import { siteConfig } from "@/content/site";
+import { MARKETING_PRO_PATH, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Kalivur Marketing Pro | Redes, páginas web, publicidad e IA en Perú" },
-  description: "Conectamos estrategia, redes sociales, páginas web, campañas e inteligencia artificial para tu negocio. Conoce Kalivur Marketing Pro y cotiza por WhatsApp.",
-  alternates: { canonical: `${siteConfig.url}/site` },
-  openGraph: {
-    title: "Kalivur Marketing Pro | Marketing y tecnología para tu negocio",
-    description: "Redes sociales, páginas web, campañas e inteligencia artificial con una estrategia conectada.",
-    url: `${siteConfig.url}/site`,
-    type: "website",
-    locale: "es_PE",
-    siteName: "Kalivur Marketing Pro",
-  },
-};
+/**
+ * Dirección anterior de Kalivur Marketing Pro. Muestra la misma página y le indica a Google
+ * que la dirección principal es /marketing-pro. Cuando haya hosting propio, /site se
+ * reemplaza por una redirección 301 a /marketing-pro.
+ */
+const base = pageMetadata({
+  path: MARKETING_PRO_PATH,
+  absolute: true,
+  siteName: "Kalivur Marketing Pro",
+  title: "Kalivur Marketing Pro | Páginas web y redes sociales en Lima, Perú",
+  description: "Diseño de páginas web, landing pages desde S/250, catálogos con WhatsApp, gestión de redes sociales y campañas digitales para negocios en Lima y todo el Perú. Cotiza por WhatsApp.",
+});
+export const metadata: Metadata = base;
 
-export default function SitePage() {
+export default function LegacySitePage() {
   return <SiteLanding />;
 }

@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/luri/terminos",
   title: "Términos y Condiciones de Uso de Luri",
   description: "Condiciones de uso del servicio Luri de Kalivur.",
-  alternates: { canonical: "/luri/terminos" },
-};
+});
 
 export default function LuriTermsPage() {
   return (
