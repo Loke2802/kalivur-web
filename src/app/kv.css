@@ -207,3 +207,6 @@
 .kv-luri-hero{display:flex;justify-content:center}.kv-luri-hero img{width:min(380px,80%);height:auto}
 .kv-steps-3{grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){.kv-steps-3{grid-template-columns:1fr}}
+.kv-project+.kv-project{margin-top:88px}
+.kv-project-alt{grid-template-columns:1fr 1.3fr}.kv-project-alt .kv-project-media{order:2}
+@media (max-width:900px){.kv-project+.kv-project{margin-top:64px}.kv-project-alt{grid-template-columns:1fr}.kv-project-alt .kv-project-media{order:0}}

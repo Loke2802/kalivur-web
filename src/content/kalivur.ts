@@ -71,6 +71,15 @@ export const projects: Project[] = [
     images: { desktop: "/proyectos/mundo-quechua-escritorio.webp", mobile: "/proyectos/mundo-quechua-celular.webp" },
   },
   {
+    name: "Qocha",
+    domain: "qocha.pe",
+    url: "https://qocha.pe",
+    sector: "Agua de mesa purificada, Lima",
+    summary: "Una web nueva, hecha a medida, para pedir agua a domicilio: catálogo con carrito que envía el pedido por WhatsApp y un panel para que la empresa actualice sus productos y precios.",
+    highlights: ["Video de portada", "Carrito a WhatsApp", "Panel de productos", "Libro de Reclamaciones virtual"],
+    images: { desktop: "/proyectos/qocha-escritorio.webp", mobile: "/proyectos/qocha-celular.webp" },
+  },
+  {
     name: "BRAID Ingeniería",
     domain: "braidingenieria.com",
     url: "https://braidingenieria.com",

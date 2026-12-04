@@ -2,6 +2,14 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 2026-12-04 | Qocha en Proyectos publicados — Claudia
+
+- **Pedido de Angelo:** «Qocha.pe ya está colgada».
+- **Hecho:** Qocha entra como segundo proyecto con imagen (escritorio y celular), alternado con Mundo Quechua. Las capturas salen de su propia compilación (`Loke2802/qocha-web`, solo lectura), sin el aviso de vista previa. Textos tomados de su estado y de qocha.pe.
+- **Verificado:** `pnpm build` y `pnpm lint` sin errores; captura de la sección en `docs/capturas/2026-12-04-rediseno/proyectos.png`. qocha.pe responde con la web nueva (sin WordPress).
+- **No verificado / riesgos:** ninguno nuevo. Sin publicar.
+- **Único siguiente paso:** Angelo revisa el rediseño y da el OK o sus cambios.
+
 ## 2026-12-04 | Rediseño completo de la web — Claudia
 
 - **Pedido de Angelo:** «¡Quiero rediseñar la web! ¿Por qué nos damos tanta vuelta?». Luego: «Avanza todo lo que se pueda, voy a descansar, tienes todos los permisos necesarios».

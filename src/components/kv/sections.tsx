@@ -55,31 +55,30 @@ export function Services() {
 }
 
 export function Projects() {
-  const [featured, ...rest] = projects;
+  const featured = projects.filter(p => p.images);
+  const rest = projects.filter(p => !p.images);
   return <section className="kv-section kv-section-dark" id="proyectos">
     <div className="kv-wrap">
       <div className="kv-head">
         <h2>Proyectos publicados</h2>
         <p>Webs de clientes que ya trabajan con su propio dominio. Entra y revísalas tú mismo.</p>
       </div>
-      <article className="kv-project">
+      {featured.map((p, i) => <article className={`kv-project${i % 2 ? " kv-project-alt" : ""}`} key={p.domain}>
         <div className="kv-project-media">
-          {featured.images && <>
-            <div className="kv-browser">
-              <div className="kv-browser-bar" aria-hidden="true"><i /><i /><i /><span>{featured.domain}</span></div>
-              <Image src={featured.images.desktop} alt={`Web de ${featured.name} en escritorio`} width={1200} height={717} />
-            </div>
-            <div className="kv-phone"><Image src={featured.images.mobile} alt={`Web de ${featured.name} en celular`} width={480} height={1039} /></div>
-          </>}
+          <div className="kv-browser">
+            <div className="kv-browser-bar" aria-hidden="true"><i /><i /><i /><span>{p.domain}</span></div>
+            <Image src={p.images!.desktop} alt={`Web de ${p.name} en escritorio`} width={1200} height={717} />
+          </div>
+          <div className="kv-phone"><Image src={p.images!.mobile} alt={`Web de ${p.name} en celular`} width={480} height={1039} /></div>
         </div>
         <div>
-          <p className="kv-project-sector">{featured.sector}</p>
-          <h3>{featured.name}</h3>
-          <p>{featured.summary}</p>
-          <ul className="kv-pills">{featured.highlights.map(h => <li key={h}>{h}</li>)}</ul>
-          <a className="kv-link" href={featured.url} {...ext}>Visitar {featured.domain}</a>
+          <p className="kv-project-sector">{p.sector}</p>
+          <h3>{p.name}</h3>
+          <p>{p.summary}</p>
+          <ul className="kv-pills">{p.highlights.map(h => <li key={h}>{h}</li>)}</ul>
+          <a className="kv-link" href={p.url} {...ext}>Visitar {p.domain}</a>
         </div>
-      </article>
+      </article>)}
       {rest.map(p => <article className="kv-project-more" key={p.domain}>
         <div>
           <p className="kv-project-sector">{p.sector}</p>
