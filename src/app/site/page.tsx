@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SiteLanding } from "@/components/site/site-landing";
+import { MarketingProPage } from "@/components/kv/marketing-pro-page";
 import { MARKETING_PRO_PATH, pageMetadata } from "@/lib/seo";
 
 /**
@@ -17,5 +17,5 @@ const base = pageMetadata({
 export const metadata: Metadata = base;
 
 export default function LegacySitePage() {
-  return <SiteLanding />;
+  return <MarketingProPage />;
 }

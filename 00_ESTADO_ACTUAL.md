@@ -15,16 +15,17 @@ Web de Kalivur (kalivur.com) y de su división **Kalivur Marketing Pro** (`/site
 - kalivur.com en línea: 11 URLs en el sitemap (portada, nosotros, soluciones, casos de uso, contacto, /site, Luri y sus 3 páginas legales, /metalmecanica-echegaray). Google tiene indexadas 9.
 - El contenido de `main` es idéntico al de `a03e38b` (lo que está publicado).
 
-## Cambio 1 de la renovación: listo en la rama `renovacion/01-seo-geo` (sin publicar)
-SEO y GEO base sin cambiar el diseño: precio fijo desde S/250; sin "Kalivur Site"; Kalivur Marketing Pro en `/marketing-pro` (`/site` muestra lo mismo con canonical a `/marketing-pro`); canonical, título, descripción e imagen para compartir propios en cada página; favicon; datos estructurados (Organization, WebSite, ProfessionalService, FAQPage); `llms.txt`; 404 en español; sitemap con `/marketing-pro` y sin fechas falsas. Detalle en `docs/BITACORA.md`.
+## Rediseño: listo en la rama `renovacion/02-rediseno` (sin publicar)
+Incluye el Cambio 1 (SEO y GEO base, rama `renovacion/01-seo-geo`) y el rediseño completo pedido por Angelo el 04/12: sistema visual nuevo (`src/app/kv.css`, navy #0F172A + turquesa #10BFA9, títulos en Sora y textos en Inter), menú y pie nuevos, portada con Mundo Quechua como proyecto real, `/marketing-pro` con servicios, precio desde S/250, proceso, proyectos y preguntas frecuentes, y Luri, Nosotros, Contacto, Servicios, Casos de uso y 404 rehechos. La demo de Echegaray se muestra sin el menú ni el chat de Kalivur. Capturas en `docs/capturas/2026-12-04-rediseno/`. Detalle en `docs/BITACORA.md`.
 
 ## Qué falta
-- **Publicar el Cambio 1** (con el OK de Angelo): unir la rama a `main`, compilar y publicar con Sites (Ramón). Después, Claudia verifica en vivo.
-- **Correo `kalivur.site@kalivur.com`** (aparece en `/marketing-pro`): hoy no llega a nadie. Pendiente: reenvío en Cloudflare o quitarlo.
-- **Hosting propio** (Angelo lo compra más adelante): entonces 301 de `/site` → `/marketing-pro` y de www → sin www, y correos @kalivur.com. No tocar el registro `staging-api` (Luri en DigitalOcean).
+- **Revisión de Angelo** del rediseño y OK para publicar: unir a `main`, compilar y publicar con Sites (Ramón). Después, Claudia verifica en vivo.
+- **Correos @kalivur.com no existen:** `kalivur.site@kalivur.com` (Contacto) y `administracion@kalivur.com` (Política de privacidad de Luri, la usa Meta). Recuperarlos con el hosting o reenviarlos desde Cloudflare.
+- **Proyectos:** solo Mundo Quechua tiene capturas. BRAID va sin imagen (las capturas guardadas tienen textos provisionales). Sumar Qocha y Echegaray cuando tengan su dominio.
+- **Hosting propio** (Angelo, más adelante): 301 de `/site` y de www; correos. No tocar el registro `staging-api`.
 - **Search Console:** el dominio tiene un TXT de verificación de Google; Angelo busca con qué cuenta.
-- **Chat de Luri activo** (decisión de Angelo): depende de unir y publicar el servidor del chat en BotWA-Starter (`codex/luri-webchat-pilot`, sin unir) y de la rama `respaldo/local-luri-webchat-pilot` de este repositorio.
-- **Fase 2:** páginas por servicio (páginas web, redes, precios), proyectos de clientes con dominio propio, portada (por decidir), Intranet fuera del menú.
+- **Chat de Luri activo:** depende del servidor del chat en BotWA-Starter (`codex/luri-webchat-pilot`, sin unir) y de `respaldo/local-luri-webchat-pilot` de este repositorio.
+- **Limpieza:** `src/components/site/`, `layout/navbar.tsx`, `layout/footer.tsx` y `sections/home-sections.tsx` ya no se usan; se pueden mover a historial.
 
 ## Único siguiente paso
-Angelo revisa las capturas de `docs/capturas/2026-12-04/` y da el OK para publicar el Cambio 1.
+Angelo revisa el rediseño (capturas y vista previa) y da el OK o sus cambios.

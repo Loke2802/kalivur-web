@@ -1,0 +1,89 @@
+/** Contenido comercial de la web renovada (diciembre 2026). Solo datos reales y aprobados por Angelo. */
+
+export const contacts = {
+  marketingPro: { label: "Kalivur Marketing Pro", phone: "+51 912 896 722", number: "51912896722" },
+  kalivur: { label: "Kalivur y Luri", phone: "+51 932 996 303", number: "51932996303" },
+} as const;
+
+/** Enlace de WhatsApp con mensaje armado. */
+export const whatsapp = (text: string, number: string = contacts.marketingPro.number) =>
+  `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+
+export const ctaQuote = whatsapp("Hola, quiero cotizar una página web para mi negocio.");
+
+export type Service = { id: string; title: string; summary: string; items: string[]; message: string; cta: string };
+
+export const webService: Service = {
+  id: "paginas-web",
+  title: "Páginas web",
+  summary: "Tu negocio, explicado con claridad y con un camino directo a tu WhatsApp. Diseño propio, pensado primero para el celular.",
+  items: [
+    "Landing page: una página enfocada en tu oferta, desde S/250.",
+    "Web corporativa: una página por cada servicio, para aparecer en más búsquedas.",
+    "Catálogo con pedidos por WhatsApp y panel para cargar tus productos.",
+    "Tienda virtual con pago en línea, cuando tu negocio lo necesita.",
+  ],
+  message: "Hola, quiero cotizar una página web para mi negocio.",
+  cta: "Cotizar mi página web",
+};
+
+export const otherServices: Service[] = [
+  {
+    id: "redes-sociales",
+    title: "Redes sociales",
+    summary: "Planificamos tu comunicación, diseñamos las publicaciones y te mostramos el calendario antes de publicar.",
+    items: ["Calendario mensual", "Diseño y textos", "Programación de publicaciones"],
+    message: "Hola, quiero información sobre la gestión de redes sociales para mi negocio.",
+    cta: "Consultar por redes sociales",
+  },
+  {
+    id: "campanas",
+    title: "Campañas en Meta",
+    summary: "Definimos el objetivo, preparamos los anuncios y seguimos las métricas acordadas en Facebook e Instagram.",
+    items: ["Objetivo y público", "Piezas para anuncios", "Reporte de resultados"],
+    message: "Hola, quiero información sobre campañas de publicidad para mi negocio.",
+    cta: "Consultar por campañas",
+  },
+  {
+    id: "branding",
+    title: "Branding",
+    summary: "Logo, colores y tipografías para que tu marca se reconozca igual en la web, en redes y en tu local.",
+    items: ["Logo y variantes", "Paleta y tipografías", "Aplicaciones básicas"],
+    message: "Hola, quiero información sobre branding para mi negocio.",
+    cta: "Consultar por branding",
+  },
+];
+
+export type Project = {
+  name: string; domain: string; url: string; sector: string; summary: string; highlights: string[];
+  images?: { desktop: string; mobile: string };
+};
+
+/** Clientes con dominio propio (decisión de Angelo, 04/12/2026). */
+export const projects: Project[] = [
+  {
+    name: "Cervecería Mundo Quechua",
+    domain: "mundoquechua.pe",
+    url: "https://mundoquechua.pe",
+    sector: "Cerveza artesanal, Cusco",
+    summary: "Una web con la identidad andina de la marca: video de portada, una página por cerveza y un camino directo para bares y distribuidores.",
+    highlights: ["Español e inglés", "Video de portada", "Pedidos por WhatsApp", "Página para distribuidores"],
+    images: { desktop: "/proyectos/mundo-quechua-escritorio.webp", mobile: "/proyectos/mundo-quechua-celular.webp" },
+  },
+  {
+    name: "BRAID Ingeniería",
+    domain: "braidingenieria.com",
+    url: "https://braidingenieria.com",
+    sector: "Ingeniería y formación",
+    summary: "Web corporativa en WordPress con servicios, productos digitales y cuentas de usuario, que el propio cliente puede actualizar.",
+    highlights: ["WordPress administrable", "Productos digitales", "Cuentas de usuario"],
+  },
+];
+
+export const steps = [
+  { title: "Conversamos", text: "Nos cuentas por WhatsApp qué vendes, a quién y qué necesitas lograr." },
+  { title: "Te proponemos", text: "Recibes una propuesta con el alcance, el precio y el plazo. Empezamos cuando la apruebas." },
+  { title: "Diseñamos", text: "Preparamos los textos y el diseño con tu información y tus fotos." },
+  { title: "Revisas", text: "Ves la web en un enlace de prueba y pides los ajustes antes de publicar." },
+  { title: "Publicamos", text: "La web sale con tu dominio, lista para Google y conectada a tu WhatsApp." },
+];

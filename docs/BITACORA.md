@@ -2,6 +2,21 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 2026-12-04 | Rediseño completo de la web — Claudia
+
+- **Pedido de Angelo:** «¡Quiero rediseñar la web! ¿Por qué nos damos tanta vuelta?». Luego: «Avanza todo lo que se pueda, voy a descansar, tienes todos los permisos necesarios».
+- **Hecho (rama `renovacion/02-rediseno`, sobre `renovacion/01-seo-geo`):**
+  - Sistema visual nuevo en `src/app/kv.css`: colores del logo (navy #0F172A, azul #1B2F6B, turquesa #10BFA9), Sora para títulos e Inter para textos, foco visible y `prefers-reduced-motion`.
+  - Menú nuevo con el logo de Kalivur Marketing Pro, menú para celular y botón «Cotizar por WhatsApp» (912). Pie nuevo con servicios, Kalivur, los dos WhatsApp, las páginas legales de Luri y «Acceso clientes» (la Intranet salió del menú).
+  - Portada: Kalivur Marketing Pro al frente, con la web real de Mundo Quechua (captura de su propia compilación, escritorio y celular), compromisos, servicios, proyectos (Mundo Quechua y BRAID), proceso, Luri y llamado final.
+  - `/marketing-pro` (y `/site`): servicios, precio desde S/250, proceso, proyectos y 9 preguntas frecuentes. Luri, Nosotros, Contacto, Servicios, Casos de uso y 404 rehechos con los mismos textos de antes. El formulario de registro de contactos se mantiene.
+  - El WhatsApp flotante usa el 912 en toda la web y el 932 en Luri, Casos de uso e Intranet. La demo de Echegaray se muestra sin el menú, el pie ni el chat de Kalivur.
+  - Contenido en `src/content/kalivur.ts`. Luri en WebP (1 MB → 49 KB).
+- **Verificado:** `pnpm lint`, `pnpm typecheck` y `pnpm build` sin errores (21 páginas). Sin desborde horizontal a 390 y 1440 px en 10 páginas. Un H1 por página, canonical y datos estructurados intactos, las 3 URLs legales de Luri iguales. Capturas en `docs/capturas/2026-12-04-rediseno/`.
+- **No verificado / riesgos:** fuentes del build de verificación tomadas de paquetes locales (la nube no llega a Google Fonts). No se publicó nada. Los correos @kalivur.com mostrados no funcionan.
+- **Archivos y commits:** ver los commits de esta rama.
+- **Único siguiente paso:** Angelo revisa el rediseño y da el OK o sus cambios.
+
 ## 2026-12-04 | Cambio 1: SEO y GEO base sin cambiar el diseño — Claudia
 
 - **Pedido de Angelo:** «¿no lo puedes hacer todo tú? Quiero que me hagas un SEO y GEO top». Mantener Kalivur Marketing Pro, landing desde S/250, clientes con dominio propio y las tres URLs legales de Luri. URL de la división: `/marketing-pro`.

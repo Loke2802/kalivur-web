@@ -3,13 +3,14 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MessageCircle, Send, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import styles from "./site-chat.module.css";
-import { isMarketingProPath } from "@/lib/seo";
 type Message = {role:"user"|"assistant";text:string};
 const chatAvailable = Boolean(process.env.NEXT_PUBLIC_LURI_CHAT_URL);
 
 export function SiteChat(){
  const pathname=usePathname();
- const isSite=isMarketingProPath(pathname);
+ // Luri y la IA usan el WhatsApp de Kalivur (932); el resto de la web vende Kalivur Marketing Pro (912).
+ const isLuri=["/luri","/casos-de-uso","/intranet"].some(p=>pathname===p||pathname.startsWith(`${p}/`));
+ const isSite=!isLuri;
  const contactName=isSite?"Kalivur Marketing Pro":"Kalivur";
  const whatsapp=`https://wa.me/${isSite?"51912896722":"51932996303"}?text=${encodeURIComponent(`Hola, quiero consultar por los servicios de ${contactName}.`)}`;
  const [open,setOpen]=useState(false); const [text,setText]=useState(""); const [busy,setBusy]=useState(false); const [error,setError]=useState("");
