@@ -1,6 +1,7 @@
+import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import { MessageCircle } from "lucide-react";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { ctaQuote } from "@/content/kalivur";
 import { FinalCta, PortfolioFull } from "@/components/kv/sections";
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PortfolioPage() {
   return <>
+    <JsonLd data={breadcrumbJsonLd([{ name: "Portafolio", path: "/proyectos" }])} />
     <section className="kv-page-hero"><div className="kv-wrap">
       <p className="kv-eyebrow">Portafolio</p>
       <h1>Webs que ya trabajan para nuestros clientes</h1>

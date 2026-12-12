@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BookOpen } from "lucide-react";
 import { contacts, whatsapp } from "@/content/kalivur";
+import { empresa, PENDIENTE } from "@/content/empresa";
 
 export function KvFooter() {
   return <footer className="kv-footer">
@@ -8,7 +10,8 @@ export function KvFooter() {
       <div className="kv-footer-grid">
         <div>
           <Image src="/brand/kalivur-logo-negativo.png" alt="Kalivur" width={600} height={141} />
-          <p>Empresa de tecnología de Lima, Perú. Páginas web, redes y campañas con Kalivur Marketing Pro, e inteligencia artificial con Luri.</p>
+          <p>Empresa de tecnología de Lima, Perú. Páginas web, redes y campañas con Kalivur Marketing Pro, e inteligencia artificial con Luri y Kali.</p>
+          <Link className="kv-lr-badge" href="/libro-de-reclamaciones"><BookOpen size={22} aria-hidden="true" /><span>Libro de<br />Reclamaciones</span></Link>
         </div>
         <div>
           <h2>Kalivur Marketing Pro</h2>
@@ -25,6 +28,8 @@ export function KvFooter() {
             <li><Link href="/nosotros">Nosotros</Link></li>
             <li><Link href="/proyectos">Portafolio</Link></li>
             <li><Link href="/luri">Luri</Link></li>
+            <li><Link href="/kali">Kali</Link></li>
+            <li><Link href="/intranet">Portal de Luri</Link></li>
             <li><Link href="/contacto">Contacto</Link></li>
           </ul>
         </div>
@@ -36,12 +41,13 @@ export function KvFooter() {
         </div>
       </div>
       <div className="kv-footer-bottom">
-        <span>© {new Date().getFullYear()} Kalivur. Lima, Perú.</span>
+        <span>© {new Date().getFullYear()} Kalivur · {empresa.titular} · RUC {empresa.ruc ?? PENDIENTE} · {empresa.domicilio}</span>
         <nav aria-label="Legal y accesos">
+          <Link href="/privacidad">Privacidad</Link>
+          <Link href="/libro-de-reclamaciones">Libro de Reclamaciones</Link>
           <Link href="/luri/privacidad">Privacidad de Luri</Link>
           <Link href="/luri/eliminacion-de-datos">Eliminación de datos</Link>
           <Link href="/luri/terminos">Términos de Luri</Link>
-          <Link href="/intranet">Acceso clientes</Link>
         </nav>
       </div>
     </div>

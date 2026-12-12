@@ -38,23 +38,23 @@ export function ContactRegistration() {
     }
   }
 
-  return <div className="contact-option">
+  return <div className="kv-panel kv-contact-reg">
     <h2>Registra tu contacto</h2>
     {process.env.NEXT_PUBLIC_LURI_CONTACTS_ENVIRONMENT === "staging" &&
       <p><strong>Entorno de pruebas: utiliza únicamente datos ficticios.</strong></p>}
     <p>Déjanos tu nombre y WhatsApp para consultar por los servicios de Kalivur.</p>
-    <form method="post" onSubmit={submit} className="grid max-w-xl gap-4">
-      <label className="grid gap-2">Nombre
-        <input className="rounded border p-3" name="name" autoComplete="name" required minLength={2} maxLength={120} disabled={busy}/>
+    <form method="post" onSubmit={submit} className="kv-lr-form">
+      <label>Nombre
+        <input name="name" autoComplete="name" required minLength={2} maxLength={120} disabled={busy}/>
       </label>
-      <label className="grid gap-2">WhatsApp con código de país
-        <input className="rounded border p-3" name="whatsapp" type="tel" autoComplete="tel" placeholder="+51 seguido de tu número" pattern="\+[1-9][0-9]{7,14}" required disabled={busy} aria-describedby="phone-help"/>
+      <label>WhatsApp con código de país
+        <input name="whatsapp" type="tel" autoComplete="tel" placeholder="+51 seguido de tu número" pattern="\+[1-9][0-9]{7,14}" required disabled={busy} aria-describedby="phone-help"/>
       </label>
-      <span id="phone-help" className="text-sm">Incluye + y código de país, sin espacios.</span>
-      <label className="flex items-start gap-3"><input className="mt-1" type="checkbox" name="consent" required disabled={busy}/>
+      <span id="phone-help" className="kv-lr-help">Incluye + y código de país, sin espacios.</span>
+      <label className="kv-lr-check"><input type="checkbox" name="consent" required disabled={busy}/>
         <span>Autorizo a Kalivur a guardar mi nombre y WhatsApp para atender mi consulta sobre sus servicios. Esto no me suscribe a publicidad. Puedo solicitar la eliminación de mis datos en kalivur.site@kalivur.com.</span>
       </label>
-      <button className="button w-fit" disabled={busy || !ready} type="submit">{busy ? "Guardando…" : "Registrar contacto"}</button>
+      <button className="kv-btn kv-btn-primary" disabled={busy || !ready} type="submit">{busy ? "Guardando…" : "Registrar contacto"}</button>
       <noscript>Activa JavaScript para registrar tu contacto o escríbenos por WhatsApp.</noscript>
       <p role="status" aria-live="polite">{message}</p>
     </form>

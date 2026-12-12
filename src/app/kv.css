@@ -238,7 +238,55 @@
 .kv-division-luri-head h3{font-size:2rem;margin:0}
 .kv-division-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:auto}
 .kv-division{position:relative}
-.kv-division-badge{position:absolute;top:22px;right:22px;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--kv-teal);background:rgba(16,191,169,.12);padding:6px 12px;border-radius:999px}
+.kv-division-badge{position:absolute;top:22px;right:22px;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:#0A6B5F;background:rgba(16,191,169,.14);padding:6px 12px;border-radius:999px}
 .kv-kali-mark{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--kv-teal),#1B2F6B);color:#fff}
 @media (max-width:1100px){.kv-divisions{grid-template-columns:1fr 1fr}.kv-division-kali{grid-column:1/-1}}
 @media (max-width:860px){.kv-divisions{grid-template-columns:1fr}.kv-division{padding:26px}}
+
+/* Portal en el encabezado */
+.kv-header-portal{font-size:.92rem;font-weight:600;color:var(--kv-ink,#0F172A);text-decoration:none;padding:8px 4px;white-space:nowrap}
+.kv-header-portal:hover{color:var(--kv-teal)}
+@media (max-width:1180px){.kv-header-portal{display:none}}
+
+/* Libro de Reclamaciones */
+.kv-lr-badge{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border:1px solid var(--kv-line-dark);border-radius:12px;color:#fff!important;font-weight:600;line-height:1.2;font-size:.9rem}
+.kv-lr-badge:hover{border-color:var(--kv-teal);text-decoration:none!important}
+.kv-lr{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:start}
+.kv-lr-proveedor{background:var(--kv-ice,#F1F5F9);border-radius:var(--kv-radius);padding:26px;position:sticky;top:100px}
+.kv-lr-proveedor h2{font-size:1.25rem;margin:0 0 14px}
+.kv-lr-proveedor dl{margin:0 0 16px;display:grid;gap:4px}
+.kv-lr-proveedor dt{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--kv-muted);margin-top:8px}
+.kv-lr-proveedor dd{margin:0;font-weight:600;color:var(--kv-ink,#0F172A);overflow-wrap:anywhere}
+.kv-pendiente{background:#FEF3C7;color:#92400E;padding:2px 8px;border-radius:6px;font-weight:600}
+.kv-lr-form{display:grid;gap:26px}
+.kv-lr-form fieldset{border:1px solid var(--kv-line);border-radius:var(--kv-radius);padding:24px;margin:0;display:grid;gap:16px}
+.kv-lr-form legend{font-family:var(--font-sora),sans-serif;font-weight:700;font-size:1.1rem;padding:0 8px;color:var(--kv-ink,#0F172A)}
+.kv-lr-form label{display:grid;gap:6px;font-weight:600;font-size:.95rem;color:var(--kv-ink,#0F172A)}
+.kv-lr-form input:not([type=checkbox]):not([type=radio]),.kv-lr-form textarea{font:inherit;font-weight:400;padding:12px 14px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:#0F172A;width:100%;box-sizing:border-box}
+.kv-lr-form input:focus,.kv-lr-form textarea:focus{outline:3px solid rgba(16,191,169,.35);border-color:var(--kv-teal)}
+.kv-lr-form [aria-invalid=true]{border-color:#DC2626!important}
+.kv-lr-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kv-lr-wide{grid-column:1/-1}
+.kv-lr-check{display:flex!important;align-items:flex-start;gap:10px;font-weight:400!important}
+.kv-lr-check input{margin-top:4px;width:18px;height:18px;flex:none}
+.kv-lr-radios{display:flex;gap:22px}
+.kv-lr-radios label{display:flex;align-items:center;gap:8px;font-weight:600}
+.kv-lr-help{font-size:.9rem;line-height:1.6;color:var(--kv-muted);margin:0}
+.kv-lr-error{background:#FEE2E2;color:#991B1B;padding:12px 16px;border-radius:10px;margin:0}
+.kv-lr-trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.kv-lr-ok{border:2px solid var(--kv-teal);border-radius:var(--kv-radius);padding:30px;display:grid;gap:12px}
+.kv-lr-ok h2{margin:0}.kv-lr-ok p{margin:0;line-height:1.7}
+.kv-lr-num{font-size:1.2rem}
+@media (max-width:900px){.kv-lr{grid-template-columns:1fr}.kv-lr-proveedor{position:static}.kv-lr-grid{grid-template-columns:1fr}}
+@media print{.kv-header,.kv-footer,.kv-page-hero,.kv-lr-proveedor{display:none!important}}
+
+/* Kali */
+.kv-kali-hero{display:grid;place-items:center;min-height:320px}
+.kv-kali-mark-xl{width:220px;height:220px;box-shadow:0 30px 80px -30px rgba(16,191,169,.6)}
+
+/* Páginas legales */
+.kv-legal ul,.kv-legal ol{color:var(--kv-muted);line-height:1.8;font-size:1.05rem;padding-left:1.3em;margin:0 0 18px}
+.kv-legal li{margin:0 0 6px}
+.kv-legal h2:first-child{margin-top:0}
+.kv-legal h3{font-size:1.25rem;margin:28px 0 10px}
+.kv-legal a{color:#0A6B5F;text-decoration:underline}

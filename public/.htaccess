@@ -1,6 +1,6 @@
 # kalivur.com en el VPS de Kalivur (HestiaCP: nginx delante de Apache).
 # La web es una exportación estática de Next.js: cada página es un archivo .html.
-Options -MultiViews
+Options -MultiViews -Indexes
 DirectorySlash Off
 RewriteEngine On
 
@@ -23,8 +23,25 @@ RewriteRule ^(.+)$ $1.html [L]
 
 ErrorDocument 404 /404.html
 
+# Configuración interna del Libro de Reclamaciones: no se sirve.
+<Files "_reclamos-config.php">
+  Require all denied
+</Files>
+
 <IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   <FilesMatch "\.(js|css|woff2|webp|png|svg|ico)$">
     Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # Las páginas se revisan siempre (cambian con cada publicación).
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Archivos internos de Next.js (.txt de cada página): no se indexan. llms.txt y robots.txt sí.
+  <FilesMatch "^(?!llms|robots).*\.txt$">
+    Header set X-Robots-Tag "noindex"
   </FilesMatch>
 </IfModule>

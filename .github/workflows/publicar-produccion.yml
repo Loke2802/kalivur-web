@@ -1,0 +1,57 @@
+name: Publicar kalivur.com (producción)
+
+# Publica kalivur.com en el VPS de Kalivur (HestiaCP). SOLO a mano y SOLO con el OK de Angelo.
+# Antes de usarlo: seguir docs/PASO_A_PRODUCCION_VPS.md (dominio en Hestia, cuenta FTP
+# «kalivur_prod» y secreto KALIVUR_PROD_FTP_PASSWORD). No corre con ningún push.
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmar:
+        description: "Escribe PUBLICAR para subir la rama main a kalivur.com"
+        required: true
+
+concurrency:
+  group: publicar-produccion
+  cancel-in-progress: false
+
+jobs:
+  produccion:
+    if: github.ref == 'refs/heads/main' && inputs.confirmar == 'PUBLICAR'
+    runs-on: ubuntu-latest
+    env:
+      FTP_PASSWORD: ${{ secrets.KALIVUR_PROD_FTP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      - name: Revisar que no quede la marca de vista previa
+        run: |
+          if grep -q "Disallow: /$" out/robots.txt; then echo "::error::robots.txt bloquea todo"; exit 1; fi
+          if grep -q 'X-Robots-Tag "noindex, nofollow"' out/.htaccess; then echo "::error::.htaccess tiene noindex"; exit 1; fi
+          if grep -rq "Por confirmar" out/*.html; then echo "::warning::Hay datos «Por confirmar» publicados (por ejemplo, el RUC)."; fi
+      - name: Falta la contraseña
+        if: env.FTP_PASSWORD == ''
+        run: |
+          echo "::error::Falta el secreto KALIVUR_PROD_FTP_PASSWORD."
+          exit 1
+      - name: Subir out/ a kalivur.com
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: panel.kalivur.com
+          username: kalivur_prod
+          password: ${{ secrets.KALIVUR_PROD_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          security: loose
+          local-dir: ./out/
+          server-dir: ./home/kalivur_prod/public_html/

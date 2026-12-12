@@ -35,11 +35,15 @@ export const organizationJsonLd = {
       "@id": url("/#organizacion"),
       name: "Kalivur",
       url: url("/"),
-      logo: url("/brand/kalivur-marketing-pro-logo.png"),
-      description: "Empresa de tecnología de Lima, Perú. Desarrolla páginas web, marketing digital e inteligencia artificial aplicada a negocios.",
+      logo: url("/brand/kalivur-logo.png"),
+      description: "Empresa de tecnología de Lima, Perú. Desarrolla páginas web y marketing digital con Kalivur Marketing Pro, y asistentes con inteligencia artificial en WhatsApp: Luri para negocios y Kali, secretaria personal.",
+      address: { "@type": "PostalAddress", streetAddress: "Av. Principal 727", addressLocality: "Surquillo", addressRegion: "Lima", postalCode: "15038", addressCountry: "PE" },
+      founder: { "@type": "Person", name: "Luis Angelo Echegaray Ayo" },
       areaServed: { "@type": "Country", name: "Perú" },
       contactPoint: [{ "@type": "ContactPoint", telephone: "+51 912 896 722", contactType: "customer service", areaServed: "PE", availableLanguage: "es" }],
       subOrganization: { "@id": url(`${MARKETING_PRO_PATH}#agencia`) },
+      brand: [{ "@id": url("/luri#producto") }, { "@id": url("/kali#producto") }],
+      sameAs: ["https://www.facebook.com/kalivurmarketingpro"],
     },
     {
       "@type": "WebSite",
@@ -85,4 +89,40 @@ export const marketingProJsonLd = (faqs: readonly (readonly [string, string])[])
       mainEntity: faqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
     },
   ],
+});
+
+/** Luri: plataforma de atención por WhatsApp para negocios (se cotiza según alcance). */
+export const luriJsonLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": url("/luri#producto"),
+  name: "Luri",
+  url: url("/luri"),
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web, WhatsApp",
+  description: "Asistente digital de Kalivur que usa la información de cada negocio para orientar a sus clientes por WhatsApp, ordenar sus consultas y avisar cuando alguien necesita hablar con una persona.",
+  image: url("/brand/luri-character.webp"),
+  publisher: { "@id": url("/#organizacion") },
+  inLanguage: "es",
+});
+
+/** Kali: secretaria personal con IA en WhatsApp. */
+export const kaliJsonLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": url("/kali#producto"),
+  name: "Kali",
+  url: url("/kali"),
+  applicationCategory: "LifestyleApplication",
+  operatingSystem: "WhatsApp",
+  description: "Secretaria con inteligencia artificial en WhatsApp que ayuda a organizar el día con recordatorios.",
+  publisher: { "@id": url("/#organizacion") },
+  inLanguage: "es",
+});
+
+/** Migas de pan para páginas internas. */
+export const breadcrumbJsonLd = (items: { name: string; path: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [{ name: "Inicio", path: "/" }, ...items].map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: url(it.path) })),
 });

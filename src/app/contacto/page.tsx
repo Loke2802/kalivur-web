@@ -1,6 +1,7 @@
+import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import { MessageCircle } from "lucide-react";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { ContactRegistration } from "@/components/contact-registration";
 import { contacts, whatsapp } from "@/content/kalivur";
 
@@ -10,6 +11,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export default function ContactPage() {
   return <>
+    <JsonLd data={breadcrumbJsonLd([{ name: "Contacto", path: "/contacto" }])} />
     <section className="kv-page-hero"><div className="kv-wrap">
       <p className="kv-eyebrow">Contacto</p>
       <h1>Conversemos sobre tu negocio</h1>

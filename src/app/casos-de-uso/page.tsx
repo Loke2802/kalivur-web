@@ -1,6 +1,7 @@
+import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { useCases } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({ path: "/casos-de-uso", title: "Casos de uso de inteligencia artificial", description: "Cómo la inteligencia artificial puede ayudar en la atención, las ventas y las operaciones de clínicas, spas y empresas de servicios en Perú." });
@@ -9,6 +10,7 @@ const tasks = ["Responder preguntas frecuentes y orientar a cada persona.", "Reg
 
 export default function UseCasesPage() {
   return <>
+    <JsonLd data={breadcrumbJsonLd([{ name: "Casos de uso", path: "/casos-de-uso" }])} />
     <section className="kv-page-hero"><div className="kv-wrap">
       <p className="kv-eyebrow">Luri e inteligencia artificial</p>
       <h1>IA aplicada a los momentos que importan para tus clientes</h1>

@@ -1,7 +1,8 @@
+import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { MessageCircle } from "lucide-react";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, breadcrumbJsonLd, luriJsonLd } from "@/lib/seo";
 import { contacts, whatsapp } from "@/content/kalivur";
 
 export const metadata: Metadata = pageMetadata({ path: "/luri", title: "Luri, asistente digital con inteligencia artificial", description: "Conoce a Luri: atención, organización y tecnología al servicio de tu negocio. Una solución de Kalivur adaptada a tu empresa." });
@@ -23,6 +24,7 @@ const steps = [
 
 export default function LuriPage() {
   return <>
+    <JsonLd data={[luriJsonLd(), breadcrumbJsonLd([{ name: "Luri", path: "/luri" }])]} />
     <section className="kv-hero"><div className="kv-wrap kv-hero-grid">
       <div>
         <p className="kv-hero-kicker">La asistente digital de Kalivur</p>

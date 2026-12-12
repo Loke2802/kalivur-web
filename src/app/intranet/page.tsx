@@ -1,44 +1,38 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowUpRight, LockKeyhole } from "lucide-react";
-import { Container } from "@/components/layout/container";
 import integrations from "@/content/integrations.json";
+import { contacts, whatsapp } from "@/content/kalivur";
 
 export const metadata: Metadata = {
-  title: "Intranet",
-  description: "Acceso al espacio de trabajo de Kalivur y Luri.",
+  title: "Portal de Luri",
+  description: "Acceso de clientes al portal de Luri, la plataforma de atención de Kalivur.",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/intranet" },
 };
 
 export default function IntranetPage() {
   const { intranet } = integrations;
-  const isStaging = intranet.environment === "staging";
-  const available = !isStaging || process.env.NODE_ENV !== "production";
-
-  return (
-    <section className="corporate-detail">
-      <Container>
-        <p className="eyebrow">ESPACIO DE TRABAJO</p>
-        <h1>Intranet Kalivur</h1>
-        <p className="lead">
-          Accede al portal de Luri con tu cuenta para trabajar con las herramientas
-          disponibles para tu empresa.
-        </p>
-        <div className="contact-option">
-          <LockKeyhole aria-hidden="true" size={28} />
-          <h2 className="mt-4">Portal de Luri</h2>
-          <p>
-            {!available ? "El acceso para clientes estará disponible próximamente. Contacta con el equipo de Kalivur para conocer las opciones para tu empresa." : isStaging
-              ? "El acceso disponible corresponde al entorno de pruebas. El acceso de producción se habilitará cuando esté preparado."
-              : "Inicia sesión con la cuenta que te ha asignado el administrador de tu empresa."}
-          </p>
-          {available && <a className="button w-fit" href={intranet.url}>
-            {isStaging ? "Entrar al portal de pruebas" : "Entrar al portal"}
-            <ArrowUpRight aria-hidden="true" size={18} />
-          </a>}
-        </div>
-      </Container>
-    </section>
-  );
+  return <>
+    <section className="kv-page-hero"><div className="kv-wrap">
+      <p className="kv-eyebrow">Acceso clientes</p>
+      <h1>Portal de Luri</h1>
+      <p className="kv-hero-lead">Entra con la cuenta que te asignó el administrador de tu empresa para ver tus conversaciones, clientes y la configuración de Luri.</p>
+      <div className="kv-hero-actions">
+        <a className="kv-btn kv-btn-primary" href={intranet.url}><LockKeyhole size={18} aria-hidden="true" />Entrar al portal<ArrowUpRight size={18} aria-hidden="true" /></a>
+      </div>
+    </div></section>
+    <section className="kv-section"><div className="kv-wrap kv-two">
+      <article className="kv-panel">
+        <h2>¿Todavía no tienes cuenta?</h2>
+        <p>El portal es para empresas que ya usan Luri. Si quieres conocerla, escríbenos y vemos juntos qué necesita tu negocio.</p>
+        <div className="kv-division-actions"><Link className="kv-btn kv-btn-dark" href="/luri">Conocer a Luri</Link></div>
+      </article>
+      <article className="kv-panel">
+        <h2>¿Problemas para entrar?</h2>
+        <p>Pide ayuda al administrador de tu empresa o escríbenos por WhatsApp.</p>
+        <div className="kv-division-actions"><a className="kv-btn kv-btn-dark" href={whatsapp("Hola, necesito ayuda para entrar al portal de Luri.", contacts.luri.number)} target="_blank" rel="noopener noreferrer">Pedir ayuda</a></div>
+      </article>
+    </div></section>
+  </>;
 }
-
-

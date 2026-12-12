@@ -1,6 +1,7 @@
+import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { FinalCta } from "@/components/kv/sections";
 
 export const metadata: Metadata = pageMetadata({ path: "/nosotros", title: "Quiénes somos", description: "Kalivur es una empresa de tecnología de Lima, Perú, que une diseño web, marketing digital e inteligencia artificial para acompañar a las empresas." });
@@ -13,6 +14,7 @@ const values = [
 
 export default function AboutPage() {
   return <>
+    <JsonLd data={breadcrumbJsonLd([{ name: "Quiénes somos", path: "/nosotros" }])} />
     <section className="kv-page-hero"><div className="kv-wrap">
       <p className="kv-eyebrow">Quiénes somos</p>
       <h1>Una empresa de tecnología de Lima, Perú</h1>
@@ -29,7 +31,7 @@ export default function AboutPage() {
         <h2 style={{ marginTop: 0 }}>Lo que hacemos</h2>
         <p><strong>Kalivur Marketing Pro</strong> diseña páginas web, gestiona redes sociales y prepara campañas para negocios. <Link className="kv-link" href="/marketing-pro">Ver servicios y precios</Link></p>
         <p><strong>Luri</strong> es nuestra asistente digital: usa la información de cada negocio para orientar a sus clientes. <Link className="kv-link" href="/luri">Conocer a Luri</Link></p>
-        <p><strong>Kali</strong> es tu secretaria con inteligencia artificial en WhatsApp: te ayuda a organizar tu día con recordatorios.</p>
+        <p><strong>Kali</strong> es tu secretaria con inteligencia artificial en WhatsApp: te ayuda a organizar tu día con recordatorios. <Link className="kv-link" href="/kali">Conocer a Kali</Link></p>
       </div>
     </div></section>
     <section className="kv-section kv-section-ice"><div className="kv-wrap">
