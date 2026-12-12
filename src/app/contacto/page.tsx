@@ -1,7 +1,39 @@
+import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
-import { Container } from "@/components/layout/container";
-import { ChatTrigger } from "@/components/chat/chat-trigger";
+import { MessageCircle } from "lucide-react";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { ContactRegistration } from "@/components/contact-registration";
-export const metadata:Metadata={title:"Contacto",description:"Habla con Kalivur sobre tu web, Luri o tu próximo proyecto digital."};
-export default function ContactPage(){return <section className="corporate-detail"><Container><p className="eyebrow">CONTACTO</p><h1>Conversemos sobre<br/>tu negocio.</h1><p className="lead">Cuéntanos qué necesitas y encontraremos contigo el siguiente paso.</p><div className="business-grid"><article className="business-card"><h3>WhatsApp</h3><p>Habla directamente con el equipo de Kalivur para consultar sobre nuestros servicios.</p><a className="business-link" href="https://wa.me/51932996303?text=Hola%2C%20quiero%20consultar%20por%20los%20servicios%20de%20Kalivur." target="_blank" rel="noopener noreferrer">+51 932 996 303 ↗</a></article><article className="business-card"><h3>Habla con Luri</h3><p>Conoce a nuestra asistente digital. Su chat estará disponible próximamente; hoy puedes contactarnos por WhatsApp.</p><ChatTrigger/></article><article className="business-card"><h3>Marketing y presencia digital</h3><p>Para redes sociales, desarrollo web y campañas, contacta directamente con Kalivur Marketing Pro.</p><a className="business-link" href="https://wa.me/51912896722" target="_blank" rel="noopener noreferrer">+51 912 896 722 ↗</a><br/><a className="business-link break-all" href="mailto:kalivur.site@kalivur.com">kalivur.site@kalivur.com</a></article></div><ContactRegistration/></Container></section>}
+import { contacts, whatsapp } from "@/content/kalivur";
 
+export const metadata: Metadata = pageMetadata({ path: "/contacto", title: "Contacto", description: "Escríbenos por WhatsApp para cotizar tu página web, la gestión de tus redes sociales o Luri. Kalivur, Lima, Perú." });
+
+const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+export default function ContactPage() {
+  return <>
+    <JsonLd data={breadcrumbJsonLd([{ name: "Contacto", path: "/contacto" }])} />
+    <section className="kv-page-hero"><div className="kv-wrap">
+      <p className="kv-eyebrow">Contacto</p>
+      <h1>Conversemos sobre tu negocio</h1>
+      <p className="kv-hero-lead">Escríbenos por WhatsApp. Te respondemos y vemos contigo el siguiente paso.</p>
+    </div></section>
+    <section className="kv-section"><div className="kv-wrap">
+      <div className="kv-two">
+        <article className="kv-panel kv-panel-dark">
+          <h2>Páginas web, redes y campañas</h2>
+          <p>Para cotizar tu web, la gestión de tus redes sociales o una campaña, escribe a Kalivur Marketing Pro.</p>
+          <p style={{ color: "#fff", fontWeight: 700, fontSize: "1.2rem" }}>{contacts.marketingPro.phone}</p>
+          <a className="kv-btn kv-btn-primary" href={whatsapp("Hola, quiero cotizar una página web para mi negocio.")} {...ext}><MessageCircle size={18} aria-hidden="true" />Escribir a Marketing Pro</a>
+        </article>
+        <article className="kv-panel">
+          <h2>Luri, Kali y Kalivur</h2>
+          <p>Para conocer a Luri o a Kali, o para otras consultas sobre la empresa. Es el mismo WhatsApp de Kalivur.</p>
+          <p style={{ color: "var(--kv-ink)", fontWeight: 700, fontSize: "1.2rem" }}>{contacts.kalivur.phone}</p>
+          <a className="kv-btn kv-btn-dark" href={whatsapp("Hola, quiero consultar por los servicios de Kalivur.", contacts.kalivur.number)} {...ext}><MessageCircle size={18} aria-hidden="true" />Escribir a Kalivur</a>
+        </article>
+      </div>
+      <p className="kv-contact-mail">También puedes escribir a <a className="kv-link" href="mailto:kalivur.site@kalivur.com">kalivur.site@kalivur.com</a>.</p>
+      <ContactRegistration />
+    </div></section>
+  </>;
+}

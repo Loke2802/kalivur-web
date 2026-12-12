@@ -3,14 +3,17 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MessageCircle, Send, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import styles from "./site-chat.module.css";
+import { contacts } from "@/content/kalivur";
 type Message = {role:"user"|"assistant";text:string};
 const chatAvailable = Boolean(process.env.NEXT_PUBLIC_LURI_CHAT_URL);
 
 export function SiteChat(){
  const pathname=usePathname();
- const isSite=pathname==="/site"||pathname.startsWith("/site/");
+ // En las páginas de Luri, el WhatsApp de Luri (hoy el 912 hasta que tenga número propio); en el resto, el 912.
+ const isLuri=["/luri","/casos-de-uso","/intranet"].some(p=>pathname===p||pathname.startsWith(`${p}/`));
+ const isSite=!isLuri;
  const contactName=isSite?"Kalivur Marketing Pro":"Kalivur";
- const whatsapp=`https://wa.me/${isSite?"51912896722":"51932996303"}?text=${encodeURIComponent(`Hola, quiero consultar por los servicios de ${contactName}.`)}`;
+ const whatsapp=`https://wa.me/${isSite?contacts.marketingPro.number:contacts.luri.number}?text=${encodeURIComponent(`Hola, quiero consultar por los servicios de ${contactName}.`)}`;
  const [open,setOpen]=useState(false); const [text,setText]=useState(""); const [busy,setBusy]=useState(false); const [error,setError]=useState("");
  const [messages,setMessages]=useState<Message[]>([{role:"assistant",text:chatAvailable ? "Hola, soy Luri, la asistente digital de Kalivur. ¿Qué te gustaría conocer de nuestros servicios?" : "Hola, soy Luri. Mi chat estará disponible próximamente. Mientras tanto, el equipo de Kalivur puede ayudarte por WhatsApp."}]);
  const input=useRef<HTMLInputElement>(null); const list=useRef<HTMLDivElement>(null); const trigger=useRef<HTMLButtonElement>(null); const lock=useRef(false); const abort=useRef<AbortController>();

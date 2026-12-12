@@ -1,4 +1,41 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Bot, Globe2, Building2 } from "lucide-react";
-import { Container } from "@/components/layout/container";
-export default function Home(){return <section className="corporate-detail corporate-overview"><Container><p className="eyebrow">BIENVENIDO A KALIVUR</p><h1>Tecnología, diseño<br/>y visión de negocio.</h1><p className="lead">Somos Kalivur. Desarrollamos soluciones digitales para ayudar a las empresas a comunicar, atender y crecer. Conoce quiénes somos y explora nuestras áreas de trabajo.</p><div className="business-grid"><Link className="business-card" href="/nosotros"><Building2 size={30}/><span className="business-category">LA EMPRESA</span><h3>Quiénes somos</h3><p>Nuestro propósito, nuestra forma de trabajar y la visión que conecta los servicios de Kalivur.</p><span className="business-link">Conocer Kalivur <ArrowUpRight size={18}/></span></Link><Link className="business-card" href="/luri"><Bot size={30}/><span className="business-category">ASISTENCIA DIGITAL</span><h3>Luri</h3><p>Conoce a nuestra asistente digital y cómo puede orientar a tus clientes con la información de tu negocio.</p><span className="business-link">Ir a Luri <ArrowUpRight size={18}/></span></Link><Link className="business-card" href="/site"><Globe2 size={30}/><span className="business-category">MARKETING + TECNOLOGÍA</span><h3>Kalivur Marketing Pro</h3><p>Conectamos redes sociales, páginas web, campañas e inteligencia artificial para tu negocio.</p><span className="business-link">Ir a Kalivur Marketing Pro <ArrowUpRight size={18}/></span></Link></div><div className="overview-news"><div><p className="eyebrow">KALIVUR MARKETING PRO</p><h2>Tu presencia digital, conectada.</h2><p>Nuestra propuesta integra estrategia, contenido, web y publicidad con un mismo objetivo comercial.</p></div><Link href="/site">Conocer Marketing Pro <ArrowUpRight size={18}/></Link></div></Container></section>}
+import { pageMetadata } from "@/lib/seo";
+import { projects } from "@/content/kalivur";
+import { Divisions, FinalCta, LuriBlock, Projects, Services, Showcase } from "@/components/kv/sections";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  absolute: true,
+  title: "Kalivur | Páginas web, marketing digital e IA en Lima, Perú",
+  description: "Empresa de tecnología en Lima, Perú: páginas web desde S/250, redes y campañas con Kalivur Marketing Pro, y asistentes con IA en WhatsApp: Luri y Kali.",
+});
+
+export default function Home() {
+  return <>
+    <section className="kv-hero">
+      <div className="kv-wrap kv-hero-grid">
+        <div>
+          <p className="kv-hero-kicker">Empresa de tecnología en Lima, Perú</p>
+          <h1>Tecnología y marketing para que tu negocio crezca</h1>
+          <p className="kv-hero-lead">Somos Kalivur. Con <strong>Kalivur Marketing Pro</strong> hacemos páginas web, redes y campañas, y con <strong>Luri</strong> llevamos la inteligencia artificial a la atención de tus clientes.</p>
+          <div className="kv-hero-actions">
+            <Link className="kv-btn kv-btn-primary" href="/marketing-pro">Ver Kalivur Marketing Pro</Link>
+            <Link className="kv-btn kv-btn-ghost" href="/luri">Conocer a Luri</Link>
+          </div>
+        </div>
+        {/* Espacio de la portada: aquí irá el video de Kalivur hecho con Higgsfield (pendiente). */}
+        <Showcase project={projects[0]} />
+      </div>
+    </section>
+    <Divisions />
+    <Services
+      kicker="Kalivur Marketing Pro"
+      title="Webs, redes y campañas para tu negocio"
+      text="Nuestra área de marketing digital. Empezamos por lo que más te hace falta: solo la web, o sumar redes y campañas cuando lo necesites."
+    />
+    <Projects />
+    <LuriBlock />
+    <FinalCta title="Cuéntanos qué necesita tu negocio" />
+  </>;
+}

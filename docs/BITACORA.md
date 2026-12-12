@@ -2,6 +2,101 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 2026-12-12 | Libro de Reclamaciones, Kali, Portal de Luri, privacidad y SEO/GEO — Claudia
+
+- **Pedido de Angelo:** «haz todo lo que puedas… falta libro de reclamaciones, no veo el conector al portal de Luri, Google Search Console y todo lo que sea necesario como SEO y GEO».
+- **Libro de Reclamaciones** (`/libro-de-reclamaciones`): formulario según el D.S. 011-2011-PCM (modificado por D.S. 101-2022-PCM): consumidor, menor de edad con apoderado, bien contratado, reclamo o queja, detalle y pedido. Registro en PHP en el VPS (`public/api/reclamo.php`): número correlativo por año, plazo de 15 días hábiles sin fines de semana ni feriados nacionales, hoja en JSON en `private/reclamos/` (fuera de `public_html`), copia al consumidor y aviso a `kalivur.site@kalivur.com`, límite de 5 envíos por hora por IP y trampa para robots. Datos del proveedor en `src/content/empresa.ts` y `public/api/_reclamos-config.php` (el config no se sirve: 403). **Probado en la vista previa:** hoja `2026-000001` de prueba en `nueva.kalivur.com/private/reclamos/` (solo vista previa; producción empieza su propio correlativo).
+- **Titular y domicilio:** los que ya publica la política de privacidad de Luri (Luis Angelo Echegaray Ayo, Av. Principal 727, Surquillo). **RUC: «Por confirmar»** (resaltado) hasta que Angelo lo pase.
+- **Privacidad** (`/privacidad`): política de la web (WhatsApp, Libro de Reclamaciones, registros del servidor, derechos ARCO, Ley 29733).
+- **Kali** (`/kali`): página propia con lo que hace (recordatorios por WhatsApp, cordial, sin publicidad por iniciativa propia). En menú, pie, servicios y nosotros. Ícono provisional hasta tener el personaje.
+- **Portal de Luri** (`/intranet`): ahora siempre muestra el botón al portal (`staging-api.kalivur.com/portal`, verificado que carga el ingreso). Antes el botón se ocultaba en producción. Enlace «Portal Luri» en el encabezado y en el pie.
+- **SEO/GEO:** Organization con dirección, fundador y marcas; SoftwareApplication para Luri y Kali; BreadcrumbList en las páginas internas; descripciones dentro de 70–170 caracteres; títulos ≤ 65; sitemap con `/kali`, `/libro-de-reclamaciones` y `/privacidad`; `llms.txt` con Kali, portal y datos legales.
+- **Páginas legales de Luri:** estilo nuevo; mismas URL y mismos textos.
+- **.htaccess:** sin listados de carpetas, cabeceras de seguridad, HTML sin caché (evita ver versiones viejas), `.txt` internos de Next sin indexar.
+- **Limpieza:** componentes y estilos antiguos movidos a `docs/historial/codigo-anterior-2026-11/` (excluidos de la compilación). Manrope y Space Grotesk ya no se precargan.
+- **Producción preparada (sin ejecutar):** `.github/workflows/publicar-produccion.yml` (manual, desde `main`, escribiendo `PUBLICAR`) y `docs/PASO_A_PRODUCCION_VPS.md` con el DNS actual leído de Cloudflare (sin cambios), pasos y reversión.
+- **Verificado:** lint, typecheck y build (25 páginas); axe sin errores WCAG A/AA en todas las páginas de Kalivur (Echegaray es diseño del cliente); Lighthouse celular: portada 96/100/100/100, Marketing Pro, Kali y Libro 100/100/100/100; sin desborde a 390 y 1366 px; en vivo: páginas 200, `/site` 301, config del Libro 403, `/api/` 403.
+- **Search Console:** necesita el inicio de sesión de Angelo con su cuenta de Google (el TXT de verificación ya está en Cloudflare). Se hace al pasar kalivur.com al VPS (paso 9 del plan).
+- **Pendiente de Angelo:** RUC, números de Luri y Kali, personaje de Kali, OK para el paso a producción.
+
+## 2026-12-12 | Luri y Kali con número propio (preparado) — Claudia
+
+- **Angelo:** «Kali tendrá su propio número, al igual que Luri».
+- **Hecho:** `contacts.luri` y `contacts.kali` en `src/content/kalivur.ts`, con `ownNumber: false` y el 912 provisional. Los botones de Luri y Kali (portada, /luri y chat flotante en las páginas de Luri) usan esos datos. La línea «WhatsApp +51…» de sus tarjetas solo aparece cuando `ownNumber` es `true`, para no mostrar el 912 como si fuera de ellas.
+- **Pendiente:** los números de Luri y de Kali. Al llegar: poner `phone` y `number` y cambiar `ownNumber` a `true`.
+
+## 2026-12-11 | Kali lanzada y un solo WhatsApp (912) — Claudia
+
+- **Pedido de Angelo:** «pon como que Kali ya salió» y «el número de Luri ya no existe».
+- **Kali:** sin «Próximamente»; lleva la etiqueta «Nuevo» y el botón «Quiero usar Kali». También en `/nosotros` y `llms.txt` como lanzada. Sigue con ícono provisional (falta el personaje). holakali.kalivur.com no carga todavía (11/12), por eso no se enlaza.
+- **WhatsApp:** el 932 se quitó de toda la web. Todo va al **912**: tarjetas, Contacto, pie (una sola línea), chat flotante, datos estructurados y `llms.txt`. Regla 4 de `AGENTS.md`/`CLAUDE.md` actualizada.
+- **Verificado:** build, lint y typecheck sin errores; ninguna página generada contiene «932»; sin desborde a 390 y 1440 px.
+- **Pendiente:** número o enlace propio de Kali, si lo tiene; personaje de Kali.
+
+## 2026-12-11 | Kali en la portada — Claudia
+
+- **Pedido de Angelo:** «te falta Kali, aunque aún falta crear al personaje de Kali, pero deberíamos crear la sección».
+- **Hecho:** la sección de la portada pasa a «Todo lo que hacemos en Kalivur», con tres tarjetas: Marketing Pro, Luri y **Kali** (secretaria con IA en WhatsApp), marcada **«Próximamente»** porque no está lanzada. Ícono provisional (campana) hasta que exista el personaje. Botón «Avísame cuando salga» al WhatsApp de Kalivur (932). Kali también en `/nosotros` y en `llms.txt`, siempre como en preparación.
+- **Pendiente:** personaje de Kali; enlace a holakali.kalivur.com y a @holakali cuando estén en línea.
+- **Único siguiente paso:** Angelo revisa https://nueva.kalivur.com y da su OK para pasar kalivur.com al VPS.
+
+## 2026-12-11 | Vista previa en el VPS y portada de Kalivur — Claudia
+
+- **Publicación en el VPS (HestiaCP, decisión de Angelo):** `.github/workflows/publicar-vps.yml` sube `out/` por FTPS a **https://nueva.kalivur.com** con cada push a `renovacion/02-rediseno`. Cuenta FTP `kalivur_deploy` (la creó Angelo; contraseña en el secreto `KALIVUR_FTP_PASSWORD`). Hestia encierra la cuenta en una carpeta con `home/kalivur_deploy/` → carpeta del dominio, por eso `server-dir: ./home/kalivur_deploy/public_html/`. La vista previa lleva `robots.txt` con `Disallow: /` y `X-Robots-Tag: noindex`.
+- **Cloudflare:** registro `nueva` tipo A → 85.208.159.1, solo DNS (sin proxy). No se tocó ningún otro registro (`staging-api` intacto).
+- **SSL:** Let's Encrypt activado en Hestia para `nueva.kalivur.com`, con redirección a HTTPS.
+- **Portada (pedido de Angelo, por voz):** «Kalivur Marketing Pro está dentro de Kalivur». La portada presenta primero a Kalivur, con la sección «Una empresa, dos áreas» (Marketing Pro y Luri). Encabezado y pie con el logo de Kalivur (`public/brand/kalivur-logo*.png`, sacados de `kalivur.png`); en `/marketing-pro` el encabezado sigue con el logo de Marketing Pro. Menú: «Marketing Pro».
+- **Video de portada:** se hará con Higgsfield **después** de que toda la web esté publicada (Angelo, 11/12). El espacio está marcado en `src/app/page.tsx`.
+- **Verificado:** build, lint y typecheck sin errores; sin desborde a 390 y 1440 px; en vivo responden la portada, /marketing-pro, /proyectos, /nosotros, /contacto, /luri, /luri/privacidad, el 301 de /site y el 404.
+- **Único siguiente paso:** Angelo revisa https://nueva.kalivur.com y da su OK para pasar kalivur.com al VPS.
+
+## 2026-12-11 | Portafolio con los cinco clientes — Claudia
+
+- **Pedido de Angelo (por voz):** «Voy a tener BRAID, Mundo Quechua, Qocha, acmotorsperu.com y Metalmecánica Echegaray, y todo lo quiero poner como si fuera un portafolio». Echegaray «todavía no está subida, pero va a tener su lugar».
+- **Hecho:** nueva página `/proyectos` (Portafolio) con escritorio y celular de cada web; en la portada y en `/marketing-pro`, cuadrícula de tarjetas con enlace al portafolio completo. Echegaray va como «Próximamente», sin enlace. Menú y pie: «Portafolio». Sitemap y `llms.txt` actualizados.
+- **Capturas:** Mundo Quechua, Qocha, A&C Motors y Echegaray salen de sus repositorios (solo lectura, sin avisos de vista previa); BRAID, de braidingenieria.com en el navegador integrado (resolución menor). acmotorsperu.com verificado en línea el 11/12.
+- **Verificado:** `pnpm build` (22 páginas), `pnpm lint` y `pnpm typecheck` sin errores; sin desborde a 390 y 1440 px en portada y portafolio. Capturas en `docs/capturas/2026-12-04-rediseno/portafolio-*.png`.
+- **No verificado / riesgos:** sin publicar. Angelo quiere publicar en su VPS (HestiaCP); falta la cuenta FTP y su OK.
+- **Único siguiente paso:** Angelo crea la cuenta FTP del VPS para subir la web a un subdominio de prueba.
+
+## 2026-12-04 | Qocha en Proyectos publicados — Claudia
+
+- **Pedido de Angelo:** «Qocha.pe ya está colgada».
+- **Hecho:** Qocha entra como segundo proyecto con imagen (escritorio y celular), alternado con Mundo Quechua. Las capturas salen de su propia compilación (`Loke2802/qocha-web`, solo lectura), sin el aviso de vista previa. Textos tomados de su estado y de qocha.pe.
+- **Verificado:** `pnpm build` y `pnpm lint` sin errores; captura de la sección en `docs/capturas/2026-12-04-rediseno/proyectos.png`. qocha.pe responde con la web nueva (sin WordPress).
+- **No verificado / riesgos:** ninguno nuevo. Sin publicar.
+- **Único siguiente paso:** Angelo revisa el rediseño y da el OK o sus cambios.
+
+## 2026-12-04 | Rediseño completo de la web — Claudia
+
+- **Pedido de Angelo:** «¡Quiero rediseñar la web! ¿Por qué nos damos tanta vuelta?». Luego: «Avanza todo lo que se pueda, voy a descansar, tienes todos los permisos necesarios».
+- **Hecho (rama `renovacion/02-rediseno`, sobre `renovacion/01-seo-geo`):**
+  - Sistema visual nuevo en `src/app/kv.css`: colores del logo (navy #0F172A, azul #1B2F6B, turquesa #10BFA9), Sora para títulos e Inter para textos, foco visible y `prefers-reduced-motion`.
+  - Menú nuevo con el logo de Kalivur Marketing Pro, menú para celular y botón «Cotizar por WhatsApp» (912). Pie nuevo con servicios, Kalivur, los dos WhatsApp, las páginas legales de Luri y «Acceso clientes» (la Intranet salió del menú).
+  - Portada: Kalivur Marketing Pro al frente, con la web real de Mundo Quechua (captura de su propia compilación, escritorio y celular), compromisos, servicios, proyectos (Mundo Quechua y BRAID), proceso, Luri y llamado final.
+  - `/marketing-pro` (y `/site`): servicios, precio desde S/250, proceso, proyectos y 9 preguntas frecuentes. Luri, Nosotros, Contacto, Servicios, Casos de uso y 404 rehechos con los mismos textos de antes. El formulario de registro de contactos se mantiene.
+  - El WhatsApp flotante usa el 912 en toda la web y el 932 en Luri, Casos de uso e Intranet. La demo de Echegaray se muestra sin el menú, el pie ni el chat de Kalivur.
+  - Contenido en `src/content/kalivur.ts`. Luri en WebP (1 MB → 49 KB).
+- **Verificado:** `pnpm lint`, `pnpm typecheck` y `pnpm build` sin errores (21 páginas). Sin desborde horizontal a 390 y 1440 px en 10 páginas. Un H1 por página, canonical y datos estructurados intactos, las 3 URLs legales de Luri iguales. Capturas en `docs/capturas/2026-12-04-rediseno/`.
+- **No verificado / riesgos:** fuentes del build de verificación tomadas de paquetes locales (la nube no llega a Google Fonts). No se publicó nada. Los correos @kalivur.com mostrados no funcionan.
+- **Archivos y commits:** ver los commits de esta rama.
+- **Único siguiente paso:** Angelo revisa el rediseño y da el OK o sus cambios.
+
+## 2026-12-04 | Cambio 1: SEO y GEO base sin cambiar el diseño — Claudia
+
+- **Pedido de Angelo:** «¿no lo puedes hacer todo tú? Quiero que me hagas un SEO y GEO top». Mantener Kalivur Marketing Pro, landing desde S/250, clientes con dominio propio y las tres URLs legales de Luri. URL de la división: `/marketing-pro`.
+- **Hecho (rama `renovacion/01-seo-geo`):**
+  - `/marketing-pro` nueva, con la misma página de Kalivur Marketing Pro. `/site` se mantiene con canonical a `/marketing-pro` (el 301 se hará con el hosting propio). Menú, pie, portada, `/soluciones`, chat y WhatsApp reconocen ambas rutas.
+  - Precio fijo «desde S/250» (se quitó el interruptor `octoberOffer`). Sin «Kalivur Site» en textos visibles.
+  - `src/lib/seo.ts`: canonical, título, descripción, Open Graph y Twitter propios por página, con imagen para compartir de 1200×630 (logo negativo sobre navy #0F172A). Favicon, `icon.png` y `apple-icon.png` con el ícono social.
+  - Datos estructurados: Organization y WebSite en todas las páginas; ProfessionalService (912, Lima/Perú, desde S/250, Facebook) y FAQPage (las 9 preguntas de la página) en `/marketing-pro`. Sin dirección ni RUC.
+  - `public/llms.txt`, 404 en español, sitemap con `/marketing-pro`, sin `/site` y sin fechas falsas.
+  - Textos visibles: portada (identidad con «Lima, Perú»), una frase de `/marketing-pro` y «Lima, Perú» en el pie. Nada más del diseño cambió.
+- **Verificado:** `pnpm lint` y `pnpm typecheck` sin errores; `pnpm build` correcto (21 páginas). En `out/`: un canonical por página (el de `/site` apunta a `/marketing-pro`); `og:image` en todas; JSON-LD válido; FAQPage con 9 preguntas; «desde S/250»; 0 textos «Kalivur Site»; las URLs legales de Luri siguen iguales. Capturas antes/después en `docs/capturas/2026-12-04/`: solo cambian el precio, las dos frases y el pie.
+- **No verificado / riesgos:** el build de verificación usó las fuentes desde paquetes locales porque la nube no llega a Google Fonts (el build de Ramón usa las reales). Datos estructurados por confirmar en la Prueba de resultados enriquecidos después de publicar. El correo de `/marketing-pro` sigue sin funcionar.
+- **Archivos y commits:** ver el commit de esta rama.
+- **Único siguiente paso:** Angelo revisa las capturas y da el OK para publicar el Cambio 1.
+
 ## 2026-12-04 | Respaldo de las tres ramas locales — Ramón
 
 - **Pedido de Angelo:** respaldar las ramas de la copia antigua con los commits exactos, sin desplegar.

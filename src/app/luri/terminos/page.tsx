@@ -1,21 +1,23 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container } from "@/components/layout/container";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/luri/terminos",
   title: "Términos y Condiciones de Uso de Luri",
-  description: "Condiciones de uso del servicio Luri de Kalivur.",
-  alternates: { canonical: "/luri/terminos" },
-};
+  description: "Condiciones de uso de Luri, el asistente digital de Kalivur para WhatsApp: alcance del servicio, responsabilidades, datos y contacto.",
+});
 
 export default function LuriTermsPage() {
   return (
-    <section className="corporate-detail">
-      <Container>
-        <p className="eyebrow">LURI · TÉRMINOS</p>
-        <h1>Términos y Condiciones de Uso de Luri</h1>
-        <p className="lead mt-6">Última actualización: 27 de septiembre de 2026.</p>
-        <div className="corporate-detail-content">
+    <>
+    <section className="kv-page-hero"><div className="kv-wrap">
+      <p className="kv-eyebrow">Luri · Términos</p>
+      <h1>Términos y Condiciones de Uso de Luri</h1>
+      <p className="kv-hero-lead">Última actualización: 27 de septiembre de 2026.</p>
+    </div></section>
+    <section className="kv-section">
+        <div className="kv-wrap kv-prose kv-legal">
           <h2>1. Identificación</h2>
           <p>Luri es un servicio tecnológico de Kalivur orientado a facilitar la atención digital, automatización de procesos y gestión de interacciones entre empresas y sus clientes.</p>
           <p>Los datos de identificación legal y contacto de Kalivur son los mismos indicados en nuestra <Link href="/luri/privacidad">Política de Privacidad</Link>: Luis Angelo Echegaray Ayo, Av Principal 727, Surquillo, Lima, Lima, Perú 15038; <a href="mailto:administracion@kalivur.com">administracion@kalivur.com</a>.</p>
@@ -93,7 +95,7 @@ export default function LuriTermsPage() {
           <h2>13. Contacto</h2>
           <p>Para consultas relacionadas con Luri o estos Términos y Condiciones, los usuarios pueden comunicarse utilizando los datos de contacto oficiales publicados por Kalivur: <a href="mailto:administracion@kalivur.com">administracion@kalivur.com</a>.</p>
         </div>
-      </Container>
     </section>
+    </>
   );
 }

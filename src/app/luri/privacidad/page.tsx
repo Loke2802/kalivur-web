@@ -1,21 +1,23 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container } from "@/components/layout/container";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/luri/privacidad",
   title: "Política de privacidad de Luri",
   description: "Conoce qué datos trata Luri, para qué los utiliza y cómo ejercer tus derechos.",
-  alternates: { canonical: "/luri/privacidad" },
-};
+});
 
 export default function LuriPrivacyPage() {
   return (
-    <section className="corporate-detail">
-      <Container>
-        <p className="eyebrow">LURI · PRIVACIDAD</p>
-        <h1>Política de privacidad de Luri</h1>
-        <p className="lead mt-6">Última actualización: 27 de septiembre de 2026.</p>
-        <div className="corporate-detail-content">
+    <>
+    <section className="kv-page-hero"><div className="kv-wrap">
+      <p className="kv-eyebrow">Luri · Privacidad</p>
+      <h1>Política de privacidad de Luri</h1>
+      <p className="kv-hero-lead">Última actualización: 27 de septiembre de 2026.</p>
+    </div></section>
+    <section className="kv-section">
+        <div className="kv-wrap kv-prose kv-legal">
           <h2>Responsable y alcance</h2>
           <p>
             Luri es un servicio de Kalivur operado por Luis Angelo Echegaray Ayo,
@@ -123,7 +125,7 @@ export default function LuriPrivacyPage() {
             de aplicar el cambio.
           </p>
         </div>
-      </Container>
     </section>
+    </>
   );
 }

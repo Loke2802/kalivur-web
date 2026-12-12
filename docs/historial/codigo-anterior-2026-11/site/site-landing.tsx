@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import styles from "./site-landing.module.css";
+import { faqs } from "@/content/marketing-pro-faqs";
 
 const brandName = "Kalivur Marketing Pro";
 const whatsappNumber = "51912896722";
@@ -32,18 +33,6 @@ const benefits = [
   [MessageCircle, "Contacto por WhatsApp"], [MousePointerClick, "Objetivos definidos"],
   [Search, "SEO básico en tu web"], [BarChart3, "Métricas para decidir"],
   [ShieldCheck, "Revisión y aprobación"], [Bot, "IA con un propósito"],
-] as const;
-
-const faqs = [
-  ["¿Puedo contratar solo un servicio?", "Sí. Puedes empezar con una landing, la gestión de redes o una campaña. Primero definimos qué necesitas y luego te presentamos un alcance concreto."],
-  ["¿Qué incluye la gestión de redes?", "Acordamos canales, frecuencia, formatos y responsabilidades. El plan puede incluir calendario, diseño, textos y programación. La atención de mensajes se define por separado."],
-  ["¿Quién entrega las fotos y la información?", "Tu negocio aporta la información, las fotos y los materiales de base. Nosotros los organizamos y adaptamos al contenido acordado. Una sesión de fotos o una producción adicional requiere su propio alcance."],
-  ["¿La inversión en anuncios está incluida?", "La inversión que se paga a Meta se define por separado de la gestión. Acordamos el presupuesto, el objetivo y las piezas antes de activar una campaña."],
-  ["¿Cuánto demora una página web?", "Una landing suele estar lista entre 7 y 15 días hábiles, según el alcance y la entrega de contenidos. El plazo definitivo queda indicado en la propuesta."],
-  ["¿El dominio y el hosting están incluidos?", "Se detallan por separado en la propuesta. Puedes usar tu dominio actual y, si necesitas uno nuevo, te ayudamos a registrarlo a tu nombre."],
-  ["¿Puedo revisar el contenido antes de publicarlo?", "Sí. Trabajamos con una etapa de revisión y aprobación. Así puedes comprobar textos, diseños y datos comerciales antes de su publicación."],
-  ["¿Qué puede hacer la IA en mi negocio?", "Depende de tus procesos y de las herramientas que ya utilizas. Evaluamos tareas como responder consultas frecuentes o conectar formularios con seguimientos. Las funciones e integraciones se confirman en la propuesta."],
-  ["¿Garantizan ventas o seguidores?", "No garantizamos cifras de ventas ni seguidores. Definimos objetivos y medimos el trabajo; los resultados también dependen de tu oferta, el presupuesto y la atención comercial."],
 ] as const;
 
 function Brand({ priority = false }: { priority?: boolean }) {
@@ -89,13 +78,6 @@ function ProjectVisual({ variant }: { variant: "kalivur" | "healthy" }) {
 export function SiteLanding() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [octoberOffer, setOctoberOffer] = useState(false);
-
-  useEffect(() => {
-    // La promoción deja de mostrarse al finalizar octubre en Perú.
-    const parts = new Intl.DateTimeFormat("en", { timeZone: "America/Lima", year: "numeric", month: "2-digit" }).formatToParts(new Date());
-    setOctoberOffer(parts.some(p => p.type === "year" && p.value === "2026") && parts.some(p => p.type === "month" && p.value === "10"));
-  }, []);
   useEffect(() => {
     if (!menuOpen) return;
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
@@ -106,7 +88,7 @@ export function SiteLanding() {
   return <div className={styles.siteShell}>
     <header className={styles.header}>
       <div className={styles.container}>
-        <Link href="/site" aria-label={`${brandName}, inicio`}><Brand priority/></Link>
+        <Link href="/marketing-pro" aria-label={`${brandName}, inicio`}><Brand priority/></Link>
         <nav className={styles.desktopNav} aria-label={`Navegación de ${brandName}`}>
           {nav.map(([label, href]) => <a href={href} key={href}>{label}</a>)}
         </nav>
@@ -146,7 +128,7 @@ export function SiteLanding() {
             ["04", "Atención que da continuidad", "Un camino definido desde la consulta hasta el seguimiento."],
           ].map(([n,t,d]) => <article key={n}><span>{n}</span><div><h3>{t}</h3><p>{d}</p></div><Check size={18}/></article>)}</div>
         </div>
-        <div className={`${styles.container} ${styles.problemClose}`}><Sparkles size={20}/><p><b>Kalivur Site ahora es Kalivur Marketing Pro.</b> Ampliamos nuestra propuesta para conectar tu presencia digital.</p></div>
+        <div className={`${styles.container} ${styles.problemClose}`}><Sparkles size={20}/><p><b>Kalivur Marketing Pro</b> conecta tu marca, tus redes y tu web con un mismo objetivo comercial.</p></div>
       </section>
 
       <section className={styles.section} id="servicios">
@@ -188,12 +170,12 @@ export function SiteLanding() {
 
       <section className={styles.price} id="precio">
         <div className={styles.container}>
-          <div className={styles.priceCard}><div className={styles.priceGlow}/><div><p className={styles.eyebrow}><span/> Un punto de partida concreto</p><h2>Tu landing page <em>desde S/{octoberOffer ? "250" : "350"}</em></h2><p>{octoberOffer ? "Promoción válida hasta el 31 de octubre de 2026. Precio regular desde S/350. " : "Una página enfocada en presentar tu oferta y facilitar el contacto. "}Dominio y hosting se cotizan por separado. El alcance final queda detallado en tu propuesta.</p></div><div className={styles.priceAction}><span>¿Necesitas una solución más amplia?</span><a className={styles.lightButton} href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/> Solicitar propuesta</a><small>Redes, web y campañas según tus objetivos.</small></div></div>
+          <div className={styles.priceCard}><div className={styles.priceGlow}/><div><p className={styles.eyebrow}><span/> Un punto de partida concreto</p><h2>Tu landing page <em>desde S/250</em></h2><p>Una página enfocada en presentar tu oferta y facilitar el contacto. Dominio y hosting se cotizan por separado. El alcance final queda detallado en tu propuesta.</p></div><div className={styles.priceAction}><span>¿Necesitas una solución más amplia?</span><a className={styles.lightButton} href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/> Solicitar propuesta</a><small>Redes, web y campañas según tus objetivos.</small></div></div>
         </div>
       </section>
 
       <section className={styles.about}>
-        <div className={`${styles.container} ${styles.aboutGrid}`}><div className={styles.aboutMark}><Image src="/brand/kalivur-isotipo.png" alt="Isotipo de Kalivur" width={150} height={156}/><i>MARKETING PRO</i></div><div><p className={styles.eyebrow}><span/> Somos parte de Kalivur</p><h2>Visión comercial. <em>Mentalidad tecnológica.</em></h2><p>Kalivur Marketing Pro nace de la evolución de Kalivur Site. Conectamos diseño web, comunicación, publicidad e inteligencia artificial para acompañar las necesidades reales de cada negocio.</p><div className={styles.aboutTags}><span>Diseño estratégico</span><span>Comunicación clara</span><span>IA aplicada</span></div><Link className={styles.aboutLink} href="/nosotros">Conoce Kalivur <ArrowRight size={16}/></Link></div></div>
+        <div className={`${styles.container} ${styles.aboutGrid}`}><div className={styles.aboutMark}><Image src="/brand/kalivur-isotipo.png" alt="Isotipo de Kalivur" width={150} height={156}/><i>MARKETING PRO</i></div><div><p className={styles.eyebrow}><span/> Somos parte de Kalivur</p><h2>Visión comercial. <em>Mentalidad tecnológica.</em></h2><p>Kalivur Marketing Pro es la división de Kalivur dedicada al marketing digital, desde Lima, Perú. Conectamos diseño web, comunicación, publicidad e inteligencia artificial para acompañar las necesidades reales de cada negocio.</p><div className={styles.aboutTags}><span>Diseño estratégico</span><span>Comunicación clara</span><span>IA aplicada</span></div><Link className={styles.aboutLink} href="/nosotros">Conoce Kalivur <ArrowRight size={16}/></Link></div></div>
       </section>
 
       <section className={styles.faq} id="faq">

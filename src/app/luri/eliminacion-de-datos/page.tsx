@@ -1,21 +1,23 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container } from "@/components/layout/container";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/luri/eliminacion-de-datos",
   title: "Eliminación de datos de Luri",
   description: "Cómo solicitar la eliminación de tus datos personales tratados mediante Luri.",
-  alternates: { canonical: "/luri/eliminacion-de-datos" },
-};
+});
 
 export default function LuriDataDeletionPage() {
   return (
-    <section className="corporate-detail">
-      <Container>
-        <p className="eyebrow">LURI · PRIVACIDAD</p>
-        <h1>Solicitar la eliminación de tus datos</h1>
-        <p className="lead mt-6">Última actualización: 27 de septiembre de 2026.</p>
-        <div className="corporate-detail-content">
+    <>
+    <section className="kv-page-hero"><div className="kv-wrap">
+      <p className="kv-eyebrow">Luri · Privacidad</p>
+      <h1>Solicitar la eliminación de tus datos</h1>
+      <p className="kv-hero-lead">Última actualización: 27 de septiembre de 2026.</p>
+    </div></section>
+    <section className="kv-section">
+        <div className="kv-wrap kv-prose kv-legal">
           <h2>Cómo presentar una solicitud</h2>
           <p>
             Escribe a{" "}
@@ -64,7 +66,7 @@ export default function LuriDataDeletionPage() {
             para conocer los datos tratados, sus finalidades y destinatarios.
           </p>
         </div>
-      </Container>
     </section>
+    </>
   );
 }

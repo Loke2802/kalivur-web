@@ -17,8 +17,10 @@ Antes de tocar nada: lee `00_ESTADO_ACTUAL.md` (turno y siguiente paso), las úl
   - `D:\Kalivur Marketing Pro\Recuperacion-Kalivur-2026-11-21\`: recuperación de Ramón.
 
 ## Publicación
-- kalivur.com se publica con **Sites** (exportación estática en `out/`; identificador en `.openai/hosting.json`) y la sirve Cloudflare. **Un push a GitHub no publica.**
-- **Solo se publica con el OK de Angelo**, y lo hace Ramón con el procedimiento de Sites. Antes: respaldo y plan de reversión.
+- **Hoy:** kalivur.com sigue publicada con **Sites** (versión del 21/11/2026; identificador en `.openai/hosting.json`).
+- **Vista previa en el VPS de Kalivur (HestiaCP, panel.kalivur.com):** cada push a `renovacion/02-rediseno` publica en https://nueva.kalivur.com (sin indexar) con `.github/workflows/publicar-vps.yml` (cuenta FTP `kalivur_deploy`, secreto `KALIVUR_FTP_PASSWORD`).
+- **Producción en el VPS (decisión de Angelo, 11/12/2026):** `.github/workflows/publicar-produccion.yml`, solo a mano desde `main` y escribiendo `PUBLICAR`. Pasos, DNS de partida y reversión en `docs/PASO_A_PRODUCCION_VPS.md`. **Solo con el OK de Angelo.**
+- El Libro de Reclamaciones usa PHP en el VPS (`public/api/reclamo.php`) y guarda las hojas en `private/reclamos/` del dominio, fuera de `public_html`.
 - **Vercel:** el proyecto `kalivur-web` está conectado al repositorio, pero kalivur.com **no** está en Vercel. `vercel.json` desactiva los despliegues automáticos de todas las ramas.
 
 ## Cómo se construye
@@ -28,7 +30,7 @@ Antes de tocar nada: lee `00_ESTADO_ACTUAL.md` (turno y siguiente paso), las úl
 1. La división se llama **Kalivur Marketing Pro** (ya no "Kalivur Site").
 2. Precio de entrada: **landing desde S/250**, fijo (sin interruptores de promoción por fecha).
 3. Se muestran **todos los clientes que tienen dominio propio**.
-4. Contactos: **Kalivur +51 932 996 303** · **Kalivur Marketing Pro +51 912 896 722**, kalivur.site@kalivur.com.
+4. Contactos: un solo WhatsApp, **+51 912 896 722**, para Kalivur y Marketing Pro (el 932 ya no existe, Angelo 11/12/2026). **Luri y Kali tendrán su propio WhatsApp** (Angelo, 12/12/2026); mientras no lleguen, van al 912. Se cambian en `contacts.luri` y `contacts.kali` de `src/content/kalivur.ts`. Correo: kalivur.site@kalivur.com.
 
 ## Reglas
 1. **Secretos:** nunca abrir, mostrar ni subir `.env.local`, `.env*`, claves ni tokens. `.env.example` solo documenta opciones públicas.

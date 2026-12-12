@@ -1,0 +1,52 @@
+name: Publicar en el VPS de Kalivur
+
+# Compila la web (exportación estática en out/) y la sube por FTPS al VPS de Kalivur (HestiaCP).
+# Por ahora solo publica la vista previa nueva.kalivur.com, sin indexar, desde la rama del rediseño.
+# kalivur.com se publicará desde main cuando Angelo lo apruebe y el dominio exista en el VPS.
+# Necesita el secreto KALIVUR_FTP_PASSWORD (Settings → Secrets and variables → Actions).
+# Mientras no exista, el paso de subida se salta sin error.
+
+on:
+  push:
+    branches: [renovacion/02-rediseno]
+  workflow_dispatch: {}
+
+concurrency:
+  group: publicar-vps
+  cancel-in-progress: false
+
+jobs:
+  vista-previa:
+    runs-on: ubuntu-latest
+    env:
+      FTP_PASSWORD: ${{ secrets.KALIVUR_FTP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Vista previa sin indexar
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > out/robots.txt
+          printf '\n<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n' >> out/.htaccess
+      - name: Aviso si falta la contraseña
+        if: env.FTP_PASSWORD == ''
+        run: echo "::warning::Falta el secreto KALIVUR_FTP_PASSWORD. No se subió nada al VPS."
+      - name: Subir out/ a nueva.kalivur.com
+        if: env.FTP_PASSWORD != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: panel.kalivur.com
+          username: kalivur_deploy
+          password: ${{ secrets.KALIVUR_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          security: loose
+          local-dir: ./out/
+          server-dir: ./home/kalivur_deploy/public_html/

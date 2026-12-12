@@ -1,10 +1,10 @@
 export const siteConfig = {
   name: "Kalivur",
-  description: "Kalivur conecta tecnología, diseño web e inteligencia artificial para acompañar el crecimiento de tu negocio.",
+  description: "Kalivur es una empresa de tecnología de Lima, Perú: páginas web, redes sociales y marketing digital con Kalivur Marketing Pro, y asistentes con inteligencia artificial en WhatsApp: Luri para negocios y Kali, secretaria personal.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kalivur.com",
   navigation: [
     { label: "Quiénes somos", href: "/nosotros" }, { label: "Servicios", href: "/soluciones" },
-    { label: "Luri", href: "/luri" }, { label: "Marketing Pro", href: "/site" },
+    { label: "Luri", href: "/luri" }, { label: "Marketing Pro", href: "/marketing-pro" },
     { label: "Intranet", href: "/intranet" },
   ],
 };
