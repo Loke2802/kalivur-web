@@ -15,17 +15,18 @@ Web de Kalivur (kalivur.com) y de su división **Kalivur Marketing Pro** (`/site
 - kalivur.com en línea: 11 URLs en el sitemap (portada, nosotros, soluciones, casos de uso, contacto, /site, Luri y sus 3 páginas legales, /metalmecanica-echegaray). Google tiene indexadas 9.
 - El contenido de `main` es idéntico al de `a03e38b` (lo que está publicado).
 
-## Rediseño: listo en la rama `renovacion/02-rediseno` (sin publicar)
+## Rediseño: rama `renovacion/02-rediseno`, en vista previa en https://nueva.kalivur.com (VPS, sin indexar)
 Incluye el Cambio 1 (SEO y GEO base, rama `renovacion/01-seo-geo`) y el rediseño completo pedido por Angelo el 04/12: sistema visual nuevo (`src/app/kv.css`, navy #0F172A + turquesa #10BFA9, títulos en Sora y textos en Inter), menú y pie nuevos, portada con Mundo Quechua como proyecto real, `/marketing-pro` con servicios, precio desde S/250, proceso, proyectos y preguntas frecuentes, y Luri, Nosotros, Contacto, Servicios, Casos de uso y 404 rehechos. La demo de Echegaray se muestra sin el menú ni el chat de Kalivur. Capturas en `docs/capturas/2026-12-04-rediseno/`. Detalle en `docs/BITACORA.md`.
 
 ## Qué falta
 - **Revisión de Angelo** del rediseño y OK para publicar: unir a `main`, compilar y publicar con Sites (Ramón). Después, Claudia verifica en vivo.
 - **Correos @kalivur.com no existen:** `kalivur.site@kalivur.com` (Contacto) y `administracion@kalivur.com` (Política de privacidad de Luri, la usa Meta). Recuperarlos con el hosting o reenviarlos desde Cloudflare.
-- **Proyectos:** solo Mundo Quechua tiene capturas. BRAID va sin imagen (las capturas guardadas tienen textos provisionales). Sumar Qocha y Echegaray cuando tengan su dominio.
-- **Publicación en el VPS de Kalivur (HestiaCP, panel.kalivur.com)** — decisión de Angelo, 11/12: primero en un subdominio de prueba, luego kalivur.com (DNS en Cloudflare, sin tocar `staging-api`), 301 de `/site` y de www, y correos `administracion@` y `kalivur.site@`. Falta la cuenta FTP (la crea Angelo). También mover halconhealthy.kalivur.com al VPS (formulario en PHP).
+- **Portafolio:** Echegaray va como «Próximamente»; poner su enlace cuando tenga dominio.
+- **Pasar kalivur.com al VPS (HestiaCP)** con el OK de Angelo: dominio en Hestia, DNS en Cloudflare (sin tocar `staging-api`), publicación desde `main` sin el noindex, y correos `administracion@` y `kalivur.site@`. La vista previa ya publica sola en `nueva.kalivur.com` (ver bitácora del 11/12). También mover halconhealthy.kalivur.com al VPS (formulario en PHP).
+- **Video de portada** con Higgsfield: después de publicar toda la web (Angelo, 11/12).
 - **Search Console:** el dominio tiene un TXT de verificación de Google; Angelo busca con qué cuenta.
 - **Chat de Luri activo:** depende del servidor del chat en BotWA-Starter (`codex/luri-webchat-pilot`, sin unir) y de `respaldo/local-luri-webchat-pilot` de este repositorio.
 - **Limpieza:** `src/components/site/`, `layout/navbar.tsx`, `layout/footer.tsx` y `sections/home-sections.tsx` ya no se usan; se pueden mover a historial.
 
 ## Único siguiente paso
-Angelo crea la cuenta FTP en el VPS para subir el rediseño a un subdominio de prueba.
+Angelo revisa https://nueva.kalivur.com y da su OK para pasar kalivur.com al VPS.

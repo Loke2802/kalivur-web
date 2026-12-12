@@ -2,6 +2,16 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 2026-12-11 | Vista previa en el VPS y portada de Kalivur — Claudia
+
+- **Publicación en el VPS (HestiaCP, decisión de Angelo):** `.github/workflows/publicar-vps.yml` sube `out/` por FTPS a **https://nueva.kalivur.com** con cada push a `renovacion/02-rediseno`. Cuenta FTP `kalivur_deploy` (la creó Angelo; contraseña en el secreto `KALIVUR_FTP_PASSWORD`). Hestia encierra la cuenta en una carpeta con `home/kalivur_deploy/` → carpeta del dominio, por eso `server-dir: ./home/kalivur_deploy/public_html/`. La vista previa lleva `robots.txt` con `Disallow: /` y `X-Robots-Tag: noindex`.
+- **Cloudflare:** registro `nueva` tipo A → 85.208.159.1, solo DNS (sin proxy). No se tocó ningún otro registro (`staging-api` intacto).
+- **SSL:** Let's Encrypt activado en Hestia para `nueva.kalivur.com`, con redirección a HTTPS.
+- **Portada (pedido de Angelo, por voz):** «Kalivur Marketing Pro está dentro de Kalivur». La portada presenta primero a Kalivur, con la sección «Una empresa, dos áreas» (Marketing Pro y Luri). Encabezado y pie con el logo de Kalivur (`public/brand/kalivur-logo*.png`, sacados de `kalivur.png`); en `/marketing-pro` el encabezado sigue con el logo de Marketing Pro. Menú: «Marketing Pro».
+- **Video de portada:** se hará con Higgsfield **después** de que toda la web esté publicada (Angelo, 11/12). El espacio está marcado en `src/app/page.tsx`.
+- **Verificado:** build, lint y typecheck sin errores; sin desborde a 390 y 1440 px; en vivo responden la portada, /marketing-pro, /proyectos, /nosotros, /contacto, /luri, /luri/privacidad, el 301 de /site y el 404.
+- **Único siguiente paso:** Angelo revisa https://nueva.kalivur.com y da su OK para pasar kalivur.com al VPS.
+
 ## 2026-12-11 | Portafolio con los cinco clientes — Claudia
 
 - **Pedido de Angelo (por voz):** «Voy a tener BRAID, Mundo Quechua, Qocha, acmotorsperu.com y Metalmecánica Echegaray, y todo lo quiero poner como si fuera un portafolio». Echegaray «todavía no está subida, pero va a tener su lugar».
