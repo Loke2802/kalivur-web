@@ -29,7 +29,7 @@ export default function AboutPage() {
         <h2 style={{ marginTop: 0 }}>Lo que hacemos</h2>
         <p><strong>Kalivur Marketing Pro</strong> diseña páginas web, gestiona redes sociales y prepara campañas para negocios. <Link className="kv-link" href="/marketing-pro">Ver servicios y precios</Link></p>
         <p><strong>Luri</strong> es nuestra asistente digital: usa la información de cada negocio para orientar a sus clientes. <Link className="kv-link" href="/luri">Conocer a Luri</Link></p>
-        <p><strong>Kali</strong> será tu secretaria con inteligencia artificial en WhatsApp, para organizar tu día con recordatorios. Próximamente.</p>
+        <p><strong>Kali</strong> es tu secretaria con inteligencia artificial en WhatsApp: te ayuda a organizar tu día con recordatorios.</p>
       </div>
     </div></section>
     <section className="kv-section kv-section-ice"><div className="kv-wrap">

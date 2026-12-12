@@ -24,8 +24,8 @@ export default function ContactPage() {
           <a className="kv-btn kv-btn-primary" href={whatsapp("Hola, quiero cotizar una página web para mi negocio.")} {...ext}><MessageCircle size={18} aria-hidden="true" />Escribir a Marketing Pro</a>
         </article>
         <article className="kv-panel">
-          <h2>Kalivur y Luri</h2>
-          <p>Para conocer a Luri, la asistente digital de Kalivur, o para otras consultas sobre la empresa.</p>
+          <h2>Luri, Kali y Kalivur</h2>
+          <p>Para conocer a Luri o a Kali, o para otras consultas sobre la empresa. Es el mismo WhatsApp de Kalivur.</p>
           <p style={{ color: "var(--kv-ink)", fontWeight: 700, fontSize: "1.2rem" }}>{contacts.kalivur.phone}</p>
           <a className="kv-btn kv-btn-dark" href={whatsapp("Hola, quiero consultar por los servicios de Kalivur.", contacts.kalivur.number)} {...ext}><MessageCircle size={18} aria-hidden="true" />Escribir a Kalivur</a>
         </article>

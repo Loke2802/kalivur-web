@@ -23,7 +23,8 @@ Incluye el Cambio 1 (SEO y GEO base, rama `renovacion/01-seo-geo`) y el rediseñ
 - **Correos @kalivur.com no existen:** `kalivur.site@kalivur.com` (Contacto) y `administracion@kalivur.com` (Política de privacidad de Luri, la usa Meta). Recuperarlos con el hosting o reenviarlos desde Cloudflare.
 - **Portafolio:** Echegaray va como «Próximamente»; poner su enlace cuando tenga dominio.
 - **Pasar kalivur.com al VPS (HestiaCP)** con el OK de Angelo: dominio en Hestia, DNS en Cloudflare (sin tocar `staging-api`), publicación desde `main` sin el noindex, y correos `administracion@` y `kalivur.site@`. La vista previa ya publica sola en `nueva.kalivur.com` (ver bitácora del 11/12). También mover halconhealthy.kalivur.com al VPS (formulario en PHP).
-- **Kali:** sección en la portada como «Próximamente», con ícono provisional; falta el personaje y su enlace (holakali.kalivur.com) cuando esté en línea.
+- **Kali:** en la portada como lanzada («Nuevo»), con ícono provisional; falta el personaje y su enlace (holakali.kalivur.com) cuando esté en línea.
+- **WhatsApp:** un solo número, el 912 (el 932 ya no existe, 11/12).
 - **Video de portada** con Higgsfield: después de publicar toda la web (Angelo, 11/12).
 - **Search Console:** el dominio tiene un TXT de verificación de Google; Angelo busca con qué cuenta.
 - **Chat de Luri activo:** depende del servidor del chat en BotWA-Starter (`codex/luri-webchat-pilot`, sin unir) y de `respaldo/local-luri-webchat-pilot` de este repositorio.

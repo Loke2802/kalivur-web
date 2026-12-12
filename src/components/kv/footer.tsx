@@ -31,8 +31,7 @@ export function KvFooter() {
         <div>
           <h2>WhatsApp</h2>
           <ul>
-            <li>Webs y marketing<br /><a href={whatsapp("Hola, quiero cotizar una página web para mi negocio.")} target="_blank" rel="noopener noreferrer">{contacts.marketingPro.phone}</a></li>
-            <li>Kalivur y Luri<br /><a href={whatsapp("Hola, quiero información sobre Kalivur y Luri.", contacts.kalivur.number)} target="_blank" rel="noopener noreferrer">{contacts.kalivur.phone}</a></li>
+            <li>Kalivur, Marketing Pro, Luri y Kali<br /><a href={whatsapp("Hola, quiero información sobre Kalivur.")} target="_blank" rel="noopener noreferrer">{contacts.marketingPro.phone}</a></li>
           </ul>
         </div>
       </div>

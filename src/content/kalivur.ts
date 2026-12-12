@@ -2,7 +2,8 @@
 
 export const contacts = {
   marketingPro: { label: "Kalivur Marketing Pro", phone: "+51 912 896 722", number: "51912896722" },
-  kalivur: { label: "Kalivur y Luri", phone: "+51 932 996 303", number: "51932996303" },
+  // Desde el 11/12/2026 el 932 ya no existe: toda la web usa el 912 (Angelo).
+  kalivur: { label: "Kalivur", phone: "+51 912 896 722", number: "51912896722" },
 } as const;
 
 /** Enlace de WhatsApp con mensaje armado. */

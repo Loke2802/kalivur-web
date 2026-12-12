@@ -2,6 +2,14 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 2026-12-11 | Kali lanzada y un solo WhatsApp (912) — Claudia
+
+- **Pedido de Angelo:** «pon como que Kali ya salió» y «el número de Luri ya no existe».
+- **Kali:** sin «Próximamente»; lleva la etiqueta «Nuevo» y el botón «Quiero usar Kali». También en `/nosotros` y `llms.txt` como lanzada. Sigue con ícono provisional (falta el personaje). holakali.kalivur.com no carga todavía (11/12), por eso no se enlaza.
+- **WhatsApp:** el 932 se quitó de toda la web. Todo va al **912**: tarjetas, Contacto, pie (una sola línea), chat flotante, datos estructurados y `llms.txt`. Regla 4 de `AGENTS.md`/`CLAUDE.md` actualizada.
+- **Verificado:** build, lint y typecheck sin errores; ninguna página generada contiene «932»; sin desborde a 390 y 1440 px.
+- **Pendiente:** número o enlace propio de Kali, si lo tiene; personaje de Kali.
+
 ## 2026-12-11 | Kali en la portada — Claudia
 
 - **Pedido de Angelo:** «te falta Kali, aunque aún falta crear al personaje de Kali, pero deberíamos crear la sección».

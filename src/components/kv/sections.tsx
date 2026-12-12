@@ -16,7 +16,7 @@ export function Showcase({ project, captionPrefix = "Proyecto real:" }: { projec
   </div>;
 }
 
-/** Las áreas de Kalivur: Marketing Pro, Luri y Kali (Kali aún no está lanzada). */
+/** Las áreas de Kalivur: Marketing Pro, Luri y Kali. */
 export function Divisions() {
   return <section className="kv-section kv-section-ice" id="areas">
     <div className="kv-wrap">
@@ -54,7 +54,7 @@ export function Divisions() {
           </div>
         </article>
         <article className="kv-division kv-division-kali">
-          <span className="kv-division-badge">Próximamente</span>
+          <span className="kv-division-badge">Nuevo</span>
           <div className="kv-division-luri-head">
             {/* Ícono provisional: el personaje de Kali todavía no existe. */}
             <span className="kv-kali-mark" aria-hidden="true"><BellRing size={28} /></span>
@@ -66,7 +66,8 @@ export function Divisions() {
             <li><Check size={18} aria-hidden="true" />Pensada para quienes tienen poco tiempo</li>
           </ul>
           <div className="kv-division-actions">
-            <a className="kv-btn kv-btn-dark" href={whatsapp("Hola, quiero saber cuándo sale Kali.", contacts.kalivur.number)} {...ext}>Avísame cuando salga</a>
+            <a className="kv-btn kv-btn-dark" href={whatsapp("Hola, quiero usar Kali, la secretaria por WhatsApp.", contacts.kalivur.number)} {...ext}>Quiero usar Kali</a>
+            <a className="kv-link" href={whatsapp("Hola, quiero información sobre Kali.", contacts.kalivur.number)} {...ext}>WhatsApp {contacts.kalivur.phone}</a>
           </div>
         </article>
       </div>

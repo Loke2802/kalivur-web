@@ -38,7 +38,7 @@ export const organizationJsonLd = {
       logo: url("/brand/kalivur-marketing-pro-logo.png"),
       description: "Empresa de tecnología de Lima, Perú. Desarrolla páginas web, marketing digital e inteligencia artificial aplicada a negocios.",
       areaServed: { "@type": "Country", name: "Perú" },
-      contactPoint: [{ "@type": "ContactPoint", telephone: "+51 932 996 303", contactType: "customer service", areaServed: "PE", availableLanguage: "es" }],
+      contactPoint: [{ "@type": "ContactPoint", telephone: "+51 912 896 722", contactType: "customer service", areaServed: "PE", availableLanguage: "es" }],
       subOrganization: { "@id": url(`${MARKETING_PRO_PATH}#agencia`) },
     },
     {
