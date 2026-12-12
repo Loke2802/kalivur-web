@@ -43,7 +43,7 @@ jobs:
         continue-on-error: true
         run: |
           sudo apt-get install -y -qq lftp > /dev/null
-          lftp -u "kalivur_deploy,$FTP_PASSWORD" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate no; pwd; cls -la; cd public_html && cls -la; mkdir prueba-claudia; cls -la; rmdir prueba-claudia; bye" panel.kalivur.com 2>&1 || true
+          lftp -u "kalivur_deploy,$FTP_PASSWORD" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate no; find --maxdepth=6 .; cls -la home/*/; bye" panel.kalivur.com 2>&1 || true
       - name: Subir out/ a nueva.kalivur.com
         if: env.FTP_PASSWORD != ''
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
