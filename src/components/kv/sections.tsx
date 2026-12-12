@@ -50,7 +50,7 @@ export function Divisions() {
           </ul>
           <div className="kv-division-actions">
             <Link className="kv-btn kv-btn-dark" href="/luri">Conocer a Luri</Link>
-            <a className="kv-link" href={whatsapp("Hola, quiero información sobre Luri.", contacts.kalivur.number)} {...ext}>WhatsApp {contacts.kalivur.phone}</a>
+            {contacts.luri.ownNumber && <a className="kv-link" href={whatsapp("Hola, quiero información sobre Luri.", contacts.luri.number)} {...ext}>WhatsApp {contacts.luri.phone}</a>}
           </div>
         </article>
         <article className="kv-division kv-division-kali">
@@ -66,8 +66,8 @@ export function Divisions() {
             <li><Check size={18} aria-hidden="true" />Pensada para quienes tienen poco tiempo</li>
           </ul>
           <div className="kv-division-actions">
-            <a className="kv-btn kv-btn-dark" href={whatsapp("Hola, quiero usar Kali, la secretaria por WhatsApp.", contacts.kalivur.number)} {...ext}>Quiero usar Kali</a>
-            <a className="kv-link" href={whatsapp("Hola, quiero información sobre Kali.", contacts.kalivur.number)} {...ext}>WhatsApp {contacts.kalivur.phone}</a>
+            <a className="kv-btn kv-btn-dark" href={whatsapp("Hola, quiero usar Kali, la secretaria por WhatsApp.", contacts.kali.number)} {...ext}>Quiero usar Kali</a>
+            {contacts.kali.ownNumber && <a className="kv-link" href={whatsapp("Hola, quiero información sobre Kali.", contacts.kali.number)} {...ext}>WhatsApp {contacts.kali.phone}</a>}
           </div>
         </article>
       </div>
@@ -217,7 +217,7 @@ export function LuriBlock() {
         <p>Luri usa la información de tu negocio para orientar a tus clientes, ordenar sus consultas y avisarte cuando alguien necesita hablar con una persona.</p>
         <div className="kv-luri-actions">
           <Link className="kv-btn kv-btn-primary" href="/luri">Conocer a Luri</Link>
-          <a className="kv-btn kv-btn-ghost" href={whatsapp("Hola, quiero información sobre Luri.", contacts.kalivur.number)} {...ext}>Preguntar por Luri</a>
+          <a className="kv-btn kv-btn-ghost" href={whatsapp("Hola, quiero información sobre Luri.", contacts.luri.number)} {...ext}>Preguntar por Luri</a>
         </div>
       </div>
     </div>

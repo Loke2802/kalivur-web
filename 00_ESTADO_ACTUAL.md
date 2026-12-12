@@ -1,7 +1,7 @@
 # 00 · Estado actual — Kalivur Web (KAL-WEB)
 
 **Turno:** Libre (esperando a Angelo) — último turno: Claudia, asignado por Angelo el 04/12/2026
-**Actualizado:** 11/12/2026 (hora de Lima), Claudia
+**Actualizado:** 12/12/2026 (hora de Lima), Claudia
 
 ## Qué es
 Web de Kalivur (kalivur.com) y de su división **Kalivur Marketing Pro** (`/site`). Se va a **renovar**: el plan está en `docs/REVISION_RENOVACION_2026-12-04.md` y el diagnóstico SEO/GEO en `docs/AUDITORIA_SEO_GEO_2026-12-03.md`.
@@ -24,7 +24,7 @@ Incluye el Cambio 1 (SEO y GEO base, rama `renovacion/01-seo-geo`) y el rediseñ
 - **Portafolio:** Echegaray va como «Próximamente»; poner su enlace cuando tenga dominio.
 - **Pasar kalivur.com al VPS (HestiaCP)** con el OK de Angelo: dominio en Hestia, DNS en Cloudflare (sin tocar `staging-api`), publicación desde `main` sin el noindex, y correos `administracion@` y `kalivur.site@`. La vista previa ya publica sola en `nueva.kalivur.com` (ver bitácora del 11/12). También mover halconhealthy.kalivur.com al VPS (formulario en PHP).
 - **Kali:** en la portada como lanzada («Nuevo»), con ícono provisional; falta el personaje y su enlace (holakali.kalivur.com) cuando esté en línea.
-- **WhatsApp:** un solo número, el 912 (el 932 ya no existe, 11/12).
+- **WhatsApp:** Kalivur y Marketing Pro usan el 912 (el 932 ya no existe, 11/12). Luri y Kali tendrán número propio; mientras tanto van al 912 (`contacts.luri` / `contacts.kali`).
 - **Video de portada** con Higgsfield: después de publicar toda la web (Angelo, 11/12).
 - **Search Console:** el dominio tiene un TXT de verificación de Google; Angelo busca con qué cuenta.
 - **Chat de Luri activo:** depende del servidor del chat en BotWA-Starter (`codex/luri-webchat-pilot`, sin unir) y de `respaldo/local-luri-webchat-pilot` de este repositorio.

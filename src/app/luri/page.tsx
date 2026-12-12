@@ -7,7 +7,7 @@ import { contacts, whatsapp } from "@/content/kalivur";
 export const metadata: Metadata = pageMetadata({ path: "/luri", title: "Luri, asistente digital con inteligencia artificial", description: "Conoce a Luri: atención, organización y tecnología al servicio de tu negocio. Una solución de Kalivur adaptada a tu empresa." });
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
-const ask = whatsapp("Hola, quiero conocer a Luri para mi negocio.", contacts.kalivur.number);
+const ask = whatsapp("Hola, quiero conocer a Luri para mi negocio.", contacts.luri.number);
 
 const features = [
   ["Consultas con contexto", "Preparamos a Luri con la información de tus servicios para orientar a tus clientes y dar respuestas coherentes con tu negocio."],
@@ -44,7 +44,7 @@ export default function LuriPage() {
     </div></section>
     <section className="kv-cta"><div className="kv-wrap kv-cta-row">
       <div><h2>Conversemos sobre lo que necesitas</h2><p>Descubre cómo podría acompañar Luri a tu empresa.</p></div>
-      <div className="kv-cta-actions"><a className="kv-btn kv-btn-primary" href={ask} {...ext}><MessageCircle size={18} aria-hidden="true" />Consultar por Luri</a><small>{contacts.kalivur.phone}</small></div>
+      <div className="kv-cta-actions"><a className="kv-btn kv-btn-primary" href={ask} {...ext}><MessageCircle size={18} aria-hidden="true" />Consultar por Luri</a><small>{contacts.luri.phone}</small></div>
     </div></section>
   </>;
 }

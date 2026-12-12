@@ -2,6 +2,12 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 2026-12-12 | Luri y Kali con número propio (preparado) — Claudia
+
+- **Angelo:** «Kali tendrá su propio número, al igual que Luri».
+- **Hecho:** `contacts.luri` y `contacts.kali` en `src/content/kalivur.ts`, con `ownNumber: false` y el 912 provisional. Los botones de Luri y Kali (portada, /luri y chat flotante en las páginas de Luri) usan esos datos. La línea «WhatsApp +51…» de sus tarjetas solo aparece cuando `ownNumber` es `true`, para no mostrar el 912 como si fuera de ellas.
+- **Pendiente:** los números de Luri y de Kali. Al llegar: poner `phone` y `number` y cambiar `ownNumber` a `true`.
+
 ## 2026-12-11 | Kali lanzada y un solo WhatsApp (912) — Claudia
 
 - **Pedido de Angelo:** «pon como que Kali ya salió» y «el número de Luri ya no existe».
