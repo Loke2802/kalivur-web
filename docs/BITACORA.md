@@ -2,6 +2,23 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 2026-12-12 | Libro de Reclamaciones, Kali, Portal de Luri, privacidad y SEO/GEO — Claudia
+
+- **Pedido de Angelo:** «haz todo lo que puedas… falta libro de reclamaciones, no veo el conector al portal de Luri, Google Search Console y todo lo que sea necesario como SEO y GEO».
+- **Libro de Reclamaciones** (`/libro-de-reclamaciones`): formulario según el D.S. 011-2011-PCM (modificado por D.S. 101-2022-PCM): consumidor, menor de edad con apoderado, bien contratado, reclamo o queja, detalle y pedido. Registro en PHP en el VPS (`public/api/reclamo.php`): número correlativo por año, plazo de 15 días hábiles sin fines de semana ni feriados nacionales, hoja en JSON en `private/reclamos/` (fuera de `public_html`), copia al consumidor y aviso a `kalivur.site@kalivur.com`, límite de 5 envíos por hora por IP y trampa para robots. Datos del proveedor en `src/content/empresa.ts` y `public/api/_reclamos-config.php` (el config no se sirve: 403). **Probado en la vista previa:** hoja `2026-000001` de prueba en `nueva.kalivur.com/private/reclamos/` (solo vista previa; producción empieza su propio correlativo).
+- **Titular y domicilio:** los que ya publica la política de privacidad de Luri (Luis Angelo Echegaray Ayo, Av. Principal 727, Surquillo). **RUC: «Por confirmar»** (resaltado) hasta que Angelo lo pase.
+- **Privacidad** (`/privacidad`): política de la web (WhatsApp, Libro de Reclamaciones, registros del servidor, derechos ARCO, Ley 29733).
+- **Kali** (`/kali`): página propia con lo que hace (recordatorios por WhatsApp, cordial, sin publicidad por iniciativa propia). En menú, pie, servicios y nosotros. Ícono provisional hasta tener el personaje.
+- **Portal de Luri** (`/intranet`): ahora siempre muestra el botón al portal (`staging-api.kalivur.com/portal`, verificado que carga el ingreso). Antes el botón se ocultaba en producción. Enlace «Portal Luri» en el encabezado y en el pie.
+- **SEO/GEO:** Organization con dirección, fundador y marcas; SoftwareApplication para Luri y Kali; BreadcrumbList en las páginas internas; descripciones dentro de 70–170 caracteres; títulos ≤ 65; sitemap con `/kali`, `/libro-de-reclamaciones` y `/privacidad`; `llms.txt` con Kali, portal y datos legales.
+- **Páginas legales de Luri:** estilo nuevo; mismas URL y mismos textos.
+- **.htaccess:** sin listados de carpetas, cabeceras de seguridad, HTML sin caché (evita ver versiones viejas), `.txt` internos de Next sin indexar.
+- **Limpieza:** componentes y estilos antiguos movidos a `docs/historial/codigo-anterior-2026-11/` (excluidos de la compilación). Manrope y Space Grotesk ya no se precargan.
+- **Producción preparada (sin ejecutar):** `.github/workflows/publicar-produccion.yml` (manual, desde `main`, escribiendo `PUBLICAR`) y `docs/PASO_A_PRODUCCION_VPS.md` con el DNS actual leído de Cloudflare (sin cambios), pasos y reversión.
+- **Verificado:** lint, typecheck y build (25 páginas); axe sin errores WCAG A/AA en todas las páginas de Kalivur (Echegaray es diseño del cliente); Lighthouse celular: portada 96/100/100/100, Marketing Pro, Kali y Libro 100/100/100/100; sin desborde a 390 y 1366 px; en vivo: páginas 200, `/site` 301, config del Libro 403, `/api/` 403.
+- **Search Console:** necesita el inicio de sesión de Angelo con su cuenta de Google (el TXT de verificación ya está en Cloudflare). Se hace al pasar kalivur.com al VPS (paso 9 del plan).
+- **Pendiente de Angelo:** RUC, números de Luri y Kali, personaje de Kali, OK para el paso a producción.
+
 ## 2026-12-12 | Luri y Kali con número propio (preparado) — Claudia
 
 - **Angelo:** «Kali tendrá su propio número, al igual que Luri».

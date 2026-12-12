@@ -19,6 +19,8 @@ Web de Kalivur (kalivur.com) y de su división **Kalivur Marketing Pro** (`/site
 Incluye el Cambio 1 (SEO y GEO base, rama `renovacion/01-seo-geo`) y el rediseño completo pedido por Angelo el 04/12: sistema visual nuevo (`src/app/kv.css`, navy #0F172A + turquesa #10BFA9, títulos en Sora y textos en Inter), menú y pie nuevos, portada con Mundo Quechua como proyecto real, `/marketing-pro` con servicios, precio desde S/250, proceso, proyectos y preguntas frecuentes, y Luri, Nosotros, Contacto, Servicios, Casos de uso y 404 rehechos. La demo de Echegaray se muestra sin el menú ni el chat de Kalivur. Capturas en `docs/capturas/2026-12-04-rediseno/`. Detalle en `docs/BITACORA.md`.
 
 ## Qué falta
+- **RUC** de Kalivur para el pie y el Libro de Reclamaciones (hoy «Por confirmar»): `src/content/empresa.ts` y `public/api/_reclamos-config.php`.
+- **Search Console** con la cuenta de Google de Angelo, al pasar a producción (paso 9 de `docs/PASO_A_PRODUCCION_VPS.md`).
 - **Revisión de Angelo** del rediseño y OK para publicar: unir a `main`, compilar y publicar con Sites (Ramón). Después, Claudia verifica en vivo.
 - **Correos @kalivur.com no existen:** `kalivur.site@kalivur.com` (Contacto) y `administracion@kalivur.com` (Política de privacidad de Luri, la usa Meta). Recuperarlos con el hosting o reenviarlos desde Cloudflare.
 - **Portafolio:** Echegaray va como «Próximamente»; poner su enlace cuando tenga dominio.
@@ -28,7 +30,6 @@ Incluye el Cambio 1 (SEO y GEO base, rama `renovacion/01-seo-geo`) y el rediseñ
 - **Video de portada** con Higgsfield: después de publicar toda la web (Angelo, 11/12).
 - **Search Console:** el dominio tiene un TXT de verificación de Google; Angelo busca con qué cuenta.
 - **Chat de Luri activo:** depende del servidor del chat en BotWA-Starter (`codex/luri-webchat-pilot`, sin unir) y de `respaldo/local-luri-webchat-pilot` de este repositorio.
-- **Limpieza:** `src/components/site/`, `layout/navbar.tsx`, `layout/footer.tsx` y `sections/home-sections.tsx` ya no se usan; se pueden mover a historial.
 
 ## Único siguiente paso
-Angelo revisa https://nueva.kalivur.com y da su OK para pasar kalivur.com al VPS.
+Angelo revisa https://nueva.kalivur.com, pasa el RUC y da su OK para pasar kalivur.com al VPS siguiendo `docs/PASO_A_PRODUCCION_VPS.md`.
