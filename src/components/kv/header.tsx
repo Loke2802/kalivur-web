@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ctaQuote } from "@/content/kalivur";
+import { isMarketingProPath } from "@/lib/seo";
 
 const links = [
-  { href: "/marketing-pro", label: "Webs y marketing" },
-  { href: "/marketing-pro#precio", label: "Precios" },
+  { href: "/marketing-pro", label: "Marketing Pro" },
   { href: "/proyectos", label: "Portafolio" },
   { href: "/luri", label: "Luri" },
   { href: "/nosotros", label: "Nosotros" },
@@ -29,9 +29,13 @@ export function KvHeader() {
     <a className="kv-skip" href="#contenido">Saltar al contenido</a>
     <div className="kv-wrap">
       <div className="kv-header-row">
-        <Link href="/" aria-label="Kalivur Marketing Pro, inicio">
-          <Image className="kv-logo" src="/brand/kalivur-marketing-pro-logo.png" alt="Kalivur Marketing Pro" width={600} height={172} priority />
-        </Link>
+        {isMarketingProPath(pathname)
+          ? <Link href="/marketing-pro" aria-label="Kalivur Marketing Pro, inicio">
+              <Image className="kv-logo" src="/brand/kalivur-marketing-pro-logo.png" alt="Kalivur Marketing Pro" width={600} height={172} priority />
+            </Link>
+          : <Link href="/" aria-label="Kalivur, inicio">
+              <Image className="kv-logo kv-logo-kalivur" src="/brand/kalivur-logo.png" alt="Kalivur" width={600} height={141} priority />
+            </Link>}
         <nav className="kv-nav" aria-label="Principal">
           {links.map(l => <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined}>{l.label}</Link>)}
         </nav>

@@ -16,6 +16,48 @@ export function Showcase({ project, captionPrefix = "Proyecto real:" }: { projec
   </div>;
 }
 
+/** Las áreas de Kalivur: Marketing Pro y Luri. */
+export function Divisions() {
+  return <section className="kv-section kv-section-ice" id="areas">
+    <div className="kv-wrap">
+      <div className="kv-head">
+        <h2>Una empresa, dos áreas</h2>
+        <p>Kalivur reúne el marketing digital y la inteligencia artificial para acompañar a tu negocio en cada paso.</p>
+      </div>
+      <div className="kv-divisions">
+        <article className="kv-division">
+          <Image className="kv-division-logo" src="/brand/kalivur-marketing-pro-logo.png" alt="Kalivur Marketing Pro" width={600} height={172} />
+          <p>Diseñamos tu página web, ordenamos tus redes y preparamos tus campañas para que más clientes te encuentren y te escriban por WhatsApp.</p>
+          <ul className="kv-checks">
+            <li><Check size={18} aria-hidden="true" />Landing page desde S/250</li>
+            <li><Check size={18} aria-hidden="true" />Webs corporativas y catálogos</li>
+            <li><Check size={18} aria-hidden="true" />Redes sociales y campañas en Meta</li>
+          </ul>
+          <div className="kv-division-actions">
+            <Link className="kv-btn kv-btn-primary" href="/marketing-pro">Ver servicios y precios</Link>
+            <a className="kv-link" href={ctaQuote} {...ext}>WhatsApp {contacts.marketingPro.phone}</a>
+          </div>
+        </article>
+        <article className="kv-division kv-division-luri">
+          <div className="kv-division-luri-head">
+            <Image src="/brand/luri-character.webp" alt="" width={600} height={663} />
+            <h3>Luri</h3>
+          </div>
+          <p>La asistente digital de Kalivur. Usa la información de tu negocio para orientar a tus clientes, ordenar sus consultas y avisarte cuando alguien necesita hablar con una persona.</p>
+          <ul className="kv-checks">
+            <li><Check size={18} aria-hidden="true" />Atención más clara y ordenada</li>
+            <li><Check size={18} aria-hidden="true" />Alcance acordado con cada negocio</li>
+          </ul>
+          <div className="kv-division-actions">
+            <Link className="kv-btn kv-btn-dark" href="/luri">Conocer a Luri</Link>
+            <a className="kv-link" href={whatsapp("Hola, quiero información sobre Luri.", contacts.kalivur.number)} {...ext}>WhatsApp {contacts.kalivur.phone}</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>;
+}
+
 export function Facts() {
   return <section className="kv-facts" aria-label="Lo que puedes esperar">
     <div className="kv-wrap"><ul>
@@ -26,12 +68,13 @@ export function Facts() {
   </section>;
 }
 
-export function Services() {
+export function Services({ kicker, title = "Lo que hacemos por tu negocio", text = "Empezamos por lo que más te hace falta. Puedes contratar solo la web o sumar redes y campañas cuando lo necesites." }: { kicker?: string; title?: string; text?: string } = {}) {
   return <section className="kv-section" id="servicios">
     <div className="kv-wrap">
       <div className="kv-head">
-        <h2>Lo que hacemos por tu negocio</h2>
-        <p>Empezamos por lo que más te hace falta. Puedes contratar solo la web o sumar redes y campañas cuando lo necesites.</p>
+        {kicker && <p className="kv-kicker">{kicker}</p>}
+        <h2>{title}</h2>
+        <p>{text}</p>
       </div>
       <div className="kv-services">
         <article className="kv-service-main" id={webService.id}>

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { MessageCircle } from "lucide-react";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
-import { ctaQuote, projects } from "@/content/kalivur";
-import { Facts, FinalCta, LuriBlock, Projects, Services, Showcase, Steps } from "@/components/kv/sections";
+import { projects } from "@/content/kalivur";
+import { Divisions, FinalCta, LuriBlock, Projects, Services, Showcase } from "@/components/kv/sections";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
   absolute: true,
   title: "Kalivur | Páginas web, marketing digital e IA en Lima, Perú",
-  description: "Kalivur es una empresa de tecnología de Lima, Perú: páginas web desde S/250, redes sociales y campañas con Kalivur Marketing Pro, e inteligencia artificial con Luri.",
+  description: "Kalivur es una empresa de tecnología de Lima, Perú. Con Kalivur Marketing Pro hacemos páginas web desde S/250, redes sociales y campañas; con Luri llevamos la inteligencia artificial a la atención de tu negocio.",
 });
 
 export default function Home() {
@@ -16,23 +16,26 @@ export default function Home() {
     <section className="kv-hero">
       <div className="kv-wrap kv-hero-grid">
         <div>
-          <p className="kv-hero-kicker">Kalivur Marketing Pro, agencia digital en Lima</p>
-          <h1>Páginas web y marketing digital para tu negocio</h1>
-          <p className="kv-hero-lead">Diseñamos tu web, ordenamos tus redes y preparamos tus campañas para que más clientes te encuentren y te escriban por WhatsApp.</p>
+          <p className="kv-hero-kicker">Empresa de tecnología en Lima, Perú</p>
+          <h1>Tecnología y marketing para que tu negocio crezca</h1>
+          <p className="kv-hero-lead">Somos Kalivur. Con <strong>Kalivur Marketing Pro</strong> hacemos páginas web, redes y campañas, y con <strong>Luri</strong> llevamos la inteligencia artificial a la atención de tus clientes.</p>
           <div className="kv-hero-actions">
-            <a className="kv-btn kv-btn-primary" href={ctaQuote} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" />Cotizar por WhatsApp</a>
-            <a className="kv-btn kv-btn-ghost" href="#proyectos">Ver proyectos</a>
+            <Link className="kv-btn kv-btn-primary" href="/marketing-pro">Ver Kalivur Marketing Pro</Link>
+            <Link className="kv-btn kv-btn-ghost" href="/luri">Conocer a Luri</Link>
           </div>
-          <p className="kv-hero-price">Landing page <strong>desde S/250</strong></p>
         </div>
+        {/* Espacio de la portada: aquí irá el video de Kalivur hecho con Higgsfield (pendiente). */}
         <Showcase project={projects[0]} />
       </div>
     </section>
-    <Facts />
-    <Services />
+    <Divisions />
+    <Services
+      kicker="Kalivur Marketing Pro"
+      title="Webs, redes y campañas para tu negocio"
+      text="Nuestra área de marketing digital. Empezamos por lo que más te hace falta: solo la web, o sumar redes y campañas cuando lo necesites."
+    />
     <Projects />
-    <Steps />
     <LuriBlock />
-    <FinalCta />
+    <FinalCta title="Cuéntanos qué necesita tu negocio" />
   </>;
 }

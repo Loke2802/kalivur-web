@@ -7,11 +7,11 @@ export function KvFooter() {
     <div className="kv-wrap">
       <div className="kv-footer-grid">
         <div>
-          <Image src="/brand/kalivur-marketing-pro-logo-negativo.png" alt="Kalivur Marketing Pro" width={600} height={172} />
-          <p>Páginas web, redes sociales y campañas para negocios. Somos parte de Kalivur, empresa de tecnología de Lima, Perú.</p>
+          <Image src="/brand/kalivur-logo-negativo.png" alt="Kalivur" width={600} height={141} />
+          <p>Empresa de tecnología de Lima, Perú. Páginas web, redes y campañas con Kalivur Marketing Pro, e inteligencia artificial con Luri.</p>
         </div>
         <div>
-          <h2>Servicios</h2>
+          <h2>Kalivur Marketing Pro</h2>
           <ul>
             <li><Link href="/marketing-pro#paginas-web">Páginas web</Link></li>
             <li><Link href="/marketing-pro#redes-sociales">Redes sociales</Link></li>
