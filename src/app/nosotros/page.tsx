@@ -26,9 +26,10 @@ export default function AboutPage() {
         <p>Escuchamos y entendemos el contexto de tu empresa. A partir de ahí definimos el alcance, construimos la solución y te acompañamos en su puesta en marcha, con una comunicación clara durante todo el proceso.</p>
       </div>
       <div className="kv-prose">
-        <h2 style={{ marginTop: 0 }}>Nuestras dos líneas</h2>
+        <h2 style={{ marginTop: 0 }}>Lo que hacemos</h2>
         <p><strong>Kalivur Marketing Pro</strong> diseña páginas web, gestiona redes sociales y prepara campañas para negocios. <Link className="kv-link" href="/marketing-pro">Ver servicios y precios</Link></p>
         <p><strong>Luri</strong> es nuestra asistente digital: usa la información de cada negocio para orientar a sus clientes. <Link className="kv-link" href="/luri">Conocer a Luri</Link></p>
+        <p><strong>Kali</strong> será tu secretaria con inteligencia artificial en WhatsApp, para organizar tu día con recordatorios. Próximamente.</p>
       </div>
     </div></section>
     <section className="kv-section kv-section-ice"><div className="kv-wrap">

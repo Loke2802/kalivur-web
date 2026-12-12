@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Check, MessageCircle, Plus, BadgeCheck, MapPin, Eye } from "lucide-react";
+import { Check, MessageCircle, Plus, BadgeCheck, MapPin, Eye, BellRing } from "lucide-react";
 import { ctaQuote, contacts, otherServices, projects, steps, webService, whatsapp, type Project } from "@/content/kalivur";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -16,13 +16,13 @@ export function Showcase({ project, captionPrefix = "Proyecto real:" }: { projec
   </div>;
 }
 
-/** Las áreas de Kalivur: Marketing Pro y Luri. */
+/** Las áreas de Kalivur: Marketing Pro, Luri y Kali (Kali aún no está lanzada). */
 export function Divisions() {
   return <section className="kv-section kv-section-ice" id="areas">
     <div className="kv-wrap">
       <div className="kv-head">
-        <h2>Una empresa, dos áreas</h2>
-        <p>Kalivur reúne el marketing digital y la inteligencia artificial para acompañar a tu negocio en cada paso.</p>
+        <h2>Todo lo que hacemos en Kalivur</h2>
+        <p>Una empresa que reúne el marketing digital y la inteligencia artificial para acompañar a negocios y personas.</p>
       </div>
       <div className="kv-divisions">
         <article className="kv-division">
@@ -51,6 +51,22 @@ export function Divisions() {
           <div className="kv-division-actions">
             <Link className="kv-btn kv-btn-dark" href="/luri">Conocer a Luri</Link>
             <a className="kv-link" href={whatsapp("Hola, quiero información sobre Luri.", contacts.kalivur.number)} {...ext}>WhatsApp {contacts.kalivur.phone}</a>
+          </div>
+        </article>
+        <article className="kv-division kv-division-kali">
+          <span className="kv-division-badge">Próximamente</span>
+          <div className="kv-division-luri-head">
+            {/* Ícono provisional: el personaje de Kali todavía no existe. */}
+            <span className="kv-kali-mark" aria-hidden="true"><BellRing size={28} /></span>
+            <h3>Kali</h3>
+          </div>
+          <p>Tu secretaria con inteligencia artificial en WhatsApp. Te ayuda a organizar tu día con recordatorios, en una conversación cordial y cercana.</p>
+          <ul className="kv-checks">
+            <li><Check size={18} aria-hidden="true" />Recordatorios por WhatsApp</li>
+            <li><Check size={18} aria-hidden="true" />Pensada para quienes tienen poco tiempo</li>
+          </ul>
+          <div className="kv-division-actions">
+            <a className="kv-btn kv-btn-dark" href={whatsapp("Hola, quiero saber cuándo sale Kali.", contacts.kalivur.number)} {...ext}>Avísame cuando salga</a>
           </div>
         </article>
       </div>

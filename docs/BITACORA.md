@@ -2,6 +2,13 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 2026-12-11 | Kali en la portada — Claudia
+
+- **Pedido de Angelo:** «te falta Kali, aunque aún falta crear al personaje de Kali, pero deberíamos crear la sección».
+- **Hecho:** la sección de la portada pasa a «Todo lo que hacemos en Kalivur», con tres tarjetas: Marketing Pro, Luri y **Kali** (secretaria con IA en WhatsApp), marcada **«Próximamente»** porque no está lanzada. Ícono provisional (campana) hasta que exista el personaje. Botón «Avísame cuando salga» al WhatsApp de Kalivur (932). Kali también en `/nosotros` y en `llms.txt`, siempre como en preparación.
+- **Pendiente:** personaje de Kali; enlace a holakali.kalivur.com y a @holakali cuando estén en línea.
+- **Único siguiente paso:** Angelo revisa https://nueva.kalivur.com y da su OK para pasar kalivur.com al VPS.
+
 ## 2026-12-11 | Vista previa en el VPS y portada de Kalivur — Claudia
 
 - **Publicación en el VPS (HestiaCP, decisión de Angelo):** `.github/workflows/publicar-vps.yml` sube `out/` por FTPS a **https://nueva.kalivur.com** con cada push a `renovacion/02-rediseno`. Cuenta FTP `kalivur_deploy` (la creó Angelo; contraseña en el secreto `KALIVUR_FTP_PASSWORD`). Hestia encierra la cuenta en una carpeta con `home/kalivur_deploy/` → carpeta del dominio, por eso `server-dir: ./home/kalivur_deploy/public_html/`. La vista previa lleva `robots.txt` con `Disallow: /` y `X-Robots-Tag: noindex`.
