@@ -23,7 +23,7 @@ export function KvFooter() {
           <h2>Kalivur</h2>
           <ul>
             <li><Link href="/nosotros">Nosotros</Link></li>
-            <li><Link href="/#proyectos">Proyectos</Link></li>
+            <li><Link href="/proyectos">Portafolio</Link></li>
             <li><Link href="/luri">Luri</Link></li>
             <li><Link href="/contacto">Contacto</Link></li>
           </ul>

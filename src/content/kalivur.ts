@@ -55,13 +55,16 @@ export const otherServices: Service[] = [
 ];
 
 export type Project = {
-  name: string; domain: string; url: string; sector: string; summary: string; highlights: string[];
-  images?: { desktop: string; mobile: string };
+  slug: string; name: string; domain: string; url?: string; sector: string; summary: string; highlights: string[];
+  images: { desktop: string; mobile: string };
+  /** «pronto»: web terminada que todavía no se publica en su dominio. */
+  status?: "pronto";
 };
 
-/** Clientes con dominio propio (decisión de Angelo, 04/12/2026). */
+/** Portafolio: clientes con dominio propio (decisión de Angelo, 04/12 y 11/12/2026). */
 export const projects: Project[] = [
   {
+    slug: "mundo-quechua",
     name: "Cervecería Mundo Quechua",
     domain: "mundoquechua.pe",
     url: "https://mundoquechua.pe",
@@ -71,6 +74,7 @@ export const projects: Project[] = [
     images: { desktop: "/proyectos/mundo-quechua-escritorio.webp", mobile: "/proyectos/mundo-quechua-celular.webp" },
   },
   {
+    slug: "qocha",
     name: "Qocha",
     domain: "qocha.pe",
     url: "https://qocha.pe",
@@ -80,12 +84,34 @@ export const projects: Project[] = [
     images: { desktop: "/proyectos/qocha-escritorio.webp", mobile: "/proyectos/qocha-celular.webp" },
   },
   {
+    slug: "ac-motors",
+    name: "A&C Motors",
+    domain: "acmotorsperu.com",
+    url: "https://acmotorsperu.com",
+    sector: "Motores importados y repuestos, Lima",
+    summary: "Una web con catálogo administrable y buscador por vehículo: el cliente elige su auto, arma su cotización de motores o repuestos y la envía por WhatsApp.",
+    highlights: ["Video de portada con IA", "Buscador por vehículo", "Cotización por WhatsApp", "Panel de catálogo"],
+    images: { desktop: "/proyectos/ac-motors-escritorio.webp", mobile: "/proyectos/ac-motors-celular.webp" },
+  },
+  {
+    slug: "braid",
     name: "BRAID Ingeniería",
     domain: "braidingenieria.com",
     url: "https://braidingenieria.com",
-    sector: "Ingeniería y formación",
+    sector: "Ingeniería y automatización",
     summary: "Web corporativa en WordPress con servicios, productos digitales y cuentas de usuario, que el propio cliente puede actualizar.",
     highlights: ["WordPress administrable", "Productos digitales", "Cuentas de usuario"],
+    images: { desktop: "/proyectos/braid-escritorio.webp", mobile: "/proyectos/braid-celular.webp" },
+  },
+  {
+    slug: "metalmecanica-echegaray",
+    name: "Metalmecánica Echegaray",
+    domain: "Próximamente",
+    sector: "Guías de válvula, Lima",
+    summary: "Una web de varias páginas, pensada para aparecer en Google, con un buscador que guía al cliente hasta la guía de válvula de su motor y lo lleva a WhatsApp.",
+    highlights: ["Buscador por vehículo", "Una página por marca", "Pedidos por WhatsApp"],
+    images: { desktop: "/proyectos/metalmecanica-echegaray-escritorio.webp", mobile: "/proyectos/metalmecanica-echegaray-celular.webp" },
+    status: "pronto",
   },
 ];
 

@@ -210,3 +210,18 @@
 .kv-project+.kv-project{margin-top:88px}
 .kv-project-alt{grid-template-columns:1fr 1.3fr}.kv-project-alt .kv-project-media{order:2}
 @media (max-width:900px){.kv-project+.kv-project{margin-top:64px}.kv-project-alt{grid-template-columns:1fr}.kv-project-alt .kv-project-media{order:0}}
+
+/* Portafolio */
+.kv-portfolio{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.kv-card{background:#141E33;border:1px solid var(--kv-line-dark);border-radius:var(--kv-radius);overflow:hidden;display:flex;flex-direction:column}
+.kv-card-shot{position:relative;aspect-ratio:1200/717;overflow:hidden;background:#111827}
+.kv-card-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.kv-card-badge{position:absolute;top:12px;left:12px;background:var(--kv-teal);color:var(--kv-navy);font-weight:700;font-size:.82rem;padding:5px 12px;border-radius:999px}
+.kv-card-body{padding:22px 24px 26px}
+.kv-card-body h3{font-size:1.3rem;margin:0 0 12px}
+.kv-card-body .kv-project-sector{margin-bottom:6px}
+.kv-soon{color:#9AA6BA;font-size:.95rem}
+.kv-portfolio-cta{margin-top:44px}
+.kv-project-title{font-size:clamp(1.7rem,2.6vw,2.3rem);margin:0 0 16px}
+@media (max-width:980px){.kv-portfolio{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.kv-portfolio{grid-template-columns:1fr}}

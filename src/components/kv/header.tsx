@@ -9,7 +9,7 @@ import { ctaQuote } from "@/content/kalivur";
 const links = [
   { href: "/marketing-pro", label: "Webs y marketing" },
   { href: "/marketing-pro#precio", label: "Precios" },
-  { href: "/#proyectos", label: "Proyectos" },
+  { href: "/proyectos", label: "Portafolio" },
   { href: "/luri", label: "Luri" },
   { href: "/nosotros", label: "Nosotros" },
   { href: "/contacto", label: "Contacto" },

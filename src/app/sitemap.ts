@@ -6,6 +6,7 @@ import { MARKETING_PRO_PATH } from "@/lib/seo";
 const paths: { path: string; priority: number }[] = [
   { path: "", priority: 1 },
   { path: MARKETING_PRO_PATH, priority: 0.9 },
+  { path: "/proyectos", priority: 0.8 },
   { path: "/soluciones", priority: 0.7 },
   { path: "/luri", priority: 0.7 },
   { path: "/nosotros", priority: 0.6 },

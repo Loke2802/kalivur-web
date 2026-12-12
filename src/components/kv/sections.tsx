@@ -6,14 +6,13 @@ import { ctaQuote, contacts, otherServices, projects, steps, webService, whatsap
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export function Showcase({ project, captionPrefix = "Proyecto real:" }: { project: Project; captionPrefix?: string }) {
-  if (!project.images) return null;
   return <div className="kv-showcase">
     <div className="kv-browser">
       <div className="kv-browser-bar" aria-hidden="true"><i /><i /><i /><span>{project.domain}</span></div>
       <Image src={project.images.desktop} alt={`Página de inicio de ${project.domain} en escritorio`} width={1200} height={717} priority />
     </div>
     <div className="kv-phone"><Image src={project.images.mobile} alt={`${project.domain} en celular`} width={480} height={1039} /></div>
-    <p className="kv-showcase-caption">{captionPrefix} <a href={project.url} {...ext}>{project.domain}</a></p>
+    {project.url && <p className="kv-showcase-caption">{captionPrefix} <a href={project.url} {...ext}>{project.domain}</a></p>}
   </div>;
 }
 
@@ -54,38 +53,60 @@ export function Services() {
   </section>;
 }
 
+function ProjectMockup({ p }: { p: Project }) {
+  return <div className="kv-project-media">
+    <div className="kv-browser">
+      <div className="kv-browser-bar" aria-hidden="true"><i /><i /><i /><span>{p.status === "pronto" ? "Próximamente" : p.domain}</span></div>
+      <Image src={p.images.desktop} alt={`Web de ${p.name} en escritorio`} width={1200} height={717} />
+    </div>
+    <div className="kv-phone"><Image src={p.images.mobile} alt={`Web de ${p.name} en celular`} width={480} height={1039} /></div>
+  </div>;
+}
+
+function ProjectLink({ p }: { p: Project }) {
+  if (p.status === "pronto" || !p.url) return <span className="kv-soon">Próximamente en su propio dominio</span>;
+  return <a className="kv-link" href={p.url} {...ext}>Visitar {p.domain}</a>;
+}
+
+/** Portafolio resumido: tarjetas con captura real de cada web. */
 export function Projects() {
-  const featured = projects.filter(p => p.images);
-  const rest = projects.filter(p => !p.images);
   return <section className="kv-section kv-section-dark" id="proyectos">
     <div className="kv-wrap">
       <div className="kv-head">
-        <h2>Proyectos publicados</h2>
-        <p>Webs de clientes que ya trabajan con su propio dominio. Entra y revísalas tú mismo.</p>
+        <h2>Portafolio</h2>
+        <p>Webs que hicimos para negocios reales. Entra y revísalas tú mismo.</p>
       </div>
-      {featured.map((p, i) => <article className={`kv-project${i % 2 ? " kv-project-alt" : ""}`} key={p.domain}>
-        <div className="kv-project-media">
-          <div className="kv-browser">
-            <div className="kv-browser-bar" aria-hidden="true"><i /><i /><i /><span>{p.domain}</span></div>
-            <Image src={p.images!.desktop} alt={`Web de ${p.name} en escritorio`} width={1200} height={717} />
+      <ul className="kv-portfolio">
+        {projects.map(p => <li key={p.slug} className="kv-card">
+          <div className="kv-card-shot">
+            <Image src={p.images.desktop} alt={`Página de inicio de ${p.name}`} width={1200} height={717} />
+            {p.status === "pronto" && <span className="kv-card-badge">Próximamente</span>}
           </div>
-          <div className="kv-phone"><Image src={p.images!.mobile} alt={`Web de ${p.name} en celular`} width={480} height={1039} /></div>
-        </div>
+          <div className="kv-card-body">
+            <p className="kv-project-sector">{p.sector}</p>
+            <h3>{p.name}</h3>
+            <ProjectLink p={p} />
+          </div>
+        </li>)}
+      </ul>
+      <Link className="kv-btn kv-btn-primary kv-portfolio-cta" href="/proyectos">Ver el portafolio completo</Link>
+    </div>
+  </section>;
+}
+
+/** Portafolio completo, con escritorio y celular de cada proyecto. */
+export function PortfolioFull() {
+  return <section className="kv-section kv-section-dark">
+    <div className="kv-wrap">
+      {projects.map((p, i) => <article id={p.slug} className={`kv-project${i % 2 ? " kv-project-alt" : ""}`} key={p.slug}>
+        <ProjectMockup p={p} />
         <div>
           <p className="kv-project-sector">{p.sector}</p>
-          <h3>{p.name}</h3>
+          <h2 className="kv-project-title">{p.name}</h2>
           <p>{p.summary}</p>
           <ul className="kv-pills">{p.highlights.map(h => <li key={h}>{h}</li>)}</ul>
-          <a className="kv-link" href={p.url} {...ext}>Visitar {p.domain}</a>
+          <ProjectLink p={p} />
         </div>
-      </article>)}
-      {rest.map(p => <article className="kv-project-more" key={p.domain}>
-        <div>
-          <p className="kv-project-sector">{p.sector}</p>
-          <h3>{p.name}</h3>
-          <p>{p.summary}</p>
-        </div>
-        <a className="kv-link" href={p.url} {...ext}>Visitar {p.domain}</a>
       </article>)}
     </div>
   </section>;

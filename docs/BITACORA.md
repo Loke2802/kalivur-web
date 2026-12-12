@@ -2,6 +2,15 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 2026-12-11 | Portafolio con los cinco clientes — Claudia
+
+- **Pedido de Angelo (por voz):** «Voy a tener BRAID, Mundo Quechua, Qocha, acmotorsperu.com y Metalmecánica Echegaray, y todo lo quiero poner como si fuera un portafolio». Echegaray «todavía no está subida, pero va a tener su lugar».
+- **Hecho:** nueva página `/proyectos` (Portafolio) con escritorio y celular de cada web; en la portada y en `/marketing-pro`, cuadrícula de tarjetas con enlace al portafolio completo. Echegaray va como «Próximamente», sin enlace. Menú y pie: «Portafolio». Sitemap y `llms.txt` actualizados.
+- **Capturas:** Mundo Quechua, Qocha, A&C Motors y Echegaray salen de sus repositorios (solo lectura, sin avisos de vista previa); BRAID, de braidingenieria.com en el navegador integrado (resolución menor). acmotorsperu.com verificado en línea el 11/12.
+- **Verificado:** `pnpm build` (22 páginas), `pnpm lint` y `pnpm typecheck` sin errores; sin desborde a 390 y 1440 px en portada y portafolio. Capturas en `docs/capturas/2026-12-04-rediseno/portafolio-*.png`.
+- **No verificado / riesgos:** sin publicar. Angelo quiere publicar en su VPS (HestiaCP); falta la cuenta FTP y su OK.
+- **Único siguiente paso:** Angelo crea la cuenta FTP del VPS para subir la web a un subdominio de prueba.
+
 ## 2026-12-04 | Qocha en Proyectos publicados — Claudia
 
 - **Pedido de Angelo:** «Qocha.pe ya está colgada».

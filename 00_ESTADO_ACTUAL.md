@@ -1,7 +1,7 @@
 # 00 · Estado actual — Kalivur Web (KAL-WEB)
 
 **Turno:** Libre (esperando a Angelo) — último turno: Claudia, asignado por Angelo el 04/12/2026
-**Actualizado:** 04/12/2026 (hora de Lima), Claudia
+**Actualizado:** 11/12/2026 (hora de Lima), Claudia
 
 ## Qué es
 Web de Kalivur (kalivur.com) y de su división **Kalivur Marketing Pro** (`/site`). Se va a **renovar**: el plan está en `docs/REVISION_RENOVACION_2026-12-04.md` y el diagnóstico SEO/GEO en `docs/AUDITORIA_SEO_GEO_2026-12-03.md`.
@@ -22,10 +22,10 @@ Incluye el Cambio 1 (SEO y GEO base, rama `renovacion/01-seo-geo`) y el rediseñ
 - **Revisión de Angelo** del rediseño y OK para publicar: unir a `main`, compilar y publicar con Sites (Ramón). Después, Claudia verifica en vivo.
 - **Correos @kalivur.com no existen:** `kalivur.site@kalivur.com` (Contacto) y `administracion@kalivur.com` (Política de privacidad de Luri, la usa Meta). Recuperarlos con el hosting o reenviarlos desde Cloudflare.
 - **Proyectos:** solo Mundo Quechua tiene capturas. BRAID va sin imagen (las capturas guardadas tienen textos provisionales). Sumar Qocha y Echegaray cuando tengan su dominio.
-- **Hosting propio** (Angelo, más adelante): 301 de `/site` y de www; correos. No tocar el registro `staging-api`.
+- **Publicación en el VPS de Kalivur (HestiaCP, panel.kalivur.com)** — decisión de Angelo, 11/12: primero en un subdominio de prueba, luego kalivur.com (DNS en Cloudflare, sin tocar `staging-api`), 301 de `/site` y de www, y correos `administracion@` y `kalivur.site@`. Falta la cuenta FTP (la crea Angelo). También mover halconhealthy.kalivur.com al VPS (formulario en PHP).
 - **Search Console:** el dominio tiene un TXT de verificación de Google; Angelo busca con qué cuenta.
 - **Chat de Luri activo:** depende del servidor del chat en BotWA-Starter (`codex/luri-webchat-pilot`, sin unir) y de `respaldo/local-luri-webchat-pilot` de este repositorio.
 - **Limpieza:** `src/components/site/`, `layout/navbar.tsx`, `layout/footer.tsx` y `sections/home-sections.tsx` ya no se usan; se pueden mover a historial.
 
 ## Único siguiente paso
-Angelo revisa el rediseño (capturas y vista previa) y da el OK o sus cambios.
+Angelo crea la cuenta FTP en el VPS para subir el rediseño a un subdominio de prueba.
