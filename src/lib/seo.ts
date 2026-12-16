@@ -36,7 +36,7 @@ export const organizationJsonLd = {
       name: "Kalivur",
       url: url("/"),
       logo: url("/brand/kalivur-logo.png"),
-      description: "Empresa de tecnología de Lima, Perú. Desarrolla páginas web y marketing digital con Kalivur Marketing Pro, y asistentes con inteligencia artificial en WhatsApp: Luri para negocios y Kali, secretaria personal.",
+      description: "Empresa de tecnología de Lima, Perú. Desarrolla páginas web y marketing digital con Kalivur Marketing Pro, Luri, atención por WhatsApp para negocios, y Kali, agenda y recordatorios personales por WhatsApp.",
       address: { "@type": "PostalAddress", streetAddress: "Av. Principal 727", addressLocality: "Surquillo", addressRegion: "Lima", postalCode: "15038", addressCountry: "PE" },
       founder: { "@type": "Person", name: "Luis Angelo Echegaray Ayo" },
       areaServed: { "@type": "Country", name: "Perú" },
@@ -106,7 +106,7 @@ export const luriJsonLd = () => ({
   inLanguage: "es",
 });
 
-/** Kali: secretaria personal con IA en WhatsApp. */
+/** Kali: agenda y recordatorios por WhatsApp (Angelo, 16/12/2026: no presentarla como asistente con IA). */
 export const kaliJsonLd = () => ({
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -115,7 +115,7 @@ export const kaliJsonLd = () => ({
   url: url("/kali"),
   applicationCategory: "LifestyleApplication",
   operatingSystem: "WhatsApp",
-  description: "Secretaria con inteligencia artificial en WhatsApp que ayuda a organizar el día con recordatorios.",
+  description: "Agenda y recordatorios personales por WhatsApp: anota pendientes y eventos y avisa a tiempo.",
   publisher: { "@id": url("/#organizacion") },
   inLanguage: "es",
 });

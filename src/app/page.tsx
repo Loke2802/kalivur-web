@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
   absolute: true,
   title: "Kalivur | Páginas web, marketing digital e IA en Lima, Perú",
-  description: "Empresa de tecnología en Lima, Perú: páginas web desde S/250, redes y campañas con Kalivur Marketing Pro, y asistentes con IA en WhatsApp: Luri y Kali.",
+  description: "Empresa de tecnología en Lima, Perú: páginas web desde S/250, redes y campañas con Kalivur Marketing Pro, Luri para atender por WhatsApp y Kali, tu agenda por WhatsApp.",
 });
 
 export default function Home() {

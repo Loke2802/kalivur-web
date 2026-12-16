@@ -10,7 +10,7 @@ export function KvFooter() {
       <div className="kv-footer-grid">
         <div>
           <Image src="/brand/kalivur-logo-negativo.png" alt="Kalivur" width={600} height={141} />
-          <p>Empresa de tecnología de Lima, Perú. Páginas web, redes y campañas con Kalivur Marketing Pro, e inteligencia artificial con Luri y Kali.</p>
+          <p>Empresa de tecnología de Lima, Perú. Páginas web, redes y campañas con Kalivur Marketing Pro, atención por WhatsApp con Luri, y agenda y recordatorios con Kali.</p>
           <Link className="kv-lr-badge" href="/libro-de-reclamaciones"><BookOpen size={22} aria-hidden="true" /><span>Libro de<br />Reclamaciones</span></Link>
         </div>
         <div>
