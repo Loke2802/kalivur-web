@@ -7,7 +7,7 @@ import { FinalCta } from "@/components/kv/sections";
 export const metadata: Metadata = pageMetadata({
   path: "/soluciones",
   title: "Servicios: páginas web, redes sociales e IA",
-  description: "Páginas web, redes sociales y campañas con Kalivur Marketing Pro; atención con IA para negocios con Luri, y Kali, secretaria en WhatsApp. Lima, Perú.",
+  description: "Páginas web, redes sociales y campañas con Kalivur Marketing Pro; atención con IA para negocios con Luri, y Kali, tu agenda y recordatorios por WhatsApp. Lima, Perú.",
 });
 
 export default function ServicesPage() {
@@ -31,7 +31,7 @@ export default function ServicesPage() {
       </article>
       <article className="kv-panel">
         <h2>Kali</h2>
-        <p>Tu secretaria con inteligencia artificial en WhatsApp: organiza tu día con recordatorios, en una conversación cordial y sin publicidad.</p>
+        <p>Tu agenda y recordatorios por WhatsApp: le cuentas tus pendientes y te avisa a tiempo, sin publicidad.</p>
         <Link className="kv-btn kv-btn-dark" href="/kali">Conocer a Kali</Link>
       </article>
     </div></section>

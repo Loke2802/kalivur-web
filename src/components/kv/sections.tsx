@@ -60,14 +60,14 @@ export function Divisions() {
             <span className="kv-kali-mark" aria-hidden="true"><BellRing size={28} /></span>
             <h3>Kali</h3>
           </div>
-          <p>Tu secretaria con inteligencia artificial en WhatsApp. Te ayuda a organizar tu día con recordatorios, en una conversación cordial y cercana.</p>
+          <p>Tu agenda y recordatorios por WhatsApp. Le cuentas tus pendientes y eventos, y Kali te avisa a tiempo en el chat que ya revisas todo el día.</p>
           <ul className="kv-checks">
-            <li><Check size={18} aria-hidden="true" />Recordatorios por WhatsApp</li>
-            <li><Check size={18} aria-hidden="true" />Pensada para quienes tienen poco tiempo</li>
+            <li><Check size={18} aria-hidden="true" />Agenda y recordatorios en WhatsApp</li>
+            <li><Check size={18} aria-hidden="true" />Para quienes viven a punta de notificaciones</li>
           </ul>
           <div className="kv-division-actions">
             <Link className="kv-btn kv-btn-dark" href="/kali">Conocer a Kali</Link>
-            <a className="kv-link" href={whatsapp("Hola, quiero usar Kali, la secretaria por WhatsApp.", contacts.kali.number)} {...ext}>Quiero usar Kali</a>
+            <a className="kv-link" href={whatsapp("Hola, quiero usar Kali, mi agenda y recordatorios por WhatsApp.", contacts.kali.number)} {...ext}>Quiero usar Kali</a>
             {contacts.kali.ownNumber && <a className="kv-link" href={whatsapp("Hola, quiero información sobre Kali.", contacts.kali.number)} {...ext}>WhatsApp {contacts.kali.phone}</a>}
           </div>
         </article>
