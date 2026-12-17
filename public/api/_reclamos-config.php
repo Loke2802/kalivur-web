@@ -8,7 +8,7 @@ if (!defined('KALIVUR_RECLAMOS')) { http_response_code(404); exit; }
 
 return [
     'proveedor'  => 'Luis Angelo Echegaray Ayo (Kalivur)',
-    'ruc'        => 'Por confirmar',
+    'ruc'        => '10438411921',
     'direccion'  => 'Av. Principal 727, Surquillo, Lima, Perú 15038',
     // Reciben el aviso de cada hoja nueva. El primero aparece como «Responder a» en la copia del cliente.
     'avisar'     => ['kalivur.site@kalivur.com'],

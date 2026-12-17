@@ -6,7 +6,7 @@
 export const empresa = {
   nombreComercial: "Kalivur",
   titular: "Luis Angelo Echegaray Ayo",
-  ruc: null as string | null, // Por confirmar con Angelo
+  ruc: "10438411921" as string | null, // Angelo, 16/12/2026
   domicilio: "Av. Principal 727, Surquillo, Lima, Perú 15038",
   correo: "kalivur.site@kalivur.com",
   correoPrivacidad: "administracion@kalivur.com",
