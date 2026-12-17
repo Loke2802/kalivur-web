@@ -9,8 +9,8 @@ export function MarketingProPage() {
     <section className="kv-page-hero">
       <div className="kv-wrap">
         <p className="kv-eyebrow">Kalivur Marketing Pro</p>
-        <h1>Diseño de páginas web y redes sociales en Lima</h1>
-        <p className="kv-hero-lead">Landing pages, webs corporativas, catálogos con WhatsApp, gestión de redes y campañas en Meta para negocios de Lima y de todo el Perú. Todo con una propuesta clara antes de empezar.</p>
+        <h1>Páginas web y redes sociales que venden</h1>
+        <p className="kv-hero-lead">Landing pages, webs corporativas, catálogos con WhatsApp, gestión de redes y campañas en Meta para negocios de todo el mundo hispano. Todo con una propuesta clara antes de empezar.</p>
         <div className="kv-hero-actions">
           <a className="kv-btn kv-btn-primary" href={ctaQuote} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" />Cotizar por WhatsApp</a>
           <a className="kv-btn kv-btn-ghost" href="#precio">Ver precios</a>

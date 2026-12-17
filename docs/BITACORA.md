@@ -2,6 +2,13 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 2026-12-17 | Kalivur como marca global de marketing y negocios — Claudia
+
+- **Angelo:** «somos una empresa de marketing y negocios que nos apalancamos en la tecnología»; «al poner Lima, Perú limitas mucho»; «somos una marca global, no nacional».
+- **Hecho:** portada («Marketing y negocios impulsados por tecnología» / «Hacemos crecer tu negocio con marketing y tecnología»), Nosotros, pie, Marketing Pro, títulos y descripciones para Google, datos estructurados (`areaServed`: países de habla hispana; OG `es_LA`) y `llms.txt` sin «empresa de tecnología» ni «Lima, Perú». El dato «Desde Lima, para todo el Perú» pasó a «Trabajamos a distancia».
+- **Se mantiene:** el domicilio legal (pie, Libro de Reclamaciones, privacidad y legales de Luri), el RUC y los precios en soles. Los sectores del portafolio dicen dónde está cada cliente (dato del cliente, no de Kalivur).
+- **Video de portada:** dos guiones en `Clientes Web\Kalivur\video\` (A «De la idea a tu negocio en línea»; B «Conectados en español», la Tierra de noche, sin ciudad ni país protagonista).
+
 ## 2026-12-16 | RUC de Kalivur — Claudia
 
 - **Angelo:** RUC 10438411921 (dígito verificador correcto). Se muestra en el pie, en el Libro de Reclamaciones y en `llms.txt`, y va como `taxID` en los datos estructurados. También en `public/api/_reclamos-config.php`, para las hojas y sus copias por correo. Publicado en kalivur.com.

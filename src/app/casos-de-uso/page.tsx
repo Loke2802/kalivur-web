@@ -4,7 +4,7 @@ import Link from "next/link";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { useCases } from "@/content/site";
 
-export const metadata: Metadata = pageMetadata({ path: "/casos-de-uso", title: "Casos de uso de inteligencia artificial", description: "Cómo la inteligencia artificial puede ayudar en la atención, las ventas y las operaciones de clínicas, spas y empresas de servicios en Perú." });
+export const metadata: Metadata = pageMetadata({ path: "/casos-de-uso", title: "Casos de uso de inteligencia artificial", description: "Cómo la inteligencia artificial puede ayudar en la atención, las ventas y las operaciones de clínicas, spas y empresas de servicios." });
 
 const tasks = ["Responder preguntas frecuentes y orientar a cada persona.", "Registrar solicitudes, reservas y seguimientos.", "Derivar conversaciones que requieren intervención humana.", "Mantener la información de cada proceso más organizada.", "Dar continuidad a oportunidades comerciales."];
 

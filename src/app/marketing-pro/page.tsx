@@ -8,8 +8,8 @@ export const metadata: Metadata = pageMetadata({
   path: MARKETING_PRO_PATH,
   absolute: true,
   siteName: "Kalivur Marketing Pro",
-  title: "Kalivur Marketing Pro | Páginas web y redes sociales en Lima",
-  description: "Páginas web y landing pages desde S/250, catálogos con WhatsApp, redes sociales y campañas en Meta para negocios de Lima y todo el Perú.",
+  title: "Kalivur Marketing Pro | Páginas web, redes sociales y campañas",
+  description: "Páginas web y landing pages desde S/250, catálogos con WhatsApp, redes sociales y campañas en Meta para negocios de todo el mundo hispano.",
 });
 
 export default function Page() {

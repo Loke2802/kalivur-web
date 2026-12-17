@@ -4,7 +4,7 @@ import Link from "next/link";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { FinalCta } from "@/components/kv/sections";
 
-export const metadata: Metadata = pageMetadata({ path: "/nosotros", title: "Quiénes somos", description: "Kalivur es una empresa de tecnología de Lima, Perú, que une diseño web, marketing digital e inteligencia artificial para acompañar a las empresas." });
+export const metadata: Metadata = pageMetadata({ path: "/nosotros", title: "Quiénes somos", description: "Kalivur es una empresa de marketing y negocios impulsada por la tecnología: páginas web, redes y campañas, atención por WhatsApp con Luri y agenda con Kali." });
 
 const values = [
   ["Claridad", "Propuestas y alcances que puedas entender antes de empezar."],
@@ -17,8 +17,8 @@ export default function AboutPage() {
     <JsonLd data={breadcrumbJsonLd([{ name: "Quiénes somos", path: "/nosotros" }])} />
     <section className="kv-page-hero"><div className="kv-wrap">
       <p className="kv-eyebrow">Quiénes somos</p>
-      <h1>Una empresa de tecnología de Lima, Perú</h1>
-      <p className="kv-hero-lead">Kalivur reúne diseño web, marketing digital e inteligencia artificial para acompañar a las empresas en su desarrollo digital.</p>
+      <h1>Marketing y negocios, impulsados por tecnología</h1>
+      <p className="kv-hero-lead">Kalivur es una empresa de marketing y negocios. Usamos la tecnología como palanca para que las empresas vendan más, atiendan mejor y ordenen su día a día.</p>
     </div></section>
     <section className="kv-section"><div className="kv-wrap kv-two">
       <div className="kv-prose">

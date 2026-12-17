@@ -11,8 +11,8 @@ const base = pageMetadata({
   path: MARKETING_PRO_PATH,
   absolute: true,
   siteName: "Kalivur Marketing Pro",
-  title: "Kalivur Marketing Pro | Páginas web y redes sociales en Lima, Perú",
-  description: "Diseño de páginas web, landing pages desde S/250, catálogos con WhatsApp, gestión de redes sociales y campañas digitales para negocios en Lima y todo el Perú. Cotiza por WhatsApp.",
+  title: "Kalivur Marketing Pro | Páginas web, redes sociales y campañas",
+  description: "Diseño de páginas web, landing pages desde S/250, catálogos con WhatsApp, gestión de redes sociales y campañas digitales para negocios de todo el mundo hispano. Cotiza por WhatsApp.",
 });
 export const metadata: Metadata = base;
 

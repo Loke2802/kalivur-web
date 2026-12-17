@@ -5,7 +5,7 @@ import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { ContactRegistration } from "@/components/contact-registration";
 import { contacts, whatsapp } from "@/content/kalivur";
 
-export const metadata: Metadata = pageMetadata({ path: "/contacto", title: "Contacto", description: "Escríbenos por WhatsApp para cotizar tu página web, la gestión de tus redes sociales o Luri. Kalivur, Lima, Perú." });
+export const metadata: Metadata = pageMetadata({ path: "/contacto", title: "Contacto", description: "Escríbenos por WhatsApp para cotizar tu página web, la gestión de tus redes sociales, Luri o Kali. Te respondemos personalmente." });
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
