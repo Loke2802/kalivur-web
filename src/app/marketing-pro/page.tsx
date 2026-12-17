@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   absolute: true,
   siteName: "Kalivur Marketing Pro",
   title: "Kalivur Marketing Pro | Páginas web, redes sociales y campañas",
-  description: "Páginas web y landing pages desde S/250, catálogos con WhatsApp, redes sociales y campañas en Meta para negocios de todo el mundo hispano.",
+  description: "Páginas web, landing pages y catálogos con WhatsApp, redes sociales y campañas en Meta para negocios de todo el mundo hispano.",
 });
 
 export default function Page() {

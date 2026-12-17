@@ -21,8 +21,8 @@ export default function ServicesPage() {
     <section className="kv-section"><div className="kv-wrap kv-divisions">
       <article className="kv-panel kv-panel-dark">
         <h2>Kalivur Marketing Pro</h2>
-        <p>Páginas web (landing desde S/250, webs corporativas, catálogos y tiendas), gestión de redes sociales, campañas en Meta y branding.</p>
-        <Link className="kv-btn kv-btn-primary" href="/marketing-pro">Ver servicios y precios</Link>
+        <p>Páginas web (landing pages, webs corporativas, catálogos y tiendas), gestión de redes sociales, campañas en Meta y branding.</p>
+        <Link className="kv-btn kv-btn-primary" href="/marketing-pro">Ver servicios</Link>
       </article>
       <article className="kv-panel">
         <h2>Luri e IA aplicada</h2>

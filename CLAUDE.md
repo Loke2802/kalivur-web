@@ -30,7 +30,7 @@ Antes de tocar nada: lee `00_ESTADO_ACTUAL.md` (turno y siguiente paso), las úl
 
 ## Decisiones de Angelo (04/12/2026)
 1. La división se llama **Kalivur Marketing Pro** (ya no "Kalivur Site").
-2. Precio de entrada: **landing desde S/250**, fijo (sin interruptores de promoción por fecha).
+2. **Sin precios en la web** (Angelo, 17/12/2026; antes «landing desde S/250»): cada proyecto se cotiza con una propuesta. Kalivur es marca global de marketing y negocios, sin «Lima, Perú» en los textos.
 3. Se muestran **todos los clientes que tienen dominio propio**.
 4. Contactos: un solo WhatsApp, **+51 912 896 722**, para Kalivur y Marketing Pro (el 932 ya no existe, Angelo 11/12/2026). **Luri y Kali tendrán su propio WhatsApp** (Angelo, 12/12/2026); mientras no lleguen, van al 912. Se cambian en `contacts.luri` y `contacts.kali` de `src/content/kalivur.ts`. Correo: kalivur.site@kalivur.com.
 

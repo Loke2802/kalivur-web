@@ -29,12 +29,12 @@ export function Divisions() {
           <Image className="kv-division-logo" src="/brand/kalivur-marketing-pro-logo.png" alt="Kalivur Marketing Pro" width={600} height={172} />
           <p>Diseñamos tu página web, ordenamos tus redes y preparamos tus campañas para que más clientes te encuentren y te escriban por WhatsApp.</p>
           <ul className="kv-checks">
-            <li><Check size={18} aria-hidden="true" />Landing page desde S/250</li>
+            <li><Check size={18} aria-hidden="true" />Landing pages enfocadas en vender</li>
             <li><Check size={18} aria-hidden="true" />Webs corporativas y catálogos</li>
             <li><Check size={18} aria-hidden="true" />Redes sociales y campañas en Meta</li>
           </ul>
           <div className="kv-division-actions">
-            <Link className="kv-btn kv-btn-primary" href="/marketing-pro">Ver servicios y precios</Link>
+            <Link className="kv-btn kv-btn-primary" href="/marketing-pro">Ver servicios</Link>
             <a className="kv-link" href={ctaQuote} {...ext}>WhatsApp {contacts.marketingPro.phone}</a>
           </div>
         </article>
@@ -79,7 +79,7 @@ export function Divisions() {
 export function Facts() {
   return <section className="kv-facts" aria-label="Lo que puedes esperar">
     <div className="kv-wrap"><ul>
-      <li><BadgeCheck size={22} aria-hidden="true" /><span><strong>Landing desde S/250</strong>Precio claro desde el inicio. Dominio y hosting van aparte.</span></li>
+      <li><BadgeCheck size={22} aria-hidden="true" /><span><strong>Propuesta a tu medida</strong>Alcance, precio y plazo por escrito antes de empezar.</span></li>
       <li><Eye size={22} aria-hidden="true" /><span><strong>Revisas antes de publicar</strong>Ves tu web en un enlace de prueba y pides los ajustes.</span></li>
       <li><MapPin size={22} aria-hidden="true" /><span><strong>Trabajamos a distancia</strong>Por WhatsApp y videollamada, con negocios de cualquier ciudad y país de habla hispana.</span></li>
     </ul></div>
@@ -186,21 +186,22 @@ export function Steps() {
 }
 
 export function Price() {
-  return <section className="kv-section" id="precio">
+  // Sin precios publicados (Angelo, 17/12/2026): cada proyecto se cotiza con una propuesta.
+  return <section className="kv-section" id="propuesta">
     <div className="kv-wrap">
       <div className="kv-price">
         <div className="kv-price-main">
-          <p>Tu landing page</p>
-          <p className="kv-price-amount">desde S/250</p>
-          <p>Una página enfocada en tu oferta, hecha para el celular y conectada a tu WhatsApp.</p>
-          <a className="kv-btn kv-btn-dark" href={whatsapp("Hola, quiero cotizar una landing page para mi negocio.")} {...ext}><MessageCircle size={18} aria-hidden="true" />Cotizar mi landing</a>
+          <p>Tu proyecto</p>
+          <p className="kv-price-amount">a tu medida</p>
+          <p>Cuéntanos qué necesitas y te enviamos una propuesta con el alcance, el precio total y el plazo. Sin compromiso.</p>
+          <a className="kv-btn kv-btn-dark" href={whatsapp("Hola, quiero una propuesta para mi negocio.")} {...ext}><MessageCircle size={18} aria-hidden="true" />Pedir mi propuesta</a>
         </div>
         <div className="kv-price-detail">
           <h3>Qué tienes que saber</h3>
           <ul>
             <li><Check size={18} aria-hidden="true" />El alcance, el precio y el plazo quedan en una propuesta escrita.</li>
             <li><Check size={18} aria-hidden="true" />Revisas la web en un enlace de prueba antes de publicarla.</li>
-            <li><Check size={18} aria-hidden="true" />Webs corporativas, catálogos y tiendas se cotizan según lo que necesites.</li>
+            <li><Check size={18} aria-hidden="true" />Landing pages, webs corporativas, catálogos y tiendas: el precio depende de lo que necesites.</li>
           </ul>
           <p className="kv-price-note">El dominio y el hosting se cotizan por separado. Puedes usar tu dominio actual o te ayudamos a registrar uno a tu nombre.</p>
         </div>
