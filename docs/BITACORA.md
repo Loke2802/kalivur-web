@@ -2,6 +2,18 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 2026-12-16 | kalivur.com publicada en el VPS de Kalivur — Claudia
+
+- **Pedido de Angelo:** terminar el paso de kalivur.com a su VPS «y que sea una página top». Nada en Vercel; `nueva` era temporal.
+- **Kali:** textos cambiados a «tu agenda y recordatorios por WhatsApp» (Angelo, 16/12: no presentarla como asistente con IA; solo agenda y recordatorios). PR #5.
+- **Respaldo DNS** (12/12): `Clientes Web\Kalivur\respaldos\dns-kalivur.com-2026-12-12.txt`. Renovación unida a `main` (PR #4).
+- **Hestia:** dominio `kalivur.com` (alias `www`) con correo; cuenta FTP `kalivur_prod` (contraseña de Angelo, secreto `KALIVUR_PROD_FTP_PASSWORD`). Publicado con «Publicar kalivur.com (producción)» (153 archivos). Let's Encrypt + forzar SSL para la web, y para `mail`/`webmail`.
+- **Cloudflare:** `kalivur.com` A → 85.208.159.1 (se quitó el segundo A de Sites); `www` pasó de CNAME a Sites a A → 85.208.159.1. Correo: A `mail` y `webmail`, MX `mail.kalivur.com` (10), SPF `v=spf1 a mx ip4:85.208.159.1 ~all` (antes `include:_spf.google.com`), DKIM `mail._domainkey`, DMARC `p=none`. **Email Routing de Cloudflare desactivado** (solo tenía una regla de descarte apagada, no reenviaba nada); al desactivarlo Cloudflare quitó sus MX y su DKIM `cf2024-1`. No se tocaron `staging-api`, `panel`, `halconhealthy` ni la verificación de Google.
+- **Correos creados** (contraseñas puestas por Angelo): `administracion@kalivur.com` (privacidad de Luri, Meta) y `kalivur.site@kalivur.com` (Contacto y Libro de Reclamaciones).
+- **Vista previa retirada:** dominio `nueva.kalivur.com` borrado en Hestia (con su cuenta FTP `kalivur_deploy`) y su registro en Cloudflare. El flujo pasó a `docs/historial/workflows/`. El secreto `KALIVUR_FTP_PASSWORD` ya no se usa.
+- **Verificado en vivo:** las 22 páginas, 301 de `/site` y de `www`/`http`, 404, config del Libro 403, `robots.txt` sin bloqueo, webmail con certificado válido.
+- **Único siguiente paso:** Search Console con la cuenta de Google de Angelo.
+
 ## 2026-12-12 | Libro de Reclamaciones, Kali, Portal de Luri, privacidad y SEO/GEO — Claudia
 
 - **Pedido de Angelo:** «haz todo lo que puedas… falta libro de reclamaciones, no veo el conector al portal de Luri, Google Search Console y todo lo que sea necesario como SEO y GEO».

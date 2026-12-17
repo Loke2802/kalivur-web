@@ -1,35 +1,31 @@
 # 00 · Estado actual — Kalivur Web (KAL-WEB)
 
-**Turno:** Libre (esperando a Angelo) — último turno: Claudia, asignado por Angelo el 04/12/2026
-**Actualizado:** 12/12/2026 (hora de Lima), Claudia
+**Turno:** Libre (esperando a Angelo) — último turno: Claudia, asignado por Angelo
+**Actualizado:** 16/12/2026 (hora de Lima), Claudia
 
 ## Qué es
-Web de Kalivur (kalivur.com) y de su división **Kalivur Marketing Pro** (`/site`). Se va a **renovar**: el plan está en `docs/REVISION_RENOVACION_2026-12-04.md` y el diagnóstico SEO/GEO en `docs/AUDITORIA_SEO_GEO_2026-12-03.md`.
+Web de Kalivur (https://kalivur.com): la empresa y sus áreas **Kalivur Marketing Pro** (`/marketing-pro`), **Luri** (`/luri`) y **Kali** (`/kali`). Renovación completa publicada el 16/12/2026.
 
 ## Dónde está todo
-- Código: GitHub `Loke2802/kalivur-web`, rama `main` (= versión publicada el 21/11/2026, `a03e38b`). Copia local: `Clientes Web\Kalivur\web\`.
-- Publicación: Sites (no automática). Vercel desactivado con `vercel.json`. Detalle en `AGENTS.md`.
-- Historial: rama `historial/main-2026-09-16` (main anterior) y rama `codex/respaldo-kalivur-2026-11-21` (respaldo de Ramón).
+- Código: GitHub `Loke2802/kalivur-web`, rama `main` (= lo publicado). Copia local: `Clientes Web\Kalivur\web\`.
+- **Publicación: VPS de Kalivur** (HestiaCP, panel.kalivur.com, 85.208.159.1), a mano con `.github/workflows/publicar-produccion.yml` (`PUBLICAR`). Detalle en `AGENTS.md`.
+- **Correo:** `administracion@kalivur.com` y `kalivur.site@kalivur.com` en el VPS; webmail https://webmail.kalivur.com. Contraseñas: no van en el repositorio.
+- DNS en Cloudflare. Respaldo de la zona anterior (Sites + Email Routing de Cloudflare): `Clientes Web\Kalivur\respaldos\dns-kalivur.com-2026-12-12.txt`.
 
-## Qué funciona (verificado el 03–04/12)
-- kalivur.com en línea: 11 URLs en el sitemap (portada, nosotros, soluciones, casos de uso, contacto, /site, Luri y sus 3 páginas legales, /metalmecanica-echegaray). Google tiene indexadas 9.
-- El contenido de `main` es idéntico al de `a03e38b` (lo que está publicado).
-
-## Rediseño: rama `renovacion/02-rediseno`, en vista previa en https://nueva.kalivur.com (VPS, sin indexar)
-Incluye el Cambio 1 (SEO y GEO base, rama `renovacion/01-seo-geo`) y el rediseño completo pedido por Angelo el 04/12: sistema visual nuevo (`src/app/kv.css`, navy #0F172A + turquesa #10BFA9, títulos en Sora y textos en Inter), menú y pie nuevos, portada con Mundo Quechua como proyecto real, `/marketing-pro` con servicios, precio desde S/250, proceso, proyectos y preguntas frecuentes, y Luri, Nosotros, Contacto, Servicios, Casos de uso y 404 rehechos. La demo de Echegaray se muestra sin el menú ni el chat de Kalivur. Capturas en `docs/capturas/2026-12-04-rediseno/`. Detalle en `docs/BITACORA.md`.
+## Qué funciona (verificado el 16/12/2026)
+- https://kalivur.com con Let's Encrypt; `http://` y `www` redirigen a `https://kalivur.com`; `/site` → `/marketing-pro` (301); 404 propio.
+- Las 22 páginas responden 200, incluidas las 3 legales de Luri (mismas URL). `robots.txt` permite todo y apunta al sitemap.
+- Correo: MX → `mail.kalivur.com`, SPF, DKIM (`mail._domainkey`) y DMARC (`p=none`); certificado para mail y webmail.
 
 ## Qué falta
-- **RUC** de Kalivur para el pie y el Libro de Reclamaciones (hoy «Por confirmar»): `src/content/empresa.ts` y `public/api/_reclamos-config.php`.
-- **Search Console** con la cuenta de Google de Angelo, al pasar a producción (paso 9 de `docs/PASO_A_PRODUCCION_VPS.md`).
-- **Revisión de Angelo** del rediseño y OK para publicar: unir a `main`, compilar y publicar con Sites (Ramón). Después, Claudia verifica en vivo.
-- **Correos @kalivur.com no existen:** `kalivur.site@kalivur.com` (Contacto) y `administracion@kalivur.com` (Política de privacidad de Luri, la usa Meta). Recuperarlos con el hosting o reenviarlos desde Cloudflare.
-- **Portafolio:** Echegaray va como «Próximamente»; poner su enlace cuando tenga dominio.
-- **Pasar kalivur.com al VPS (HestiaCP)** con el OK de Angelo: dominio en Hestia, DNS en Cloudflare (sin tocar `staging-api`), publicación desde `main` sin el noindex, y correos `administracion@` y `kalivur.site@`. La vista previa ya publica sola en `nueva.kalivur.com` (ver bitácora del 11/12). También mover halconhealthy.kalivur.com al VPS (formulario en PHP).
-- **Kali:** en la portada como lanzada («Nuevo»), con ícono provisional; falta el personaje y su enlace (holakali.kalivur.com) cuando esté en línea.
-- **WhatsApp:** Kalivur y Marketing Pro usan el 912 (el 932 ya no existe, 11/12). Luri y Kali tendrán número propio; mientras tanto van al 912 (`contacts.luri` / `contacts.kali`).
-- **Video de portada** con Higgsfield: después de publicar toda la web (Angelo, 11/12).
-- **Search Console:** el dominio tiene un TXT de verificación de Google; Angelo busca con qué cuenta.
-- **Chat de Luri activo:** depende del servidor del chat en BotWA-Starter (`codex/luri-webchat-pilot`, sin unir) y de `respaldo/local-luri-webchat-pilot` de este repositorio.
+- **Search Console** con la cuenta de Google de Angelo: propiedad de dominio `kalivur.com`, enviar `sitemap.xml` y pedir indexación de portada, `/marketing-pro`, `/luri` y `/kali`.
+- **RUC** de Kalivur (hoy «Por confirmar» en el pie y en el Libro): `src/content/empresa.ts` y `public/api/_reclamos-config.php`.
+- **Vercel:** Angelo no quiere nada ahí. Pendiente: desconectar el proyecto `kalivur-web` y pasar **halconhealthy.kalivur.com** al VPS (rama `vps/estatico` de `Loke2802/halcon-healthy-web` lista; falta cuenta FTP y secreto) o borrarlo.
+- **Números de WhatsApp de Luri y Kali** (`contacts.luri` / `contacts.kali`) y **personaje de Kali**.
+- **Video de portada** con Higgsfield (ahora que la web ya está publicada).
+- **Portafolio:** enlace de Echegaray cuando tenga dominio.
+- **Chat de Luri activo:** depende de BotWA-Starter (`codex/luri-webchat-pilot`).
+- Probar el Libro de Reclamaciones en producción con una hoja de prueba avisada (para no gastar un correlativo real sin dejar nota).
 
 ## Único siguiente paso
-Angelo revisa https://nueva.kalivur.com, pasa el RUC y da su OK para pasar kalivur.com al VPS siguiendo `docs/PASO_A_PRODUCCION_VPS.md`.
+Angelo entra a Search Console con su cuenta de Google para registrar kalivur.com y enviar el sitemap.
