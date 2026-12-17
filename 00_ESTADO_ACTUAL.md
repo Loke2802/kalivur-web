@@ -18,7 +18,7 @@ Web de Kalivur (https://kalivur.com), marca global de marketing y negocios impul
 - Correo: MX → `mail.kalivur.com`, SPF, DKIM (`mail._domainkey`) y DMARC (`p=none`); certificado para mail y webmail.
 
 ## Qué falta
-- **Search Console** con la cuenta de Google de Angelo: propiedad de dominio `kalivur.com`, enviar `sitemap.xml` y pedir indexación de portada, `/marketing-pro`, `/luri` y `/kali`.
+- **Search Console:** hecho el 17/12 (cuenta `angelo.echegaray.ayo2@gmail.com`). Falta Bing Webmaster Tools, imagen para compartir de Kalivur y perfiles de la marca.
 - **Vercel:** Angelo no quiere nada ahí. Pendiente: desconectar el proyecto `kalivur-web` y pasar **halconhealthy.kalivur.com** al VPS (rama `vps/estatico` de `Loke2802/halcon-healthy-web` lista; falta cuenta FTP y secreto) o borrarlo.
 - **Números de WhatsApp de Luri y Kali** (`contacts.luri` / `contacts.kali`) y **personaje de Kali**.
 - **Video de portada** con Higgsfield: guion y script listos en `Clientes Web\Kalivur\video\` (`GUION_VIDEO_PORTADA.md`, `kalivur_video.py` opción A y `kalivur_video_b.py` opción B); Angelo elige tras ver las imágenes clave.
@@ -27,4 +27,4 @@ Web de Kalivur (https://kalivur.com), marca global de marketing y negocios impul
 - Probar el Libro de Reclamaciones en producción con una hoja de prueba avisada (para no gastar un correlativo real sin dejar nota).
 
 ## Único siguiente paso
-Angelo entra a Search Console con su cuenta de Google para registrar kalivur.com y enviar el sitemap.
+Angelo elige el video de portada (genera las imágenes clave de las opciones A y B).

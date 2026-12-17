@@ -2,6 +2,14 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 2026-12-17 | Search Console — Claudia
+
+- **Propiedad de dominio `kalivur.com` verificada** en Search Console con la cuenta de Google de Angelo `angelo.echegaray.ayo2@gmail.com` (la misma de qocha.pe). Verificación por TXT nuevo en Cloudflare (`google-site-verification=mAA9…`, comentario en el registro); el TXT anterior de otra cuenta se dejó. No se usó la conexión automática con Cloudflare (no se dio acceso a Google a la cuenta de Cloudflare).
+- **Sitemap** `https://kalivur.com/sitemap.xml` enviado: estado «Correcto».
+- **Indexación solicitada:** portada (Google la tenía como duplicada de la `www` de Sites; la prueba en vivo dice «disponible para Google»), `/marketing-pro`, `/kali`, `/proyectos` (no la conocía) y `/luri` (ya indexada, se pidió volver a rastrear).
+- Los informes de rendimiento e indexación tardan uno o dos días en llenarse.
+- **Pendiente:** Bing Webmaster Tools (importar desde Search Console), imagen para compartir de Kalivur y perfiles de la marca.
+
 ## 2026-12-17 | Web sin precios — Claudia
 
 - **Angelo:** ante la opción de pasar «desde S/250» a dólares, «saldría sin precio mejor».
