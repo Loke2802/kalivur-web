@@ -23,7 +23,7 @@ export const webService: Service = {
   title: "Páginas web",
   summary: "Tu negocio, explicado con claridad y con un camino directo a tu WhatsApp. Diseño propio, pensado primero para el celular.",
   items: [
-    "Landing page: una página enfocada en tu oferta, desde S/250.",
+    "Landing page: una página enfocada en tu oferta y conectada a tu WhatsApp.",
     "Web corporativa: una página por cada servicio, para aparecer en más búsquedas.",
     "Catálogo con pedidos por WhatsApp y panel para cargar tus productos.",
     "Tienda virtual con pago en línea, cuando tu negocio lo necesita.",

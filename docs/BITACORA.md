@@ -2,6 +2,11 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 2026-12-17 | Web sin precios — Claudia
+
+- **Angelo:** ante la opción de pasar «desde S/250» a dólares, «saldría sin precio mejor».
+- **Hecho:** se quitaron todos los precios: portada, franja de datos («Propuesta a tu medida»), Marketing Pro (el bloque de precio pasó a «Tu proyecto, a tu medida» con «Pedir mi propuesta»; ancla `#propuesta`), Servicios, Nosotros, pie («Pide tu propuesta»), descripciones para Google, datos estructurados (sin `priceRange` ni `priceSpecification`) y `llms.txt` (dice que los precios no se publican). Regla 2 de `AGENTS.md`/`CLAUDE.md` actualizada. Se mantiene «Monto reclamado en soles» del Libro de Reclamaciones (trámite peruano).
+
 ## 2026-12-17 | Kalivur como marca global de marketing y negocios — Claudia
 
 - **Angelo:** «somos una empresa de marketing y negocios que nos apalancamos en la tecnología»; «al poner Lima, Perú limitas mucho»; «somos una marca global, no nacional».

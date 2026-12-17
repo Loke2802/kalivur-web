@@ -13,7 +13,7 @@ export function MarketingProPage() {
         <p className="kv-hero-lead">Landing pages, webs corporativas, catálogos con WhatsApp, gestión de redes y campañas en Meta para negocios de todo el mundo hispano. Todo con una propuesta clara antes de empezar.</p>
         <div className="kv-hero-actions">
           <a className="kv-btn kv-btn-primary" href={ctaQuote} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" />Cotizar por WhatsApp</a>
-          <a className="kv-btn kv-btn-ghost" href="#precio">Ver precios</a>
+          <a className="kv-btn kv-btn-ghost" href="#propuesta">Cómo cotizamos</a>
         </div>
       </div>
     </section>

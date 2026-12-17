@@ -19,7 +19,7 @@ export function KvFooter() {
             <li><Link href="/marketing-pro#paginas-web">Páginas web</Link></li>
             <li><Link href="/marketing-pro#redes-sociales">Redes sociales</Link></li>
             <li><Link href="/marketing-pro#campanas">Campañas en Meta</Link></li>
-            <li><Link href="/marketing-pro#precio">Precios</Link></li>
+            <li><Link href="/marketing-pro#propuesta">Pide tu propuesta</Link></li>
           </ul>
         </div>
         <div>

@@ -69,7 +69,6 @@ export const marketingProJsonLd = (faqs: readonly (readonly [string, string])[])
       logo: url("/brand/kalivur-marketing-pro-logo.png"),
       description: "Agencia de Kalivur que diseña páginas web, landing pages y catálogos, gestiona redes sociales y prepara campañas digitales para negocios.",
       telephone: "+51 912 896 722",
-      priceRange: "Desde S/250",
       areaServed: { "@type": "Place", name: "Países de habla hispana" },
       parentOrganization: { "@id": url("/#organizacion") },
       sameAs: ["https://www.facebook.com/kalivurmarketingpro"],
@@ -77,7 +76,7 @@ export const marketingProJsonLd = (faqs: readonly (readonly [string, string])[])
         "@type": "OfferCatalog",
         name: "Servicios de Kalivur Marketing Pro",
         itemListElement: [
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Landing page", serviceType: "Diseño de páginas web" }, priceSpecification: { "@type": "PriceSpecification", minPrice: 250, priceCurrency: "PEN" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Landing page", serviceType: "Diseño de páginas web" } },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Páginas web corporativas y catálogos", serviceType: "Diseño de páginas web" } },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Gestión de redes sociales", serviceType: "Marketing en redes sociales" } },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Campañas digitales en Meta", serviceType: "Publicidad digital" } },
