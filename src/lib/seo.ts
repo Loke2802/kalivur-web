@@ -39,6 +39,7 @@ export const organizationJsonLd = {
       description: "Empresa de tecnología de Lima, Perú. Desarrolla páginas web y marketing digital con Kalivur Marketing Pro, Luri, atención por WhatsApp para negocios, y Kali, agenda y recordatorios personales por WhatsApp.",
       address: { "@type": "PostalAddress", streetAddress: "Av. Principal 727", addressLocality: "Surquillo", addressRegion: "Lima", postalCode: "15038", addressCountry: "PE" },
       founder: { "@type": "Person", name: "Luis Angelo Echegaray Ayo" },
+      taxID: "10438411921",
       areaServed: { "@type": "Country", name: "Perú" },
       contactPoint: [{ "@type": "ContactPoint", telephone: "+51 912 896 722", contactType: "customer service", areaServed: "PE", availableLanguage: "es" }],
       subOrganization: { "@id": url(`${MARKETING_PRO_PATH}#agencia`) },

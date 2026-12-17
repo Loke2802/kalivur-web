@@ -19,7 +19,6 @@ Web de Kalivur (https://kalivur.com): la empresa y sus áreas **Kalivur Marketin
 
 ## Qué falta
 - **Search Console** con la cuenta de Google de Angelo: propiedad de dominio `kalivur.com`, enviar `sitemap.xml` y pedir indexación de portada, `/marketing-pro`, `/luri` y `/kali`.
-- **RUC** de Kalivur (hoy «Por confirmar» en el pie y en el Libro): `src/content/empresa.ts` y `public/api/_reclamos-config.php`.
 - **Vercel:** Angelo no quiere nada ahí. Pendiente: desconectar el proyecto `kalivur-web` y pasar **halconhealthy.kalivur.com** al VPS (rama `vps/estatico` de `Loke2802/halcon-healthy-web` lista; falta cuenta FTP y secreto) o borrarlo.
 - **Números de WhatsApp de Luri y Kali** (`contacts.luri` / `contacts.kali`) y **personaje de Kali**.
 - **Video de portada** con Higgsfield (ahora que la web ya está publicada).

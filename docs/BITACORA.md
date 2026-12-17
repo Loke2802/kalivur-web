@@ -2,6 +2,10 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 2026-12-16 | RUC de Kalivur — Claudia
+
+- **Angelo:** RUC 10438411921 (dígito verificador correcto). Se muestra en el pie, en el Libro de Reclamaciones y en `llms.txt`, y va como `taxID` en los datos estructurados. También en `public/api/_reclamos-config.php`, para las hojas y sus copias por correo. Publicado en kalivur.com.
+
 ## 2026-12-16 | kalivur.com publicada en el VPS de Kalivur — Claudia
 
 - **Pedido de Angelo:** terminar el paso de kalivur.com a su VPS «y que sea una página top». Nada en Vercel; `nueva` era temporal.
