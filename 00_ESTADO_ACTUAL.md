@@ -21,7 +21,7 @@ Web de Kalivur (https://kalivur.com): la empresa y sus áreas **Kalivur Marketin
 - **Search Console** con la cuenta de Google de Angelo: propiedad de dominio `kalivur.com`, enviar `sitemap.xml` y pedir indexación de portada, `/marketing-pro`, `/luri` y `/kali`.
 - **Vercel:** Angelo no quiere nada ahí. Pendiente: desconectar el proyecto `kalivur-web` y pasar **halconhealthy.kalivur.com** al VPS (rama `vps/estatico` de `Loke2802/halcon-healthy-web` lista; falta cuenta FTP y secreto) o borrarlo.
 - **Números de WhatsApp de Luri y Kali** (`contacts.luri` / `contacts.kali`) y **personaje de Kali**.
-- **Video de portada** con Higgsfield (ahora que la web ya está publicada).
+- **Video de portada** con Higgsfield: guion y script listos en `Clientes Web\Kalivur\video\` (`GUION_VIDEO_PORTADA.md`, `kalivur_video.py`); se hace con Angelo el 17/12.
 - **Portafolio:** enlace de Echegaray cuando tenga dominio.
 - **Chat de Luri activo:** depende de BotWA-Starter (`codex/luri-webchat-pilot`).
 - Probar el Libro de Reclamaciones en producción con una hoja de prueba avisada (para no gastar un correlativo real sin dejar nota).
