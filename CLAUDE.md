@@ -1,6 +1,6 @@
 # CLAUDE.md | Kalivur Web (KAL-WEB) — reglas para Claudia y Ramón
 
-Web de **Kalivur** (https://kalivur.com) y de su división **Kalivur Marketing Pro** (hoy en `/site`). Responsable: **Angelo**.
+Web de **Kalivur** (https://kalivur.com) y de su división **Kalivur Marketing Pro** (`/marketing-pro`). Responsable: **Angelo**.
 Luri y el CRM tienen su propio repositorio: `Loke2802/BotWA-Starter` (no se tocan desde aquí).
 
 ## Protocolo
@@ -8,7 +8,7 @@ Este proyecto sigue `PROTOCOLO_CLAUDIA_RAMON.md` (en `D:\Kalivur Marketing Pro\C
 Antes de tocar nada: lee `00_ESTADO_ACTUAL.md` (turno y siguiente paso), las últimas entradas de `docs/BITACORA.md` y haz `git pull`. Al cerrar: bitácora, estado (turno en Libre), commit y push.
 
 ## Dónde está cada cosa
-- **Fuente de verdad:** GitHub `Loke2802/kalivur-web`, rama `main`. Desde el 04/12/2026, `main` es la versión que Sites publicó el 21/11/2026 (commit `a03e38b`).
+- **Fuente de verdad:** GitHub `Loke2802/kalivur-web`, rama `main` (renovación unida el 12/12/2026, PR #4). Lo que está en `main` es lo publicado en kalivur.com.
 - **Copia local de Ramón:** `D:\Kalivur Marketing Pro\Clientes Web\Kalivur\web\` (este repositorio).
 - **Historial (solo lectura, no se trabaja ahí):**
   - Rama `historial/main-2026-09-16`: la `main` anterior (sitio de septiembre en `kalivur/` + demo de Echegaray en la raíz).
@@ -17,11 +17,13 @@ Antes de tocar nada: lee `00_ESTADO_ACTUAL.md` (turno y siguiente paso), las úl
   - `D:\Kalivur Marketing Pro\Recuperacion-Kalivur-2026-11-21\`: recuperación de Ramón.
 
 ## Publicación
-- **Hoy:** kalivur.com sigue publicada con **Sites** (versión del 21/11/2026; identificador en `.openai/hosting.json`).
-- **Vista previa en el VPS de Kalivur (HestiaCP, panel.kalivur.com):** cada push a `renovacion/02-rediseno` publica en https://nueva.kalivur.com (sin indexar) con `.github/workflows/publicar-vps.yml` (cuenta FTP `kalivur_deploy`, secreto `KALIVUR_FTP_PASSWORD`).
-- **Producción en el VPS (decisión de Angelo, 11/12/2026):** `.github/workflows/publicar-produccion.yml`, solo a mano desde `main` y escribiendo `PUBLICAR`. Pasos, DNS de partida y reversión en `docs/PASO_A_PRODUCCION_VPS.md`. **Solo con el OK de Angelo.**
+- **kalivur.com está en el VPS de Kalivur** (HestiaCP, panel.kalivur.com, IP 85.208.159.1) desde el **16/12/2026**. Sites ya no publica kalivur.com.
+- **Cómo se publica:** `.github/workflows/publicar-produccion.yml`, solo a mano desde `main` y escribiendo `PUBLICAR` (cuenta FTP `kalivur_prod`, secreto `KALIVUR_PROD_FTP_PASSWORD`). **Solo con el OK de Angelo.** Un push a `main` no publica.
+- La vista previa `nueva.kalivur.com` se retiró el 16/12/2026 (su flujo quedó en `docs/historial/workflows/`).
+- DNS en Cloudflare (solo DNS, sin proxy). Respaldo de la zona anterior y reversión: `docs/PASO_A_PRODUCCION_VPS.md` y `Clientes Web\Kalivur\respaldos\`.
+- **Correo @kalivur.com en el VPS** (Hestia, `mail.kalivur.com`, webmail en https://webmail.kalivur.com): `administracion@` y `kalivur.site@`. Las contraseñas no se escriben en este repositorio.
 - El Libro de Reclamaciones usa PHP en el VPS (`public/api/reclamo.php`) y guarda las hojas en `private/reclamos/` del dominio, fuera de `public_html`.
-- **Vercel:** el proyecto `kalivur-web` está conectado al repositorio, pero kalivur.com **no** está en Vercel. `vercel.json` desactiva los despliegues automáticos de todas las ramas.
+- **Vercel:** el proyecto `kalivur-web` está conectado al repositorio pero no publica nada (`vercel.json` desactiva los despliegues). Angelo no quiere nada en Vercel: pendiente desconectarlo.
 
 ## Cómo se construye
 `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm typecheck`, `pnpm build` (genera `out/`). Para revisar: `pnpm dev`.

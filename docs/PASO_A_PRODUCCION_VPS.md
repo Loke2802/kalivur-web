@@ -1,6 +1,6 @@
 # Paso de kalivur.com al VPS de Kalivur — plan y reversión
 
-Preparado por Claudia el 12/12/2026. **Solo se ejecuta con el OK de Angelo.** Mientras tanto, kalivur.com sigue publicada con Sites (versión del 21/11/2026) y la web nueva se revisa en https://nueva.kalivur.com.
+Preparado por Claudia el 12/12/2026. **Ejecutado el 16/12/2026** con el OK de Angelo (pasos 1 a 8; falta el 9, Search Console). Detalle en la bitácora del 16/12. La tabla de abajo sigue sirviendo para volver a Sites si hiciera falta.
 
 ## Estado de partida (DNS en Cloudflare, leído el 12/12/2026 a las 00:40, hora de Lima)
 
