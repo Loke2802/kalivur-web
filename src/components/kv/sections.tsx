@@ -81,7 +81,7 @@ export function Facts() {
     <div className="kv-wrap"><ul>
       <li><BadgeCheck size={22} aria-hidden="true" /><span><strong>Landing desde S/250</strong>Precio claro desde el inicio. Dominio y hosting van aparte.</span></li>
       <li><Eye size={22} aria-hidden="true" /><span><strong>Revisas antes de publicar</strong>Ves tu web en un enlace de prueba y pides los ajustes.</span></li>
-      <li><MapPin size={22} aria-hidden="true" /><span><strong>Desde Lima, para todo el Perú</strong>Trabajamos por WhatsApp con negocios de cualquier ciudad.</span></li>
+      <li><MapPin size={22} aria-hidden="true" /><span><strong>Trabajamos a distancia</strong>Por WhatsApp y videollamada, con negocios de cualquier ciudad y país de habla hispana.</span></li>
     </ul></div>
   </section>;
 }

@@ -7,7 +7,7 @@ import { FinalCta } from "@/components/kv/sections";
 export const metadata: Metadata = pageMetadata({
   path: "/soluciones",
   title: "Servicios: páginas web, redes sociales e IA",
-  description: "Páginas web, redes sociales y campañas con Kalivur Marketing Pro; atención con IA para negocios con Luri, y Kali, tu agenda y recordatorios por WhatsApp. Lima, Perú.",
+  description: "Páginas web, redes sociales y campañas con Kalivur Marketing Pro; atención con IA para negocios con Luri, y Kali, tu agenda y recordatorios por WhatsApp.",
 });
 
 export default function ServicesPage() {

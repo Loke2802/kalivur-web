@@ -7,8 +7,8 @@ import { Divisions, FinalCta, LuriBlock, Projects, Services, Showcase } from "@/
 export const metadata: Metadata = pageMetadata({
   path: "/",
   absolute: true,
-  title: "Kalivur | Páginas web, marketing digital e IA en Lima, Perú",
-  description: "Empresa de tecnología en Lima, Perú: páginas web desde S/250, redes y campañas con Kalivur Marketing Pro, Luri para atender por WhatsApp y Kali, tu agenda por WhatsApp.",
+  title: "Kalivur | Marketing y negocios impulsados por tecnología",
+  description: "Empresa de marketing y negocios impulsada por la tecnología: páginas web, redes y campañas con Kalivur Marketing Pro, Luri para atender por WhatsApp y Kali, tu agenda.",
 });
 
 export default function Home() {
@@ -16,9 +16,9 @@ export default function Home() {
     <section className="kv-hero">
       <div className="kv-wrap kv-hero-grid">
         <div>
-          <p className="kv-hero-kicker">Empresa de tecnología en Lima, Perú</p>
-          <h1>Tecnología y marketing para que tu negocio crezca</h1>
-          <p className="kv-hero-lead">Somos Kalivur. Con <strong>Kalivur Marketing Pro</strong> hacemos páginas web, redes y campañas, y con <strong>Luri</strong> llevamos la inteligencia artificial a la atención de tus clientes.</p>
+          <p className="kv-hero-kicker">Marketing y negocios impulsados por tecnología</p>
+          <h1>Hacemos crecer tu negocio con marketing y tecnología</h1>
+          <p className="kv-hero-lead">Somos Kalivur, una empresa de marketing y negocios que se apoya en la tecnología. Con <strong>Kalivur Marketing Pro</strong> hacemos páginas web, redes y campañas, con <strong>Luri</strong> atiendes a tus clientes por WhatsApp y con <strong>Kali</strong> organizas tu agenda.</p>
           <div className="kv-hero-actions">
             <Link className="kv-btn kv-btn-primary" href="/marketing-pro">Ver Kalivur Marketing Pro</Link>
             <Link className="kv-btn kv-btn-ghost" href="/luri">Conocer a Luri</Link>
