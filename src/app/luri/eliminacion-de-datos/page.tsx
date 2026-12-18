@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({ image: "luri",
   path: "/luri/eliminacion-de-datos",
   title: "Eliminación de datos de Luri",
   description: "Cómo solicitar la eliminación de tus datos personales tratados mediante Luri.",

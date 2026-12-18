@@ -5,7 +5,7 @@ import { contacts, whatsapp } from "@/content/kalivur";
 import { JsonLd } from "@/components/seo/json-ld";
 import { kaliJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({ image: "kali",
   path: "/kali",
   title: "Kali, tu agenda y recordatorios por WhatsApp",
   description: "Kali es tu agenda y recordatorios por WhatsApp: le cuentas tus pendientes y eventos, y te avisa a tiempo en el chat que ya revisas todo el día.",

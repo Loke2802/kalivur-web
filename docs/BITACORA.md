@@ -2,6 +2,12 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 17/12/2026 — Imágenes para compartir — Claudia
+- Nuevas imágenes de vista previa (1200×630) con el logo de `D:\Kalivur\Logos\Version Horizontal.png`: `og-kalivur.png` (portada y páginas generales), `og-luri.png` (Luri y sus legales) y `og-kali.png` (Kali; campana provisional hasta tener el personaje). Marketing Pro conserva la suya.
+- `pageMetadata` acepta `image`; el JSON-LD usa el logo en alta (`brand/kalivur-logo-hd.png`).
+- Corregido el título de respaldo para compartir (quitaba «Lima, Perú») y la configuración regional `es_LA`.
+- Aprobado por Angelo y publicado.
+
 ## 2026-12-17 | Bing Webmaster Tools — Claudia
 
 - Con OK de Angelo: sesión en Bing Webmaster Tools con su Google `angelo.echegaray.ayo2@gmail.com` y permiso de solo lectura de Bing a Search Console (se puede quitar en la cuenta de Google → Seguridad → Apps con acceso).

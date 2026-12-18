@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({ image: "luri",
   path: "/luri/privacidad",
   title: "Política de privacidad de Luri",
   description: "Conoce qué datos trata Luri, para qué los utiliza y cómo ejercer tus derechos.",
