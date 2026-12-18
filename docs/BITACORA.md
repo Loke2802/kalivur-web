@@ -2,6 +2,13 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 2026-12-17 | Bing Webmaster Tools — Claudia
+
+- Con OK de Angelo: sesión en Bing Webmaster Tools con su Google `angelo.echegaray.ayo2@gmail.com` y permiso de solo lectura de Bing a Search Console (se puede quitar en la cuenta de Google → Seguridad → Apps con acceso).
+- Importado **solo kalivur.com** (no se importaron qocha.pe ni mundoquechua.pe, que también estaban en Search Console).
+- Sitemap enviado (en proceso) y 8 URL enviadas por «URL Submission»: portada, marketing-pro, proyectos, luri, kali, nosotros, contacto y soluciones.
+- Bing alimenta la búsqueda de ChatGPT y Copilot.
+
 ## 2026-12-17 | Search Console — Claudia
 
 - **Propiedad de dominio `kalivur.com` verificada** en Search Console con la cuenta de Google de Angelo `angelo.echegaray.ayo2@gmail.com` (la misma de qocha.pe). Verificación por TXT nuevo en Cloudflare (`google-site-verification=mAA9…`, comentario en el registro); el TXT anterior de otra cuenta se dejó. No se usó la conexión automática con Cloudflare (no se dio acceso a Google a la cuenta de Cloudflare).
