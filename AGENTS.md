@@ -23,7 +23,7 @@ Antes de tocar nada: lee `00_ESTADO_ACTUAL.md` (turno y siguiente paso), las úl
 - DNS en Cloudflare (solo DNS, sin proxy). Respaldo de la zona anterior y reversión: `docs/PASO_A_PRODUCCION_VPS.md` y `Clientes Web\Kalivur\respaldos\`.
 - **Correo @kalivur.com en el VPS** (Hestia, `mail.kalivur.com`, webmail en https://webmail.kalivur.com): `administracion@` y `kalivur.site@`. Las contraseñas no se escriben en este repositorio.
 - El Libro de Reclamaciones usa PHP en el VPS (`public/api/reclamo.php`) y guarda las hojas en `private/reclamos/` del dominio, fuera de `public_html`.
-- **Vercel:** el proyecto `kalivur-web` está conectado al repositorio pero no publica nada (`vercel.json` desactiva los despliegues). Angelo no quiere nada en Vercel: pendiente desconectarlo.
+- **Vercel:** ya no hay nada de kalivur.com en Vercel. Los proyectos `kalivur-web` y `kalivur-pagina-retirada` se borraron el 17/12/2026 (Angelo). `vercel.json` queda solo por si alguien vuelve a conectar el repositorio.
 
 ## Cómo se construye
 `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm typecheck`, `pnpm build` (genera `out/`). Para revisar: `pnpm dev`.
