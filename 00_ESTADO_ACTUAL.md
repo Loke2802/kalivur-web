@@ -19,7 +19,7 @@ Web de Kalivur (https://kalivur.com), marca global de marketing y negocios impul
 
 ## Qué falta
 - **Search Console:** hecho el 17/12 (cuenta `angelo.echegaray.ayo2@gmail.com`). Bing Webmaster Tools hecho el 17/12. Imágenes para compartir publicadas el 17/12. Falta: perfiles de redes de la marca (Angelo los pasa; recordatorio programado) y revisar la indexación el 21/12.
-- **Vercel:** Angelo no quiere nada ahí. El proyecto `halcon-healthy-web` se borró de Vercel el 17/12 (Angelo). Falta: borrar el registro DNS `halconhealthy` en Cloudflare y decidir qué hacer con los proyectos `kalivur-web` y `kalivur-pagina-retirada` de Vercel.
+- **Vercel:** Angelo no quiere nada ahí. El proyecto `halcon-healthy-web` se borró de Vercel el 17/12 (Angelo). El registro DNS `halconhealthy` (CNAME `2f3a4536f567aee5.vercel-dns-017.com`) se borró de Cloudflare el 17/12. Falta decidir qué hacer con los proyectos `kalivur-web` y `kalivur-pagina-retirada` de Vercel.
 - **Números de WhatsApp de Luri y Kali** (`contacts.luri` / `contacts.kali`) y **personaje de Kali**.
 - **Video de portada** con Higgsfield: guion y script listos en `Clientes Web\Kalivur\video\` (`GUION_VIDEO_PORTADA.md`, `kalivur_video.py` opción A y `kalivur_video_b.py` opción B); Angelo elige tras ver las imágenes clave.
 - **Portafolio:** enlace de Echegaray cuando tenga dominio.
