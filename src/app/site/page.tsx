@@ -7,7 +7,7 @@ import { MARKETING_PRO_PATH, pageMetadata } from "@/lib/seo";
  * que la dirección principal es /marketing-pro. Cuando haya hosting propio, /site se
  * reemplaza por una redirección 301 a /marketing-pro.
  */
-const base = pageMetadata({
+const base = pageMetadata({ image: "marketingPro",
   path: MARKETING_PRO_PATH,
   absolute: true,
   siteName: "Kalivur Marketing Pro",

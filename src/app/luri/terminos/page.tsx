@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({ image: "luri",
   path: "/luri/terminos",
   title: "Términos y Condiciones de Uso de Luri",
   description: "Condiciones de uso de Luri, el asistente digital de Kalivur para WhatsApp: alcance del servicio, responsabilidades, datos y contacto.",

@@ -4,7 +4,7 @@ import { MarketingProPage } from "@/components/kv/marketing-pro-page";
 import { faqs } from "@/content/marketing-pro-faqs";
 import { MARKETING_PRO_PATH, marketingProJsonLd, pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({ image: "marketingPro",
   path: MARKETING_PRO_PATH,
   absolute: true,
   siteName: "Kalivur Marketing Pro",

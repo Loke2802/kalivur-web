@@ -5,7 +5,7 @@ import { MessageCircle } from "lucide-react";
 import { pageMetadata, breadcrumbJsonLd, luriJsonLd } from "@/lib/seo";
 import { contacts, whatsapp } from "@/content/kalivur";
 
-export const metadata: Metadata = pageMetadata({ path: "/luri", title: "Luri, asistente digital con inteligencia artificial", description: "Conoce a Luri: atención, organización y tecnología al servicio de tu negocio. Una solución de Kalivur adaptada a tu empresa." });
+export const metadata: Metadata = pageMetadata({ image: "luri", path: "/luri", title: "Luri, asistente digital con inteligencia artificial", description: "Conoce a Luri: atención, organización y tecnología al servicio de tu negocio. Una solución de Kalivur adaptada a tu empresa." });
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const ask = whatsapp("Hola, quiero conocer a Luri para mi negocio.", contacts.luri.number);

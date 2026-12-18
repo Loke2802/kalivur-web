@@ -8,19 +8,28 @@ export const LEGACY_MARKETING_PRO_PATH = "/site";
 export const isMarketingProPath = (pathname: string) =>
   [MARKETING_PRO_PATH, LEGACY_MARKETING_PRO_PATH].some((base) => pathname === base || pathname.startsWith(`${base}/`));
 
-export const OG_IMAGE = { url: "/og-kalivur-marketing-pro.png", width: 1200, height: 630, alt: "Kalivur Marketing Pro" };
+/** Imágenes de vista previa al compartir (1200×630). Logo de Kalivur: D:\\Kalivur\\Logos\\Version Horizontal.png. */
+export const OG_IMAGES = {
+  kalivur: { url: "/og-kalivur.png", width: 1200, height: 630, alt: "Kalivur, marketing y negocios impulsados por tecnología" },
+  marketingPro: { url: "/og-kalivur-marketing-pro.png", width: 1200, height: 630, alt: "Kalivur Marketing Pro" },
+  luri: { url: "/og-luri.png", width: 1200, height: 630, alt: "Luri, atención por WhatsApp para tu negocio" },
+  kali: { url: "/og-kali.png", width: 1200, height: 630, alt: "Kali, tu agenda y recordatorios por WhatsApp" },
+} as const;
+export type OgImage = keyof typeof OG_IMAGES;
+export const OG_IMAGE = OG_IMAGES.kalivur;
 
 /** Metadatos de una página: canonical, Open Graph y Twitter propios. `title` es el título de la página sin la marca. */
-export function pageMetadata({ path, title, description, absolute = false, siteName = "Kalivur" }: {
-  path: string; title: string; description: string; absolute?: boolean; siteName?: string;
+export function pageMetadata({ path, title, description, absolute = false, siteName = "Kalivur", image = "kalivur" }: {
+  path: string; title: string; description: string; absolute?: boolean; siteName?: string; image?: OgImage;
 }): Metadata {
+  const og = OG_IMAGES[image];
   const fullTitle = absolute ? title : `${title} | ${siteName}`;
   return {
     title: absolute ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", locale: "es_LA", siteName, url: path, title: fullTitle, description, images: [OG_IMAGE] },
-    twitter: { card: "summary_large_image", title: fullTitle, description, images: [OG_IMAGE.url] },
+    openGraph: { type: "website", locale: "es_LA", siteName, url: path, title: fullTitle, description, images: [og] },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [og.url] },
   };
 }
 
@@ -35,7 +44,8 @@ export const organizationJsonLd = {
       "@id": url("/#organizacion"),
       name: "Kalivur",
       url: url("/"),
-      logo: url("/brand/kalivur-logo.png"),
+      logo: url("/brand/kalivur-logo-hd.png"),
+      image: url("/og-kalivur.png"),
       description: "Empresa de marketing y negocios impulsada por la tecnología. Hace páginas web y marketing digital con Kalivur Marketing Pro, Luri, atención por WhatsApp para negocios, y Kali, agenda y recordatorios personales por WhatsApp.",
       address: { "@type": "PostalAddress", streetAddress: "Av. Principal 727", addressLocality: "Surquillo", addressRegion: "Lima", postalCode: "15038", addressCountry: "PE" },
       founder: { "@type": "Person", name: "Luis Angelo Echegaray Ayo" },
@@ -101,7 +111,7 @@ export const luriJsonLd = () => ({
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web, WhatsApp",
   description: "Asistente digital de Kalivur que usa la información de cada negocio para orientar a sus clientes por WhatsApp, ordenar sus consultas y avisar cuando alguien necesita hablar con una persona.",
-  image: url("/brand/luri-character.webp"),
+  image: url("/og-luri.png"),
   publisher: { "@id": url("/#organizacion") },
   inLanguage: "es",
 });
@@ -116,6 +126,7 @@ export const kaliJsonLd = () => ({
   applicationCategory: "LifestyleApplication",
   operatingSystem: "WhatsApp",
   description: "Agenda y recordatorios personales por WhatsApp: anota pendientes y eventos y avisa a tiempo.",
+  image: url("/og-kali.png"),
   publisher: { "@id": url("/#organizacion") },
   inLanguage: "es",
 });
