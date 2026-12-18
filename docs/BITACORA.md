@@ -3,7 +3,7 @@
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
 ## 17/12/2026 (noche) — Halcon fuera de Vercel y prueba del Libro — Claudia
-- Borrado el proyecto `halcon-healthy-web` de Vercel (pedido de Angelo). El repositorio de GitHub se conserva. Pendiente: quitar el registro DNS `halconhealthy` en Cloudflare (la sesión había expirado).
+- Borrado el proyecto `halcon-healthy-web` de Vercel (pedido de Angelo). El repositorio de GitHub se conserva. Después se borró el registro DNS `halconhealthy` en Cloudflare (era CNAME `2f3a4536f567aee5.vercel-dns-017.com`).
 - Libro de Reclamaciones probado en kalivur.com: hoja **2026-000001 (PRUEBA, no atender)**, fecha límite calculada 11/01/2027, copia por correo enviada a `administracion@kalivur.com` y aviso a `kalivur.site@kalivur.com`.
 - Recordatorios programados: pedir las redes de Kalivur (18/12) y revisar la indexación en Google y Bing (21/12).
 
