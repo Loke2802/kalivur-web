@@ -21,7 +21,7 @@ Antes de tocar nada: lee `00_ESTADO_ACTUAL.md` (turno y siguiente paso), las úl
 - **Cómo se publica:** `.github/workflows/publicar-produccion.yml`, solo a mano desde `main` y escribiendo `PUBLICAR` (cuenta FTP `kalivur_prod`, secreto `KALIVUR_PROD_FTP_PASSWORD`). **Solo con el OK de Angelo.** Un push a `main` no publica.
 - La vista previa `nueva.kalivur.com` se retiró el 16/12/2026 (su flujo quedó en `docs/historial/workflows/`).
 - DNS en Cloudflare (solo DNS, sin proxy). Respaldo de la zona anterior y reversión: `docs/PASO_A_PRODUCCION_VPS.md` y `Clientes Web\Kalivur\respaldos\`.
-- **Correo @kalivur.com en el VPS** (Hestia, `mail.kalivur.com`, webmail en https://webmail.kalivur.com): `administracion@` y `kalivur.site@`. Las contraseñas no se escriben en este repositorio.
+- **Correo @kalivur.com en el VPS** (Hestia, `mail.kalivur.com`, webmail en https://webmail.kalivur.com): `administracion@` (con el alias `atencion@`, 21/12/2026), `comercial@` (18/12/2026, cuenta de Higgsfield) y `kalivur.site@`. Las contraseñas no se escriben en este repositorio.
 - El Libro de Reclamaciones usa PHP en el VPS (`public/api/reclamo.php`) y guarda las hojas en `private/reclamos/` del dominio, fuera de `public_html`.
 - **Vercel:** ya no hay nada de kalivur.com en Vercel. Los proyectos `kalivur-web` y `kalivur-pagina-retirada` se borraron el 17/12/2026 (Angelo). `vercel.json` queda solo por si alguien vuelve a conectar el repositorio.
 

@@ -2,6 +2,12 @@
 
 La entrada más reciente va arriba. Plantilla en `docs/PROTOCOLO_CLAUDIA_RAMON.md`, punto 7.
 
+## 21/12/2026 — Correos e indexación — Claudia
+- Correo `comercial@kalivur.com` creado el 18/12 (Angelo puso la contraseña); con él se abrió la nueva cuenta de Higgsfield.
+- `atencion@kalivur.com` creado como alias de `administracion@` (los correos llegan a esa bandeja).
+- Confirmado: la copia de la hoja de prueba 2026-000001 llegó a `administracion@`. A `administracion@` también llegan los reportes DMARC de Outlook (normales).
+- Indexación: Google tiene 13 de 15 páginas; faltaban la portada (Google aún toma `www`) y `/privacidad`, se pidió indexarlas. Bing: portada indexada, se enviaron las 7 URL que faltaban. Pendiente de OK: descripción de la portada (167 caracteres, Bing pide hasta 160) y texto alternativo de la imagen de Luri.
+
 ## 17/12/2026 (noche) — Halcon fuera de Vercel y prueba del Libro — Claudia
 - Borrado el proyecto `halcon-healthy-web` de Vercel (pedido de Angelo). El repositorio de GitHub se conserva. Después se borró el registro DNS `halconhealthy` en Cloudflare (era CNAME `2f3a4536f567aee5.vercel-dns-017.com`).
 - Libro de Reclamaciones probado en kalivur.com: hoja **2026-000001 (PRUEBA, no atender)**, fecha límite calculada 11/01/2027, copia por correo enviada a `administracion@kalivur.com` y aviso a `kalivur.site@kalivur.com`.
